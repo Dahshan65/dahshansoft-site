@@ -6949,6 +6949,7 @@ const UI_EN = {
 'انتهت الفترة التجريبية المجانية':'Your free trial has ended', 'انتهى اشتراكك':'Your subscription has ended', 'فعّل التطبيق لتتابع الدراسة. تقدّمك وإجاباتك محفوظة كما هي.':'Activate the app to keep studying. Your progress and answers are saved.',
 'حالة التطبيق':'App status', '1. ادفع الاشتراك':'1. Pay for your subscription', 'لسنة كاملة • كل المنهج وكل الأدوات':'for one full year • the whole syllabus and every tool',
 'الدفع بالبطاقة البنكية':'Pay by card', 'Visa و Mastercard عبر بوابة PayPal الآمنة، دون الحاجة إلى حساب PayPal':'Visa and Mastercard through PayPal’s secure checkout; no PayPal account needed',
+'Visa و Mastercard عبر بوابة Dodo Payments الآمنة':'Visa and Mastercard through Dodo Payments’ secure checkout',
 'الدفع من داخل الأردن (CliQ)':'Pay from Jordan (CliQ)', 'المبلغ:':'Amount:', '# دينارًا':'# JOD', 'لسنة كاملة':'for one full year', 'حوّل إلى الاسم المستعار (Alias):':'Transfer to the alias:',
 'باسم المستفيد:':'Beneficiary name:', 'نسخ الاسم المستعار':'Copy alias', 'يمكنك التحويل من أي بنك أو محفظة إلكترونية (أورنج موني، زين كاش...).':'You can transfer from any Jordanian bank or e-wallet (Orange Money, Zain Cash...).',
 'أرسل صورة الحوالة عبر واتساب':'Send the transfer receipt on WhatsApp', 'بعد إتمام الدفع، أرسل الإيصال عبر واتساب ليصلك رمز التفعيل.':'After paying, send the receipt on WhatsApp and you will receive your activation code.',
@@ -8187,6 +8188,16 @@ function licStatusHtml(){
   if(s.st === 'active') return s.life ? `<span class="pill ok">مفعّل مدى الحياة</span>` : `<span class="pill ok">مفعّل حتى <span class="en">${s.exp}</span></span>`;
   return `<span class="pill bad">غير مفعّل</span>`;
 }
+/* رابط منتج Dodo Payments (Payment Link) — ضعه هنا عند إنشائه */
+const DODO_LINK = 'https://checkout.dodopayments.com/buy/pdt_0NtH9Esz5wZCvT25U1ADt';
+function dodoUrl(){
+  if(!DODO_LINK) return '';
+  const u = new URL(DODO_LINK);
+  u.searchParams.set('quantity', '1');
+  u.searchParams.set('metadata_device', devFmt());
+  u.searchParams.set('metadata_request', String(licReqN()));
+  return u.toString();
+}
 function paypalUrl(){
   const p = new URLSearchParams({cmd:'_xclick', business:PAYPAL_EMAIL, item_name:'CMA Arabic - 1 Year (' + devFmt() + ')', amount:PRICE_USD.toFixed(2), currency_code:'USD', no_shipping:'1'});
   return 'https://www.paypal.com/cgi-bin/webscr?' + p.toString();
@@ -8194,11 +8205,11 @@ function paypalUrl(){
 function openExt(url){ const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
 function payOpen(kind){
   LIC.payWait = {kind, t:Date.now(), n:licReqN()}; licSave();
-  openExt(paypalUrl());
+  openExt(kind === 'card' && DODO_LINK ? dodoUrl() : paypalUrl());
   setTimeout(() => go('activate'), 300);
 }
 function payMsg(kind){
-  const how = {card:'بالبطاقة البنكية', paypal:'عبر PayPal', cliq:'عبر CliQ'}[kind] || '';
+  const how = {card:'بالبطاقة البنكية' + (DODO_LINK ? ' (Dodo)' : ''), paypal:'عبر PayPal', cliq:'عبر CliQ'}[kind] || '';
   const amt = kind === 'cliq' ? PRICE_JOD + ' دينار' : PRICE_USD + '$';
   return `السلام عليكم،\nدفعت ${amt} ${how} لتفعيل تطبيق «CMA بالعربي» لمدة سنة.\nرمز جهازي: ${devFmt()}\nرقم الطلب: ${licReqN()}\n(أرفق صورة إيصال الدفع)`;
 }
@@ -8224,7 +8235,7 @@ function viewActivate(){
     <div class="card">
       <div class="price"><b class="en">$${PRICE_USD}</b><span>لسنة كاملة • كل المنهج وكل الأدوات</span></div>
       <button class="btn pay-card" onclick="payOpen('card')">${ic('cards','sm')} الدفع بالبطاقة البنكية</button>
-      <p class="muted" style="text-align:center;margin:4px 0 10px">Visa و Mastercard عبر بوابة PayPal الآمنة، دون الحاجة إلى حساب PayPal</p>
+      <p class="muted" style="text-align:center;margin:4px 0 10px">${DODO_LINK ? 'Visa و Mastercard عبر بوابة Dodo Payments الآمنة' : 'Visa و Mastercard عبر بوابة PayPal الآمنة، دون الحاجة إلى حساب PayPal'}</p>
       <button class="btn pay-pp" onclick="payOpen('paypal')"><b class="en" style="font-style:italic"><span style="color:#003087">Pay</span><span style="color:#0079C1">Pal</span></b></button>
       <button class="btn pay-cliq" style="margin-top:10px" onclick="document.getElementById('cliqBox').classList.toggle('open')">الدفع من داخل الأردن (CliQ)</button>
       <div id="cliqBox" class="cliq">
@@ -8342,7 +8353,7 @@ function viewSettings(){
         <a href="https://wa.me/962779221235" target="_blank">واتساب</a>
         <a href="https://instagram.com/dahshansoft" target="_blank">إنستغرام</a>
       </div>
-      <div class="muted en" style="margin-top:12px;font-size:12px">Version 2.2</div>
+      <div class="muted en" style="margin-top:12px;font-size:12px">Version 2.3</div>
     </div>`;
 }
 
