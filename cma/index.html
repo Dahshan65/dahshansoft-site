@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<title>CMA بالعربي – التحضير لامتحان المحاسب الإداري المعتمد | Dahshan Soft</title>
+<meta name="description" content="تطبيق CMA بالعربي: شرح عربي مفصّل للمواضيع الاثني عشر، وبطاقات وخرائط ذهنية وأمثلة محلولة، ومحاكي امتحان بنمط Prometric مع الحالات العملية. للأندرويد والآيفون والويب.">
+<meta property="og:title" content="CMA بالعربي – التحضير لامتحان CMA">
+<meta property="og:description" content="شرح عربي، 183 سؤالًا، 275 بطاقة، ومحاكي امتحان بنظام IMA الجديد. أندرويد • آيفون • ويب">
+<meta property="og:image" content="https://dahshansoft.com/cma/icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--blue:#1d4ed8;--blue2:#2563eb;--soft:#eff4ff;--ink:#0f172a;--muted:#64748b;--bg:#f6f7f9;--card:#fff;--line:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+.top{background:radial-gradient(700px 300px at 15% 0%,rgba(37,99,235,.55),transparent 65%),var(--navy);color:#fff;padding:22px 20px 74px;text-align:center}
+.brand{display:flex;justify-content:space-between;align-items:center;max-width:620px;margin:0 auto 26px}
+.brand a{color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;opacity:.9}
+.logo{width:96px;height:96px;border-radius:24px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+h1{font-size:2.4rem;line-height:1.3;margin-top:14px;font-weight:700}
+.sub{opacity:.85;font-size:1rem;margin-top:4px}
+.badge{display:inline-block;margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 14px;border-radius:30px;font-size:.82rem;font-weight:600}
+main{max-width:620px;margin:-50px auto 0;padding:0 16px 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:18px}
+.dl{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;margin-bottom:12px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);background:#fff;cursor:pointer;width:100%;font-family:inherit;text-align:right;transition:.2s}
+.dl:last-of-type{margin-bottom:0}
+.dl:active{transform:scale(.98)}
+.dl .ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dl .ic svg{width:28px;height:28px}
+.dl b{display:block;font-size:1.05rem;font-weight:700}.dl span{font-size:.8rem;color:var(--muted)}
+.dl .ar{margin-right:auto;font-size:1.2rem;color:var(--muted)}
+.dl.rec{border-color:var(--blue2);box-shadow:0 8px 24px rgba(37,99,235,.18)}
+.and .ic{background:#e7f8ee;color:#16a34a}.ios .ic{background:#eef1f6;color:#0f172a}.web .ic{background:var(--soft);color:var(--blue)}
+.dl .tag{font-size:.66rem;font-weight:700;background:var(--blue2);color:#fff;padding:2px 9px;border-radius:20px;margin-right:6px;vertical-align:middle;white-space:nowrap;display:inline-block}
+h2{font-size:1.1rem;font-weight:700;margin:26px 4px 12px}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:var(--navy);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.st{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.st b{display:block;font-size:1.3rem;color:var(--blue);font-family:Arial,sans-serif}.st span{font-size:.72rem;color:var(--muted)}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.f b{display:block;font-size:.92rem;margin-bottom:2px}.f span{font-size:.78rem;color:var(--muted);line-height:1.7}
+.note{font-size:.8rem;color:var(--muted);line-height:1.9;margin-top:12px}
+.foot{text-align:center;padding:24px 16px 34px;color:var(--muted);font-size:.85rem}
+.wa{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#25d366;color:#fff;text-decoration:none;padding:11px 24px;border-radius:30px;font-weight:700;box-shadow:0 8px 20px rgba(37,211,102,.3)}
+.modal{position:fixed;inset:0;background:rgba(10,12,30,.6);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.modal.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:620px;border-radius:24px 24px 0 0;padding:22px 20px 30px}
+.sheet h3{font-size:1.1rem;font-weight:700;margin-bottom:12px;text-align:center}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.step i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step p{font-size:.93rem;line-height:1.8}
+.btn{display:block;width:100%;text-align:center;margin-top:14px;padding:14px;border-radius:14px;border:none;font-family:inherit;font-weight:700;font-size:1rem;color:#fff;background:var(--navy);text-decoration:none;cursor:pointer}
+.btn.alt{background:#eef1f6;color:var(--ink)}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand"><a href="https://dahshansoft.com/">‹ Dahshan Soft</a><span style="font-weight:600;opacity:.85">تطبيقات تعليمية</span></div>
+  <img class="logo" src="icon.png" alt="CMA بالعربي">
+  <h1>CMA بالعربي</h1>
+  <div class="sub">التحضير لامتحان المحاسب الإداري المعتمد بشرح عربي</div>
+  <span class="badge">نظام IMA الجديد مع الحالات العملية • أندرويد • آيفون • ويب</span>
+</div>
+
+<main>
+  <div class="card">
+    <a class="dl and" id="bAnd" href="https://github.com/Dahshan65/CMA/releases/latest/download/CMA.apk">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></div>
+      <div><b>تحميل للأندرويد</b><span>ملف APK – يعمل بدون إنترنت</span></div>
+      <span class="ar">⬇</span>
+    </a>
+    <button class="dl ios" id="bIos" onclick="openSheet()">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79a4.43 4.43 0 0 0-3.74 2.27c-1.6 2.77-.41 6.86 1.15 9.1.76 1.1 1.67 2.33 2.86 2.29 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.22a9.6 9.6 0 0 0 1.25-2.57 3.98 3.98 0 0 1-2.39-3.63zM14.1 5.86a3.98 3.98 0 0 0 .92-2.86 4.05 4.05 0 0 0-2.62 1.36 3.8 3.8 0 0 0-.95 2.76 3.35 3.35 0 0 0 2.65-1.26z"/></svg></div>
+      <div><b>تثبيت على الآيفون</b><span>أضِفه إلى الشاشة الرئيسية من Safari</span></div>
+      <span class="ar">‹</span>
+    </button>
+    <a class="dl web" id="bWeb" href="app/">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+      <div><b>افتح على الويب</b><span>مباشرة من المتصفح على أي جهاز أو كمبيوتر</span></div>
+      <span class="ar">‹</span>
+    </a>
+    <p class="note" id="andNote"><b>للأندرويد:</b> بعد التحميل افتح الملف، وإذا طلب الهاتف السماح بالتثبيت من مصادر غير معروفة فاسمح به لمرة واحدة.</p>
+  </div>
+
+  <h2>شاهد شرح التطبيق</h2>
+  <video controls playsinline preload="none" poster="cma-poster.jpg" width="1280" height="720" aria-label="شرح تطبيق CMA بالعربي">
+    <source src="cma-tutorial.mp4" type="video/mp4">
+    <a href="cma-tutorial.mp4">حمّل فيديو الشرح</a>
+  </video>
+
+  <h2>المنهج كاملًا</h2>
+  <div class="stats">
+    <div class="st"><b>12</b><span>موضوعًا</span></div>
+    <div class="st"><b>183</b><span>سؤالًا</span></div>
+    <div class="st"><b>275</b><span>بطاقة حفظ</span></div>
+    <div class="st"><b>68</b><span>مثالًا محلولًا</span></div>
+  </div>
+
+  <h2>لماذا «CMA بالعربي»؟</h2>
+  <div class="feats">
+    <div class="f"><b>شرح عربي مفصّل</b><span>لكل موضوع، مع المصطلحات الإنجليزية وفخاخ الامتحان</span></div>
+    <div class="f"><b>ملخص وخريطة ذهنية</b><span>للمراجعة السريعة ورؤية الصورة الكاملة</span></div>
+    <div class="f"><b>محاكي Prometric</b><span>مؤقت، تعليم الأسئلة، شطب الخيارات، وشرط الـ50%</span></div>
+    <div class="f"><b>الحالات العملية CBQ</b><span>بنظام IMA الجديد: المرفقات والأسئلة جنبًا إلى جنب</span></div>
+    <div class="f"><b>حاسبة مالية</b><span>TVM بنظام BA II Plus، وNPV وIRR</span></div>
+    <div class="f"><b>ورقة القوانين</b><span>كل قوانين المنهج مرتبة مع شرح عربي</span></div>
+    <div class="f"><b>خطة دراسة ومؤشر جاهزية</b><span>حسب موعد امتحانك وأدائك الفعلي</span></div>
+    <div class="f"><b>زر ترجمة السؤال</b><span>الأسئلة بالإنجليزي كالامتحان، مع ترجمة عند الحاجة</span></div>
+  </div>
+  <p class="note">التطبيق تدريبي مستقل، والأسئلة من تأليفه، وليس تابعًا لمعهد المحاسبين الإداريين IMA. CMA علامة مسجلة لمعهد IMA.</p>
+</main>
+
+<div class="foot">
+  تطوير: <b style="color:var(--ink)">Dahshan Soft</b><br>
+  <a class="wa" href="https://wa.me/962779221235" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+  <p style="margin-top:14px"><a href="https://dahshansoft.com/" style="color:var(--blue);font-weight:700;text-decoration:none">dahshansoft.com</a></p>
+</div>
+
+<div class="modal" id="sheet" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet">
+    <h3>تثبيت «CMA بالعربي» على الآيفون</h3>
+    <div class="step"><i>1</i><p>افتح هذه الصفحة في متصفح <b>Safari</b> (وليس من داخل واتساب أو إنستغرام).</p></div>
+    <div class="step"><i>2</i><p>اضغط زر <b>«فتح التطبيق»</b> في الأسفل.</p></div>
+    <div class="step"><i>3</i><p>اضغط زر <b>المشاركة</b> ⬆️ أسفل الشاشة.</p></div>
+    <div class="step"><i>4</i><p>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>. ستظهر أيقونة التطبيق مع تطبيقاتك، ويعمل بدون إنترنت بعد أول فتح.</p></div>
+    <a class="btn" href="app/">فتح التطبيق ←</a>
+    <button class="btn alt" onclick="closeSheet()">إغلاق</button>
+  </div>
+</div>
+
+<script>
+const ua = navigator.userAgent || "";
+const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isAnd = /Android/i.test(ua);
+const rec = isIOS ? "bIos" : isAnd ? "bAnd" : "bWeb";
+const el = document.getElementById(rec);
+el.classList.add("rec");
+el.querySelector("b").insertAdjacentHTML("beforeend", ' <span class="tag">مناسب لجهازك</span>');
+el.parentNode.insertBefore(el, el.parentNode.firstChild);
+if (isIOS) document.getElementById("andNote").style.display = "none";
+function openSheet(){ document.getElementById("sheet").classList.add("show"); }
+function closeSheet(){ document.getElementById("sheet").classList.remove("show"); }
+</script>
+</body>
+</html>
