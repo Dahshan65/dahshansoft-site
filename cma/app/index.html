@@ -6949,6 +6949,10 @@ const UI_EN = {
 'انتهت الفترة التجريبية المجانية':'Your free trial has ended', 'انتهى اشتراكك':'Your subscription has ended', 'فعّل التطبيق لتتابع الدراسة. تقدّمك وإجاباتك محفوظة كما هي.':'Activate the app to keep studying. Your progress and answers are saved.',
 'حالة التطبيق':'App status', '1. ادفع الاشتراك':'1. Pay for your subscription', 'لسنة كاملة • كل المنهج وكل الأدوات':'for one full year • the whole syllabus and every tool',
 'الدفع بالبطاقة البنكية':'Pay by card', 'Visa و Mastercard عبر بوابة PayPal الآمنة، دون الحاجة إلى حساب PayPal':'Visa and Mastercard through PayPal’s secure checkout; no PayPal account needed',
+'يتفعّل التطبيق تلقائيًا فور الدفع بالبطاقة أو PayPal':'The app activates automatically as soon as you pay by card or PayPal',
+'بانتظار تأكيد الدفع… أكمل الدفع في الصفحة التي فُتحت، ثم ارجع هنا وسيتفعّل التطبيق تلقائيًا.':'Waiting for payment confirmation… Complete the payment on the page that opened, then come back here; the app will activate automatically.',
+'تحقّق من الدفع الآن':'Check payment now','لم يتفعّل؟ أرسل الإيصال عبر واتساب':'Not activated? Send the receipt on WhatsApp',
+'لم يصل تأكيد الدفع بعد، انتظر قليلًا ثم حاول مجددًا':'Payment not confirmed yet; wait a moment and try again','تعذّر الاتصال، تأكد من الإنترنت':'Connection failed; check your internet',
 'Visa و Mastercard عبر بوابة Dodo Payments الآمنة':'Visa and Mastercard through Dodo Payments’ secure checkout',
 'الدفع من داخل الأردن (CliQ)':'Pay from Jordan (CliQ)', 'المبلغ:':'Amount:', '# دينارًا':'# JOD', 'لسنة كاملة':'for one full year', 'حوّل إلى الاسم المستعار (Alias):':'Transfer to the alias:',
 'باسم المستفيد:':'Beneficiary name:', 'نسخ الاسم المستعار':'Copy alias', 'يمكنك التحويل من أي بنك أو محفظة إلكترونية (أورنج موني، زين كاش...).':'You can transfer from any Jordanian bank or e-wallet (Orange Money, Zain Cash...).',
@@ -8189,6 +8193,8 @@ function licStatusHtml(){
   return `<span class="pill bad">غير مفعّل</span>`;
 }
 /* رابط منتج Dodo Payments (Payment Link) — ضعه هنا عند إنشائه */
+/* خادم التفعيل التلقائي (Cloudflare Worker) */
+const LIC_API = 'https://cma-api.zakerleee.workers.dev';
 const DODO_LINK = 'https://checkout.dodopayments.com/buy/pdt_0NtH9Esz5wZCvT25U1ADt';
 function dodoUrl(){
   if(!DODO_LINK) return '';
@@ -8196,6 +8202,7 @@ function dodoUrl(){
   u.searchParams.set('quantity', '1');
   u.searchParams.set('metadata_device', devFmt());
   u.searchParams.set('metadata_request', String(licReqN()));
+  u.searchParams.set('redirect_url', LIC_API + '/done');
   return u.toString();
 }
 function paypalUrl(){
@@ -8205,9 +8212,40 @@ function paypalUrl(){
 function openExt(url){ const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
 function payOpen(kind){
   LIC.payWait = {kind, t:Date.now(), n:licReqN()}; licSave();
-  openExt(kind === 'card' && DODO_LINK ? dodoUrl() : paypalUrl());
-  setTimeout(() => go('activate'), 300);
+  const ppAuto = LIC_API + '/paypal/start?dev=' + LIC.dev + '&n=' + licReqN();
+  openExt(kind === 'card' && DODO_LINK ? dodoUrl() : kind === 'paypal' && LIC_API ? ppAuto : paypalUrl());
+  setTimeout(() => { if(location.hash.includes('activate')) viewActivate(); else go('activate'); }, 300);
 }
+/* التحقق التلقائي من الدفع: يسأل الخادم كل بضع ثوانٍ بعد فتح صفحة الدفع */
+let PAY_POLL = null;
+async function payCheck(manual){
+  if(!LIC_API || !LIC.payWait) return false;
+  try{
+    const r = await fetch(LIC_API + '/status?dev=' + LIC.dev + '&n=' + licReqN(), {cache:'no-store'});
+    const j = await r.json();
+    if(j.paid && j.code){ await licAutoActivate(j.code); return true; }
+    if(manual) toast('لم يصل تأكيد الدفع بعد، انتظر قليلًا ثم حاول مجددًا');
+  }catch(e){ if(manual) toast('تعذّر الاتصال، تأكد من الإنترنت'); }
+  return false;
+}
+async function licAutoActivate(code){
+  const exp = await licVerify(code);
+  if(!exp) return;
+  LIC.tn = licReqN(); LIC.exp = exp; LIC.bad = 0; delete LIC.lockUntil; delete LIC.payWait; licSave();
+  clearInterval(PAY_POLL); PAY_POLL = null;
+  toast(exp === 'L' ? 'تم تفعيل التطبيق مدى الحياة، شكرًا لك' : 'تم التفعيل حتى ' + exp + '، شكرًا لك');
+  go('home');
+}
+function payPollStart(){
+  clearInterval(PAY_POLL); PAY_POLL = null;
+  const w = LIC.payWait;
+  if(!w || w.kind === 'cliq' || Date.now() - w.t > 2 * 864e5) return;
+  payCheck(false);
+  PAY_POLL = setInterval(() => { if(!LIC.payWait || !location.hash.includes('activate')){ clearInterval(PAY_POLL); PAY_POLL = null; return; } payCheck(false); }, 5000);
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden && LIC.payWait) payCheck(false); });
+setTimeout(() => { if(LIC.payWait && LIC.payWait.kind !== 'cliq') payCheck(false); }, 1500);
+
 function payMsg(kind){
   const how = {card:'بالبطاقة البنكية' + (DODO_LINK ? ' (Dodo)' : ''), paypal:'عبر PayPal', cliq:'عبر CliQ'}[kind] || '';
   const amt = kind === 'cliq' ? PRICE_JOD + ' دينار' : PRICE_USD + '$';
@@ -8222,6 +8260,7 @@ async function copyText(v, okMsg){ try{ await navigator.clipboard.writeText(v); 
 
 function viewActivate(){
   setTitle('تفعيل التطبيق', false); setNav('activate');
+  setTimeout(payPollStart, 0);
   const s = licState(), w = LIC.payWait && LIC.payWait.n === licReqN();
   const expiredBox = s.st === 'expired' ? `<div class="card" style="border-color:var(--bad)"><div style="display:flex;gap:12px;align-items:center">
       <div class="ib" style="width:44px;height:44px;border-radius:12px;background:var(--bad-soft);color:var(--bad);display:grid;place-items:center">${ic('clock')}</div>
@@ -8247,8 +8286,10 @@ function viewActivate(){
         <p class="muted" style="margin-top:8px">يمكنك التحويل من أي بنك أو محفظة إلكترونية (أورنج موني، زين كاش...).</p>
         <button class="btn wa-btn" style="margin-top:10px" onclick="sendReceipt('cliq')">أرسل صورة الحوالة عبر واتساب</button>
       </div>
-      ${w ? `<div class="note" style="margin-top:12px">${ic('info','sm')}<span>بعد إتمام الدفع، أرسل الإيصال عبر واتساب ليصلك رمز التفعيل.</span></div>
-        <button class="btn wa-btn" style="margin-top:10px" onclick="sendReceipt('${LIC.payWait.kind}')">أرسل إيصال الدفع عبر واتساب</button>` : ''}
+      <p class="muted" style="text-align:center;margin:10px 0 0">${ic('zap','sm')} يتفعّل التطبيق تلقائيًا فور الدفع بالبطاقة أو PayPal</p>
+      ${w && LIC.payWait.kind !== 'cliq' ? `<div class="note" style="margin-top:12px">${ic('clock','sm')}<span>بانتظار تأكيد الدفع… أكمل الدفع في الصفحة التي فُتحت، ثم ارجع هنا وسيتفعّل التطبيق تلقائيًا.</span></div>
+        <button class="btn navy" style="margin-top:10px" onclick="payCheck(true)">${ic('repeat','sm')} تحقّق من الدفع الآن</button>
+        <button class="btn ghost" style="margin-top:8px" onclick="sendReceipt('${LIC.payWait.kind}')">لم يتفعّل؟ أرسل الإيصال عبر واتساب</button>` : ''}
     </div>
 
     <div class="h-sec"><h2>2. رمز جهازك</h2><span class="eyebrow">DEVICE</span></div>
@@ -8353,7 +8394,7 @@ function viewSettings(){
         <a href="https://wa.me/962779221235" target="_blank">واتساب</a>
         <a href="https://instagram.com/dahshansoft" target="_blank">إنستغرام</a>
       </div>
-      <div class="muted en" style="margin-top:12px;font-size:12px">Version 2.3</div>
+      <div class="muted en" style="margin-top:12px;font-size:12px">Version 2.4</div>
     </div>`;
 }
 
