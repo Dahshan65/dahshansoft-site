@@ -4,56 +4,215 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>مولّد رموز تفعيل CMA</title>
+<title>إدارة تطبيق CMA</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tahoma,Arial,sans-serif;background:#f6f7f9;color:#0f172a;padding:20px}
-.box{max-width:460px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
-h1{font-size:20px;margin-bottom:4px}p{color:#64748b;font-size:14px;line-height:1.8}
-label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
-input{width:100%;height:48px;border:1px solid #cbd5e1;border-radius:10px;padding:0 12px;font-size:20px;text-align:center;letter-spacing:2px;direction:ltr}
-button{width:100%;height:48px;border:0;border-radius:10px;background:#0b1f3a;color:#fff;font-size:16px;font-weight:700;margin-top:14px;cursor:pointer}
+body{font-family:Tahoma,Arial,sans-serif;background:#f6f7f9;color:#0f172a;padding:16px}
+.box{max-width:760px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.narrow{max-width:460px}
+h1{font-size:20px;margin-bottom:4px}h2{font-size:17px;margin:18px 0 8px}p{color:#64748b;font-size:14px;line-height:1.8}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+input,select{width:100%;height:46px;border:1px solid #cbd5e1;border-radius:10px;padding:0 12px;font-size:16px;font-family:inherit}
+input.big{font-size:20px;text-align:center;letter-spacing:2px;direction:ltr}
+button{width:100%;height:46px;border:0;border-radius:10px;background:#0b1f3a;color:#fff;font-size:15px;font-weight:700;margin-top:12px;cursor:pointer;font-family:inherit}
+button.sm{width:auto;height:34px;padding:0 12px;font-size:13px;margin:0}
+button.g{background:#16a34a}button.r{background:#b91c1c}button.l{background:#eef1f6;color:#0f172a}
 .res{margin-top:16px;display:none}
 .row{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid #e2e8f0;border-radius:10px;margin-top:8px}
 .row b{font-size:30px;font-family:Arial;letter-spacing:4px;color:#1d4ed8}
 .wa{background:#16a34a;margin-top:6px;height:40px;font-size:14px}
 .err{color:#b91c1c;font-weight:700;margin-top:10px;display:none}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{flex:1;margin:0;background:#eef1f6;color:#0f172a;min-width:120px}
+.tabs button.on{background:#0b1f3a;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.kpi{border:1px solid #e2e8f0;border-radius:12px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:24px;color:#1d4ed8;font-family:Arial}.kpi span{font-size:12px;color:#64748b}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{border-bottom:1px solid #e2e8f0;padding:8px 6px;text-align:right;vertical-align:top}
+th{background:#f8fafc;font-size:12px;color:#475569}
+.en{direction:ltr;unicode-bidi:embed;font-family:Arial}
+.scroll{overflow-x:auto}
+.rep{border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:10px}
+.rep .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rep .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pill{display:inline-block;background:#eff4ff;color:#1d4ed8;border-radius:20px;padding:2px 10px;font-weight:700;font-family:Arial;letter-spacing:2px}
+.muted{color:#64748b;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style>
 </head>
 <body>
-<div class="box" id="lock">
-  <h1>مولّد رموز التفعيل</h1>
+<div class="box narrow" id="lock">
+  <h1>إدارة تطبيق CMA</h1>
   <p>تطبيق CMA بالعربي — Dahshan Soft</p>
   <label>الرمز السري</label>
-  <input id="pin" type="password" inputmode="numeric" autocomplete="off">
+  <input class="big" id="pin" type="password" inputmode="numeric" autocomplete="off" onkeydown="if(event.key==='Enter')unlock()">
   <button onclick="unlock()">دخول</button>
   <div class="err" id="perr">الرمز السري غير صحيح</div>
 </div>
 
-<div class="box" id="gen" style="display:none">
-  <h1>رمز تفعيل جديد</h1>
-  <p>انسخ من رسالة الطالب على واتساب: رمز الجهاز ورقم الطلب.</p>
-  <label>رمز الجهاز</label>
-  <input id="dev" placeholder="XXXX-XXXX" autocomplete="off" style="text-transform:uppercase">
-  <label>رقم الطلب</label>
-  <input id="n" type="number" min="1" value="1">
-  <label>رقم واتساب الطالب (اختياري، لإرسال الرمز)</label>
-  <input id="ph" placeholder="9627XXXXXXXX" inputmode="tel">
-  <button onclick="make()">أنشئ الرموز</button>
-  <div class="err" id="gerr">رمز الجهاز يجب أن يكون 8 أحرف</div>
-  <div class="res" id="res"></div>
+<div class="box" id="main" style="display:none">
+  <div class="tabs">
+    <button id="t-gen" onclick="tab('gen')">رموز التفعيل</button>
+    <button id="t-subs" onclick="tab('subs')">المشتركون</button>
+    <button id="t-reps" onclick="tab('reps')">المندوبون</button>
+  </div>
+
+  <!-- رموز التفعيل -->
+  <div id="p-gen">
+    <h1>رمز تفعيل جديد</h1>
+    <p>انسخ من رسالة الطالب على واتساب: رمز الجهاز ورقم الطلب.</p>
+    <label>رمز الجهاز</label>
+    <input class="big" id="dev" placeholder="XXXX-XXXX" autocomplete="off" style="text-transform:uppercase">
+    <label>رقم الطلب</label>
+    <input class="big" id="n" type="number" min="1" value="1">
+    <label>رقم واتساب الطالب (اختياري، لإرسال الرمز)</label>
+    <input class="big" id="ph" placeholder="9627XXXXXXXX" inputmode="tel">
+    <button onclick="make()">أنشئ الرموز</button>
+    <div class="err" id="gerr">رمز الجهاز يجب أن يكون 8 أحرف</div>
+    <div class="res" id="res"></div>
+
+    <div id="cliqRec" style="display:none;margin-top:18px;border-top:1px dashed #cbd5e1;padding-top:12px">
+      <h2>سجّل هذا الاشتراك (CliQ / يدوي)</h2>
+      <p>حتى يظهر في عدد المشتركين، وتُحسب عمولة المندوب إن وُجد.</p>
+      <div class="grid2">
+        <div><label>المبلغ</label><input id="sAmt" type="number" value="70"></div>
+        <div><label>العملة</label><select id="sCur"><option value="JOD">دينار</option><option value="USD">دولار</option></select></div>
+      </div>
+      <label>كود المندوب (إن وُجد)</label>
+      <input class="big" id="sRef" maxlength="5" style="text-transform:uppercase" autocomplete="off">
+      <button class="g" onclick="addSale()">سجّل الاشتراك</button>
+      <p id="sMsg" style="margin-top:8px"></p>
+    </div>
+  </div>
+
+  <!-- مفتاح الإدارة -->
+  <div id="p-key" style="display:none">
+    <h1>مفتاح الإدارة</h1>
+    <p>اكتب مفتاح الإدارة (ADMIN_KEY) الذي وضعته في Cloudflare. يُحفظ على هذا الجهاز فقط.</p>
+    <input id="akey" type="password" autocomplete="off" style="direction:ltr">
+    <button onclick="saveKey()">حفظ</button>
+    <div class="err" id="kerr">المفتاح غير صحيح</div>
+  </div>
+
+  <!-- المشتركون -->
+  <div id="p-subs" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h1>المشتركون</h1><button class="sm l" onclick="load(true)">تحديث</button></div>
+    <div class="kpis" id="kpis" style="margin-top:10px"></div>
+    <h2>آخر الاشتراكات</h2>
+    <div class="scroll"><table><thead><tr><th>التاريخ</th><th>الطريقة</th><th>المبلغ</th><th>الجهاز</th><th>المندوب</th></tr></thead><tbody id="sales"></tbody></table></div>
+  </div>
+
+  <!-- المندوبون -->
+  <div id="p-reps" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h1>مندوبو التسويق</h1><button class="sm l" onclick="load(true)">تحديث</button></div>
+    <p>عمولة المندوب <b>30%</b> من كل اشتراك يأتي عن طريقه.</p>
+    <div class="rep" style="background:#f8fafc">
+      <b>تسجيل مندوب جديد</b>
+      <label>الاسم</label><input id="rName">
+      <label>رقم الواتساب (مع رمز الدولة)</label><input id="rPhone" class="en" placeholder="9627XXXXXXXX" inputmode="tel">
+      <label>طريقة استلام العمولة (CliQ / PayPal / حساب بنكي)</label><input id="rPay">
+      <button onclick="addRep()">سجّل المندوب وأنشئ رابطه</button>
+    </div>
+    <div id="reps"></div>
+  </div>
 </div>
 
 <script>
+const API='https://cma-api.zakerleee.workers.dev';
+const SITE='https://dahshansoft.com/cma/';
+const VIA={dodo:'بطاقة (Dodo)',paypal:'PayPal',cliq:'CliQ'};
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const PIN_HASH='fafd89b5246bb5c85838ec1ad3ccbb7f0eba89701eed38c3ce2df154afd351a7';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(){ $('lock').style.display='none'; $('main').style.display='block'; tab('gen'); }
 async function unlock(){
-  if(await sha('CMA-ADMIN|'+document.getElementById('pin').value.trim())===PIN_HASH){document.getElementById('lock').style.display='none';document.getElementById('gen').style.display='block';try{sessionStorage.setItem('cma_admin','1')}catch(e){}}
-  else document.getElementById('perr').style.display='block';
+  if(await sha('CMA-ADMIN|'+$('pin').value.trim())===PIN_HASH){ try{sessionStorage.setItem('cma_admin','1')}catch(e){} show(); }
+  else $('perr').style.display='block';
 }
-try{if(sessionStorage.getItem('cma_admin')){document.getElementById('lock').style.display='none';document.getElementById('gen').style.display='block'}}catch(e){}
+try{ if(sessionStorage.getItem('cma_admin')) show(); }catch(e){}
 
-/* نفس خوارزمية التطبيق تمامًا */
+/* ===== الاتصال بالخادم ===== */
+let KEY=''; try{ KEY=localStorage.getItem('cma_admin_key')||''; }catch(e){}
+let DATA=null, CUR='gen', AFTER_KEY='subs';
+async function api(path,body){
+  const r=await fetch(API+path,{method:body?'POST':'GET',headers:{'X-Admin-Key':KEY,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  if(r.status===401){ KEY=''; try{localStorage.removeItem('cma_admin_key')}catch(e){} throw new Error('key'); }
+  return r.json();
+}
+function tab(t){
+  CUR=t;
+  ['gen','subs','reps'].forEach(x=>$('t-'+x).classList.toggle('on',x===t));
+  ['gen','subs','reps','key'].forEach(x=>$('p-'+x).style.display='none');
+  if(t!=='gen' && !KEY){ AFTER_KEY=t; $('p-key').style.display='block'; return; }
+  $('p-'+t).style.display='block';
+  if(t!=='gen') load(false);
+}
+async function saveKey(){
+  KEY=$('akey').value.trim(); $('kerr').style.display='none';
+  try{ await api('/admin/stats'); try{localStorage.setItem('cma_admin_key',KEY)}catch(e){} tab(AFTER_KEY); }
+  catch(e){ $('kerr').style.display='block'; }
+}
+async function load(force){
+  if(DATA && !force){ render(); return; }
+  try{ DATA=await api('/admin/stats'); render(); }
+  catch(e){ if(e.message==='key') tab(CUR); else alert('تعذّر الاتصال بالخادم'); }
+}
+const money=(u,j)=>[u?('$'+(+u).toFixed(2)):'',j?((+j).toFixed(2)+' د.أ'):''].filter(Boolean).join(' + ')||'0';
+function render(){
+  const d=DATA, t=d.total, repName={}; d.reps.forEach(r=>repName[r.code]=r.name);
+  $('kpis').innerHTML=[
+    [t.count,'إجمالي المشتركين'],
+    [t.byVia.dodo||0,'بالبطاقة (Dodo)'],[t.byVia.paypal||0,'PayPal'],[t.byVia.cliq||0,'CliQ'],
+    ['$'+(t.USD||0).toFixed(0),'الإيرادات بالدولار'],[(t.JOD||0).toFixed(0)+' د.أ','الإيرادات بالدينار'],
+    [d.installs,'أجهزة فتحت التطبيق'],[d.visitors,'زوار الصفحة الرئيسية']
+  ].map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+  $('sales').innerHTML=d.sales.length?d.sales.map(s=>`<tr><td class="en">${esc(s.t.slice(0,16).replace('T',' '))}</td><td>${VIA[s.v]||esc(s.v)}</td><td class="en">${s.c==='USD'?'$'+s.a:s.a+' JOD'}</td><td class="en">${esc(s.d.slice(0,4)+'-'+s.d.slice(4))}</td><td>${s.r?esc(repName[s.r]||s.r)+' <span class="muted">('+(s.c==='USD'?'$':'')+s.k+(s.c==='JOD'?' د.أ':'')+')</span>':'—'}</td></tr>`).join(''):'<tr><td colspan="5" class="muted">لا توجد اشتراكات بعد</td></tr>';
+  $('reps').innerHTML=d.reps.length?d.reps.sort((a,b)=>(b.sales||0)-(a.sales||0)).map(r=>{
+    const dueU=(r.earnUSD||0)-(r.paidUSD||0), dueJ=(r.earnJOD||0)-(r.paidJOD||0);
+    return `<div class="rep"><div class="top"><div><b>${esc(r.name)}</b> <span class="pill">${r.code}</span><div class="muted en" style="text-align:right">${esc(r.phone)}</div><div class="muted">${esc(r.pay)}</div></div>
+      <div style="text-align:left"><div><b>${r.sales||0}</b> <span class="muted">اشتراك</span></div><div class="muted">العمولة: ${money(r.earnUSD,r.earnJOD)}</div><div class="muted">دُفع: ${money(r.paidUSD,r.paidJOD)}</div><div style="color:#b91c1c;font-weight:700">المستحق: ${money(dueU,dueJ)}</div></div></div>
+      <div class="acts"><button class="sm g" onclick="sendRep('${r.code}')">أرسل له الرابط عبر واتساب</button><button class="sm l" onclick="copyLink('${r.code}')">نسخ رابط التسويق</button><button class="sm l" onclick="payRep('${r.code}')">سجّل دفعة له</button><button class="sm r" onclick="delRep('${r.code}')">حذف</button></div></div>`;
+  }).join(''):'<p style="margin-top:12px">لا يوجد مندوبون بعد.</p>';
+}
+const repLink=c=>SITE+'?ref='+c;
+const repPanel=r=>SITE+'rep.html?c='+r.code+'&t='+r.token;
+function repMsg(r){
+  return `أهلًا ${r.name} 🌟\nأهلًا بك مندوبًا لتسويق تطبيق «CMA بالعربي» من Dahshan Soft.\n\nعمولتك: 30% من كل اشتراك يأتي عن طريقك (حوالي 29.70$ أو 21 دينارًا لكل مشترك).\n\n🔗 رابطك الخاص للتسويق (انشره):\n${repLink(r.code)}\n\n🎟️ كود المندوب الخاص بك: ${r.code}\n(اطلب من المشترك كتابته في صفحة الدفع داخل التطبيق إن لم يدخل من رابطك)\n\n📊 صفحتك لمتابعة مبيعاتك وعمولتك (لا تشاركها مع أحد):\n${repPanel(r)}\n\nبالتوفيق!`;
+}
+function sendRep(code){ const r=DATA.reps.find(x=>x.code===code); window.open('https://wa.me/'+(r.phone||'')+'?text='+encodeURIComponent(repMsg(r)),'_blank'); }
+async function copyLink(code){ try{ await navigator.clipboard.writeText(repLink(code)); alert('تم نسخ الرابط:\n'+repLink(code)); }catch(e){ prompt('انسخ الرابط:',repLink(code)); } }
+async function addRep(){
+  const name=$('rName').value.trim(); if(!name){ alert('اكتب اسم المندوب'); return; }
+  const j=await api('/admin/rep-add',{name,phone:$('rPhone').value,pay:$('rPay').value});
+  if(!j.ok){ alert('تعذّر التسجيل'); return; }
+  $('rName').value=$('rPhone').value=$('rPay').value='';
+  DATA.reps.push(j.rep); render();
+  if(confirm('تم تسجيل '+j.rep.name+' — كوده '+j.rep.code+'\nهل ترسل له رابطه الآن عبر واتساب؟')) sendRep(j.rep.code);
+}
+async function payRep(code){
+  const r=DATA.reps.find(x=>x.code===code);
+  const a=prompt('المبلغ الذي دفعته للمندوب '+r.name+' (رقم فقط):'); if(!a||!(+a>0)) return;
+  const cur=confirm('اضغط «موافق» إذا كان المبلغ بالدينار، أو «إلغاء» إذا كان بالدولار')?'JOD':'USD';
+  const j=await api('/admin/rep-pay',{code,amount:+a,cur}); if(j.ok){ Object.assign(r,j.rep); render(); }
+}
+async function delRep(code){
+  const r=DATA.reps.find(x=>x.code===code);
+  if(!confirm('حذف المندوب '+r.name+'؟ لن يعمل رابطه بعد ذلك، ولا يمكن التراجع.')) return;
+  await api('/admin/rep-del',{code}); DATA.reps=DATA.reps.filter(x=>x.code!==code); render();
+}
+async function addSale(){
+  if(!KEY){ AFTER_KEY='gen'; tab('subs'); return; }
+  const dev=$('dev').value.replace(/[\s\-]/g,'').toUpperCase(), n=parseInt($('n').value,10)||1;
+  try{
+    const j=await api('/admin/sale',{dev,n,via:'cliq',amount:+$('sAmt').value,cur:$('sCur').value,ref:$('sRef').value.trim()});
+    $('sMsg').textContent=j.ok?('✓ تم التسجيل'+(j.sale.r?' — عمولة المندوب '+j.sale.k:(($('sRef').value.trim())?' — كود المندوب غير موجود، سُجّل بدون عمولة':''))):'تعذّر التسجيل';
+    DATA=null;
+  }catch(e){ $('sMsg').textContent='تعذّر التسجيل'; }
+}
+
+/* ===== مولّد الرموز: نفس خوارزمية التطبيق تمامًا ===== */
 const _ck=['d954ab18bb44d68c','2f03fa21d1026517','93bf4c39e821cace','3836da43d17b4704'].map(s=>s.split('').reverse().join('')).join('');
 async function shortCode(dev,plan,n){
   const key=await crypto.subtle.importKey('raw',Uint8Array.from(_ck.match(/../g).map(x=>parseInt(x,16))),{name:'HMAC',hash:'SHA-256'},false,['sign']);
@@ -67,17 +226,18 @@ async function tinyCodes(dev,n){
   return out;
 }
 async function make(){
-  const dev=document.getElementById('dev').value.replace(/[\s\-]/g,'').toUpperCase();
-  const n=parseInt(document.getElementById('n').value,10)||1;
-  const ph=document.getElementById('ph').value.replace(/\D/g,'');
-  document.getElementById('gerr').style.display=dev.length===8?'none':'block';
+  const dev=$('dev').value.replace(/[\s\-]/g,'').toUpperCase();
+  const n=parseInt($('n').value,10)||1;
+  const ph=$('ph').value.replace(/\D/g,'');
+  $('gerr').style.display=dev.length===8?'none':'block';
   if(dev.length!==8)return;
   const c=await tinyCodes(dev,n);
   const rows=[['1','سنة واحدة'],['2','سنتان'],['L','مدى الحياة']].map(([k,t])=>{
     const msg=`أهلًا بك 🌟\nرمز تفعيل تطبيق «CMA بالعربي» (${t}): ${c[k]}\nافتح التطبيق ← تفعيل التطبيق ← اكتب الرمز ← تفعيل.\nبالتوفيق في امتحانك!`;
     return `<div class="row"><span>${t}</span><b>${c[k]}</b></div>`+(ph?`<button class="wa" onclick="window.open('https://wa.me/${ph}?text=${encodeURIComponent(msg)}','_blank')">أرسل رمز «${t}» عبر واتساب</button>`:'');
   }).join('');
-  const r=document.getElementById('res');r.innerHTML=`<p>رمز الجهاز <b dir="ltr">${dev.slice(0,4)}-${dev.slice(4)}</b> • الطلب ${n}</p>`+rows;r.style.display='block';
+  const r=$('res');r.innerHTML=`<p>رمز الجهاز <b dir="ltr">${dev.slice(0,4)}-${dev.slice(4)}</b> • الطلب ${n}</p>`+rows;r.style.display='block';
+  $('cliqRec').style.display='block'; $('sMsg').textContent='';
 }
 </script>
 </body>

@@ -1,5 +1,5 @@
 /* CMA بالعربي – Service Worker: يجعل التطبيق يعمل بدون إنترنت بعد أول فتح */
-const CACHE = "cma-v4";   // غيّر الرقم عند كل تحديث للتطبيق (cma-v2، cma-v3 ...)
+const CACHE = "cma-v5";   // غيّر الرقم عند كل تحديث للتطبيق (cma-v2، cma-v3 ...)
 const SHELL = ["./", "index.html", "manifest.json", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

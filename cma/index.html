@@ -22,6 +22,7 @@ body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--bg);c
 .logo{width:96px;height:96px;border-radius:24px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
 h1{font-size:2.4rem;line-height:1.3;margin-top:14px;font-weight:700}
 .sub{opacity:.85;font-size:1rem;margin-top:4px}
+.visits{margin-top:12px;font-size:.85rem;opacity:.9;display:none}.visits b{font-family:Arial,sans-serif;font-size:1rem}
 .badge{display:inline-block;margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 14px;border-radius:30px;font-size:.82rem;font-weight:600}
 main{max-width:620px;margin:-50px auto 0;padding:0 16px 30px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:18px}
@@ -65,6 +66,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;
   <h1>CMA بالعربي</h1>
   <div class="sub">التحضير لامتحان المحاسب الإداري المعتمد بشرح عربي</div>
   <span class="badge">نظام IMA الجديد مع الحالات العملية • عربي وEnglish • أندرويد • آيفون • ويب</span>
+  <div class="visits" id="visits">👁 عدد الزوار: <b id="vcount">0</b></div>
 </div>
 
 <main>
@@ -155,6 +157,20 @@ el.classList.add("rec");
 el.querySelector("b").insertAdjacentHTML("beforeend", ' <span class="tag">مناسب لجهازك</span>');
 el.parentNode.insertBefore(el, el.parentNode.firstChild);
 if (isIOS) document.getElementById("andNote").style.display = "none";
+/* رابط المندوب + عدّاد الزوار */
+const API = "https://cma-api.zakerleee.workers.dev";
+(function(){
+  const q = new URLSearchParams(location.search).get("ref");
+  let ref = "";
+  try{ if(q) localStorage.setItem("cma_ref", q.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5)); ref = localStorage.getItem("cma_ref") || ""; }catch(e){}
+  if(ref) document.querySelectorAll('a[href^="app/"]').forEach(a => { a.href += (a.href.includes("?") ? "&" : "?") + "ref=" + ref; });
+  let isNew = "0";
+  try{ if(!localStorage.getItem("cma_vis")){ isNew = "1"; } }catch(e){}
+  fetch(API + "/hit?new=" + isNew, {cache:"no-store"}).then(r => r.json()).then(j => {
+    try{ if(isNew === "1") localStorage.setItem("cma_vis", "1"); }catch(e){}
+    if(j.visitors > 0){ document.getElementById("vcount").textContent = j.visitors.toLocaleString("en-US"); document.getElementById("visits").style.display = "block"; }
+  }).catch(() => {});
+})();
 function openSheet(){ document.getElementById("sheet").classList.add("show"); }
 function closeSheet(){ document.getElementById("sheet").classList.remove("show"); }
 </script>
