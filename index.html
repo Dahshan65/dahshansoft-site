@@ -441,10 +441,11 @@ html[lang=en] .feat .go{direction:ltr}
   </article>
   <article class="ac rv" id="cma" data-cat="edu" data-k="CMA بالعربي cma in arabic المحاسب الإداري المعتمد certified management accountant محاسبة محاسب امتحان IMA شهادة مهنية accounting exam prometric" style="--a:#1d4ed8;--a2:#0b1f3a;--t:#e6ecfb">
     <span class="new" data-en="New">جديد</span><div class="ah"><img class="ai" src="cma/icon.png" alt="" loading="lazy"><div><h3 data-en="CMA in Arabic">CMA بالعربي</h3><small data-en="Certified Management Accountant exam prep">التحضير لامتحان المحاسب الإداري المعتمد</small></div></div>
-    <video controls playsinline preload="none" poster="cma/cma-poster.jpg" width="1280" height="720" aria-label="شرح تطبيق CMA بالعربي" style="display:block;width:100%;height:auto;aspect-ratio:16/9;margin:4px 0 12px;border-radius:16px;background:#0B1F3A;box-shadow:0 8px 20px rgba(0,0,0,.15)">
+    <video id="cmaVid" controls playsinline preload="none" poster="cma/cma-poster.jpg" width="1280" height="720" aria-label="شرح تطبيق CMA بالعربي" style="display:block;width:100%;height:auto;aspect-ratio:16/9;margin:4px 0 12px;border-radius:16px;background:#0B1F3A;box-shadow:0 8px 20px rgba(0,0,0,.15)">
       <source src="cma/cma-tutorial.mp4" type="video/mp4">
       <a href="cma/cma-tutorial.mp4" data-en="Download the CMA video">حمّل فيديو شرح التطبيق</a>
     </video>
+    <p style="margin:-4px 0 12px;text-align:center"><a href="#cma" id="cmaVidSw" onclick="cmaVideo(cmaVidLang==='en'?'ar':'en');return false" style="font-weight:700;color:#1d4ed8;text-decoration:none">🎬 Watch the app tour in English</a></p>
     <span class="pill" data-en="🎓 Parts 1 &amp; 2 – the new IMA format with case-based questions">🎓 الجزآن الأول والثاني – نظام IMA الجديد مع الحالات العملية</span>
     <p class="desc" data-en="Everything a CMA candidate needs, explained in Arabic: all 12 sections, flashcards, mind maps, solved examples, and a Prometric-style exam simulator with case-based questions.">كل ما يحتاجه المتقدم لامتحان CMA بشرح عربي: المواضيع الاثنا عشر، وبطاقات وخرائط ذهنية وأمثلة محلولة، ومحاكي امتحان بنمط Prometric مع الحالات العملية.</p>
     <div class="plats"><span class="pf" data-en="🤖 Android">🤖 أندرويد</span><span class="pf" data-en="🍎 iPhone">🍎 آيفون</span><span class="pf" data-en="🌐 Web">🌐 متصفح</span></div>
@@ -601,6 +602,19 @@ function setLang(l){
   document.getElementById('lAr').classList.toggle('on', !en);
   document.getElementById('lEn').classList.toggle('on', en);
   try { localStorage.setItem('ds_lang', l); } catch(e){}
+  if (typeof cmaVideo === 'function') cmaVideo(l);
+}
+/* فيديو CMA: عربي أو إنجليزي */
+let cmaVidLang = 'ar';
+function cmaVideo(l){
+  const v = document.getElementById('cmaVid'), sw = document.getElementById('cmaVidSw');
+  if (!v || l === cmaVidLang) { if (sw) sw.textContent = cmaVidLang === 'en' ? '🎬 شاهد الشرح بالعربي' : '🎬 Watch the app tour in English'; return; }
+  const en = l === 'en'; cmaVidLang = l;
+  v.pause(); v.poster = en ? 'cma/cma-poster-en.jpg' : 'cma/cma-poster.jpg';
+  v.querySelector('source').src = en ? 'cma/cma-tutorial-en.mp4?v=2' : 'cma/cma-tutorial.mp4';
+  v.setAttribute('aria-label', en ? 'CMA Prep app tour in English' : 'شرح تطبيق CMA بالعربي');
+  v.load();
+  sw.textContent = en ? '🎬 شاهد الشرح بالعربي' : '🎬 Watch the app tour in English';
 }
 let saved = null; try { saved = localStorage.getItem('ds_lang'); } catch(e){}
 setLang(saved || 'ar');   // العربية هي الافتراضية دائمًا
