@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>مولّد رموز تفعيل CMA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#f6f7f9;color:#0f172a;padding:20px}
+.box{max-width:460px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+h1{font-size:20px;margin-bottom:4px}p{color:#64748b;font-size:14px;line-height:1.8}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input{width:100%;height:48px;border:1px solid #cbd5e1;border-radius:10px;padding:0 12px;font-size:20px;text-align:center;letter-spacing:2px;direction:ltr}
+button{width:100%;height:48px;border:0;border-radius:10px;background:#0b1f3a;color:#fff;font-size:16px;font-weight:700;margin-top:14px;cursor:pointer}
+.res{margin-top:16px;display:none}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid #e2e8f0;border-radius:10px;margin-top:8px}
+.row b{font-size:30px;font-family:Arial;letter-spacing:4px;color:#1d4ed8}
+.wa{background:#16a34a;margin-top:6px;height:40px;font-size:14px}
+.err{color:#b91c1c;font-weight:700;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<div class="box" id="lock">
+  <h1>مولّد رموز التفعيل</h1>
+  <p>تطبيق CMA بالعربي — Dahshan Soft</p>
+  <label>الرمز السري</label>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="off">
+  <button onclick="unlock()">دخول</button>
+  <div class="err" id="perr">الرمز السري غير صحيح</div>
+</div>
+
+<div class="box" id="gen" style="display:none">
+  <h1>رمز تفعيل جديد</h1>
+  <p>انسخ من رسالة الطالب على واتساب: رمز الجهاز ورقم الطلب.</p>
+  <label>رمز الجهاز</label>
+  <input id="dev" placeholder="XXXX-XXXX" autocomplete="off" style="text-transform:uppercase">
+  <label>رقم الطلب</label>
+  <input id="n" type="number" min="1" value="1">
+  <label>رقم واتساب الطالب (اختياري، لإرسال الرمز)</label>
+  <input id="ph" placeholder="9627XXXXXXXX" inputmode="tel">
+  <button onclick="make()">أنشئ الرموز</button>
+  <div class="err" id="gerr">رمز الجهاز يجب أن يكون 8 أحرف</div>
+  <div class="res" id="res"></div>
+</div>
+
+<script>
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const PIN_HASH='fafd89b5246bb5c85838ec1ad3ccbb7f0eba89701eed38c3ce2df154afd351a7';
+async function unlock(){
+  if(await sha('CMA-ADMIN|'+document.getElementById('pin').value.trim())===PIN_HASH){document.getElementById('lock').style.display='none';document.getElementById('gen').style.display='block';try{sessionStorage.setItem('cma_admin','1')}catch(e){}}
+  else document.getElementById('perr').style.display='block';
+}
+try{if(sessionStorage.getItem('cma_admin')){document.getElementById('lock').style.display='none';document.getElementById('gen').style.display='block'}}catch(e){}
+
+/* نفس خوارزمية التطبيق تمامًا */
+const _ck=['d954ab18bb44d68c','2f03fa21d1026517','93bf4c39e821cace','3836da43d17b4704'].map(s=>s.split('').reverse().join('')).join('');
+async function shortCode(dev,plan,n){
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(_ck.match(/../g).map(x=>parseInt(x,16))),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const s=new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode('CMA-S|'+dev+'|'+plan+'|'+n)));
+  const o=s[s.length-1]&15;const v=((s[o]&127)<<24|s[o+1]<<16|s[o+2]<<8|s[o+3])%1000000;
+  return String(v).padStart(6,'0');
+}
+async function tinyCodes(dev,n){
+  const out={};
+  for(const plan of['1','2','L']){let k=0,c;do{const h=await shortCode(dev,'T'+plan+(k?'#'+k:''),n);c=h.slice(-2);k++}while(Object.values(out).includes(c));out[plan]=c}
+  return out;
+}
+async function make(){
+  const dev=document.getElementById('dev').value.replace(/[\s\-]/g,'').toUpperCase();
+  const n=parseInt(document.getElementById('n').value,10)||1;
+  const ph=document.getElementById('ph').value.replace(/\D/g,'');
+  document.getElementById('gerr').style.display=dev.length===8?'none':'block';
+  if(dev.length!==8)return;
+  const c=await tinyCodes(dev,n);
+  const rows=[['1','سنة واحدة'],['2','سنتان'],['L','مدى الحياة']].map(([k,t])=>{
+    const msg=`أهلًا بك 🌟\nرمز تفعيل تطبيق «CMA بالعربي» (${t}): ${c[k]}\nافتح التطبيق ← تفعيل التطبيق ← اكتب الرمز ← تفعيل.\nبالتوفيق في امتحانك!`;
+    return `<div class="row"><span>${t}</span><b>${c[k]}</b></div>`+(ph?`<button class="wa" onclick="window.open('https://wa.me/${ph}?text=${encodeURIComponent(msg)}','_blank')">أرسل رمز «${t}» عبر واتساب</button>`:'');
+  }).join('');
+  const r=document.getElementById('res');r.innerHTML=`<p>رمز الجهاز <b dir="ltr">${dev.slice(0,4)}-${dev.slice(4)}</b> • الطلب ${n}</p>`+rows;r.style.display='block';
+}
+</script>
+</body>
+</html>
