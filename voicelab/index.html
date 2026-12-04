@@ -91,6 +91,12 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
 .feat b{display:block;font-size:17px;margin:6px 0}
 .progress{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:10px;display:none}
 .progress i{display:block;height:100%;width:0;background:var(--accent2);transition:width .3s}
+.password-field{position:relative}
+.password-field input{width:100%;padding-right:49px;min-height:44px}
+.password-toggle{position:absolute;top:50%;right:3px;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--text);cursor:pointer}
+.password-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:10px}
+.password-slash{display:none}
+.password-toggle[data-visible] .password-slash{display:block}
 </style>
 </head>
 <body>
@@ -112,7 +118,10 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
       <label>اسم المستخدم (أو بريدك الإلكتروني)</label>
       <input type="text" id="aUser" autocomplete="username" dir="ltr" placeholder="name@example.com">
       <label>كلمة المرور</label>
-      <input type="password" id="aPass" autocomplete="current-password" dir="ltr" placeholder="6 أحرف على الأقل">
+      <div class="password-field">
+        <input type="password" id="aPass" autocomplete="current-password" dir="ltr" placeholder="6 أحرف على الأقل">
+        <button type="button" class="password-toggle" aria-controls="aPass" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="password-slash" d="M3 3l18 18"/></svg></button>
+      </div>
       <div style="margin-top:16px"><button class="btn main wide" id="aGo">ابدأ التجربة المجانية</button></div>
       <p class="muted" id="aHint" style="text-align:center">بإنشاء حساب توافق على <a href="https://dahshansoft.com/terms.html" target="_blank">الشروط</a> و<a href="https://dahshansoft.com/privacy.html" target="_blank">سياسة الخصوصية</a>.</p>
     </div>
@@ -227,8 +236,14 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
     <div class="card" id="accInfo"></div>
     <div class="card" style="margin-top:18px">
       <b>تغيير كلمة المرور</b>
-      <label>كلمة المرور الحالية</label><input type="password" id="oldPass" dir="ltr">
-      <label>كلمة المرور الجديدة</label><input type="password" id="newPass" dir="ltr">
+      <label>كلمة المرور الحالية</label><div class="password-field">
+        <input type="password" id="oldPass" dir="ltr">
+        <button type="button" class="password-toggle" aria-controls="oldPass" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="password-slash" d="M3 3l18 18"/></svg></button>
+      </div>
+      <label>كلمة المرور الجديدة</label><div class="password-field">
+        <input type="password" id="newPass" dir="ltr">
+        <button type="button" class="password-toggle" aria-controls="newPass" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="password-slash" d="M3 3l18 18"/></svg></button>
+      </div>
       <div style="margin-top:12px"><button class="btn" id="chPass">حفظ</button></div>
     </div>
     <div class="card" style="margin-top:18px">
@@ -247,6 +262,16 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
 <div class="toast" id="toast"></div>
 
 <script>
+document.querySelectorAll('.password-toggle').forEach(button => {
+  const password = document.getElementById(button.getAttribute('aria-controls'));
+  button.addEventListener('click', () => {
+    const show = password.type === 'password';
+    password.type = show ? 'text' : 'password';
+    button.toggleAttribute('data-visible', show);
+    button.setAttribute('aria-label', show ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور');
+  });
+});
+
 const API = 'https://voicelab-api.waeldahshan.workers.dev';
 const WA = '962779221235';
 const CHUNK = 2800;
