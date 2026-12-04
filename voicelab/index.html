@@ -106,6 +106,10 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
 .voice-pronunciation label{min-width:0;flex:1 1 125px;margin-bottom:0}
 .voice-pronunciation input{margin-top:4px}
 .voice-subtitle[hidden]{display:none}
+
+.studio-head{margin:16px 0}.studio-head h1{margin:0}.studio-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:16px}
+.studio-layout .card{min-width:0}.studio-label{font-size:17px;color:var(--text);font-weight:800;margin:0 0 10px}.studio-editor textarea{min-height:260px}.studio-meta{margin-top:8px}.studio-meta label{margin:0}.studio-target{display:flex;align-items:center;gap:12px}.studio-target select{width:auto}.studio-voice{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}.studio-voice .star{min-height:44px}.studio-listen{margin:12px 0}.studio-settings summary{padding:4px 0}.studio-settings #go,.studio-dialog .main{background:var(--accent2);color:var(--bg)}.studio-settings .btn,.studio-result .btn{min-height:44px}.studio-result{grid-column:1/-1;margin:0}.project-save[hidden]{display:none}.project-save input{min-width:0;flex:1 1 130px}.studio-dialog{width:min(480px,calc(100% - 24px));max-height:85vh;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px}.studio-dialog::backdrop{background:#060815b8}.project-row{flex-wrap:nowrap;margin-top:8px}.project-item{flex:1;min-width:0;justify-content:space-between;overflow-wrap:anywhere;white-space:normal;text-align:start}.studio-nav a:focus-visible,.voice-tools button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+@media(max-width:760px){.studio-layout{grid-template-columns:minmax(0,1fr);gap:12px}.studio-head h1{font-size:21px}.studio-editor textarea{min-height:176px}.studio-editor .voice-tools{gap:6px}.studio-editor .voice-tools .btn{min-height:40px;padding:5px 9px}.studio-editor,.studio-settings{padding:14px}.studio-nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}.studio-nav a{display:grid;place-items:center;padding:8px 2px;text-align:center;min-height:44px;font-size:14px}.studio-nav [data-p="plans"]{display:none}.studio-nav a.on{color:var(--accent2)}#app>header{position:static;backdrop-filter:none}#app{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#app:not([hidden])~.toast{bottom:calc(70px + env(safe-area-inset-bottom))}#statusBar{font-size:13px;gap:6px}#statusBar .meter{min-width:80px}.voices,.plans{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
 </style>
 </head>
 <body>
@@ -150,7 +154,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
 <div id="app" hidden>
 <header><div class="bar">
   <a class="logo" href="#/convert"><img src="icon.png" alt=""> VoiceLab</a>
-  <nav>
+  <nav class="studio-nav" aria-label="التنقل الرئيسي">
     <a href="#/convert" data-p="convert">تحويل النص</a>
     <a href="#/voices" data-p="voices">الأصوات</a>
     <a href="#/history" data-p="history">السجل</a>
@@ -165,33 +169,46 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
 
   <!-- التحويل -->
   <section class="page" id="page-convert">
-    <div class="grid2">
-      <div class="card">
+    <div class="studio-head row between">
+      <h1>تحويل النص إلى صوت</h1>
+      <div class="row"><button type="button" class="btn sm" id="openProjects">المشاريع</button><button type="button" class="btn sm" id="saveProject">حفظ المشروع</button></div>
+    </div>
+    <div class="studio-layout">
+      <div class="card studio-editor">
+        <label for="text" class="studio-label">نص التسجيل</label>
         <div class="row voice-tools" role="group" aria-label="إعدادات جاهزة">
           <button type="button" class="btn sm" data-preset="reel" aria-pressed="false">ريلز</button>
           <button type="button" class="btn sm" data-preset="lesson" aria-pressed="false">شرح درس</button>
           <button type="button" class="btn sm" data-preset="ad" aria-pressed="false">إعلان</button>
           <button type="button" class="btn sm" data-preset="story" aria-pressed="false">سرد قصة</button>
         </div>
-        <textarea id="text" placeholder="اكتب أو الصق النص هنا بالعربي أو بالإنجليزي..."></textarea>
-        <div class="row between" style="margin-top:8px">
-          <span class="muted" id="count">0 حرف</span>
-          <div class="row">
-            <label class="btn sm" style="margin:0">📄 فتح ملف نصي<input type="file" id="file" accept=".txt" hidden></label>
-            <button class="btn sm" id="clear">مسح</button>
-          </div>
+        <textarea id="text" dir="auto" placeholder="اكتب النص أو الصقه هنا..."></textarea>
+        <div class="row between studio-meta">
+          <div class="row"><span class="muted" id="count">0 حرف</span><span id="voiceEstimate" class="muted"></span></div>
+          <div class="row"><label class="btn sm file-action" tabindex="0">فتح ملف نصي<input type="file" id="file" accept=".txt" hidden></label><button class="btn sm" id="clear">مسح</button></div>
         </div>
-<div class="row voice-tools">
-          <button type="button" class="btn sm" id="previewLine">▶ معاينة أول جملة</button>
-          <button type="button" class="btn sm" id="insertPause">أضف وقفة</button>
-          <span id="voiceEstimate" class="muted"></span>
-        </div>
+        <label class="studio-target" for="voiceTarget">المدة المستهدفة <select id="voiceTarget"><option value="0">بدون هدف</option><option value="15">15 ثانية</option><option value="30">30 ثانية</option></select></label>
+      </div>
+      <div class="card studio-settings">
+        <label for="voice" class="studio-label">الصوت <span class="muted" id="vcount"></span></label>
+        <div class="studio-voice"><select id="voice"></select><button type="button" class="star" id="favBtn" aria-label="المفضلة" title="المفضلة">★</button></div>
+        <label for="lang">اللغة</label>
+        <select id="lang"><option value="auto">تلقائي حسب النص</option><option value="ar">العربية</option><option value="en">الإنجليزية</option></select>
+        <div class="row studio-listen"><button type="button" class="btn sm" id="sampleBtn">استمع لعينة</button><button type="button" class="btn sm" id="previewLine">معاينة أول جملة</button></div>
         <details class="voice-advanced">
-          <summary>النطق والحوار والترجمة</summary>
+          <summary>إعدادات متقدمة</summary>
+          <label>السرعة <span class="val" id="rateV">0%</span></label>
+        <input type="range" id="rate" min="-50" max="100" value="0">
+        <label>طبقة الصوت <span class="val" id="pitchV">0%</span></label>
+        <input type="range" id="pitch" min="-50" max="50" value="0">
+        <label>مستوى الصوت <span class="val" id="volumeV">0%</span></label>
+        <input type="range" id="volume" min="-50" max="50" value="0">
+          <div class="row studio-listen"><button type="button" class="btn sm" id="reset">إعادة ضبط الصوت</button><button type="button" class="btn sm" id="insertPause">أضف وقفة</button></div>
           <div class="row">
             <label class="voice-check"><input type="checkbox" id="voiceDialogue"> حوار بصوتين</label>
             <label class="voice-check"><input type="checkbox" id="voiceSubtitles"> تصدير ترجمة SRT</label>
           </div>
+          <label class="voice-check"><input type="checkbox" id="reuseSentences"> أعد استخدام الجمل غير المعدّلة</label><p class="muted">يحفظ صوت الجمل مؤقتًا أثناء العمل في هذا التبويب.</p>
           <div id="secondVoicePanel" hidden>
             <label for="secondVoice">صوت المتحدث الثاني</label>
             <select id="secondVoice"></select>
@@ -204,38 +221,26 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
           </div>
           <div id="pronRules" class="row"></div>
         </details>
+        <button type="button" class="btn main wide" id="go">تحويل إلى صوت</button>
         <div class="progress" id="prog"><i></i></div>
-        <div class="result" id="result">
+      </div>
+      <div class="card result studio-result" id="result">
           <div class="row between"><b>✅ تم التحويل</b><span class="muted" id="resInfo"></span></div>
           <audio id="player" controls></audio>
           <div class="row">
             <a class="btn" id="dl" href="#" download="voicelab.mp3">⬇️ تنزيل MP3</a>
             <a class="btn voice-subtitle" id="dlSrt" download="voicelab.srt" hidden>⬇️ تنزيل SRT</a>
-            <a class="btn" href="#/history">السجل</a>
+            <button type="button" class="btn share-recording" id="shareRecording">مشاركة التسجيل</button>
           </div>
         </div>
-      </div>
-      <div class="card">
-        <label>اللغة</label>
-        <select id="lang"><option value="auto">تلقائي حسب النص</option><option value="ar">العربية</option><option value="en">الإنجليزية</option></select>
-        <label>الصوت <span class="muted" id="vcount"></span></label>
-        <div class="row" style="flex-wrap:nowrap">
-          <select id="voice"></select>
-          <button class="star" id="favBtn" title="مفضلة">★</button>
-        </div>
-        <label>السرعة <span class="val" id="rateV">0%</span></label>
-        <input type="range" id="rate" min="-50" max="100" value="0">
-        <label>طبقة الصوت <span class="val" id="pitchV">0%</span></label>
-        <input type="range" id="pitch" min="-50" max="50" value="0">
-        <label>مستوى الصوت <span class="val" id="volumeV">0%</span></label>
-        <input type="range" id="volume" min="-50" max="50" value="0">
-        <div class="row" style="margin:14px 0">
-          <button class="btn sm" id="reset">إعادة الضبط</button>
-          <button class="btn sm" id="sampleBtn">▶ استمع لعينة</button>
-        </div>
-        <button class="btn main wide" id="go">🎧 تحويل إلى صوت</button>
-      </div>
     </div>
+    <dialog id="projectDialog" aria-labelledby="projectHeading" class="studio-dialog">
+      <div class="row between"><h2 id="projectHeading">مشاريعي</h2><form method="dialog"><button class="btn sm">إغلاق</button></form></div>
+      <p class="muted">المشاريع محفوظة في هذا المتصفح.</p>
+      <div class="row project-save" id="projectSaveForm" hidden><input type="text" id="projectTitle" aria-label="اسم المشروع" maxlength="80" placeholder="اسم المشروع"><button type="button" class="btn main" id="confirmProjectSave">حفظ</button></div>
+      <p class="muted" id="projectFeedback" role="status" hidden></p>
+      <div id="projectList"></div>
+    </dialog>
   </section>
 
   <!-- الأصوات -->
@@ -273,6 +278,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
   <section class="page" id="page-account" hidden>
     <h1>حسابي</h1>
     <div class="card" id="accInfo"></div>
+    <p><a class="btn" href="#/plans">باقات الاشتراك</a></p>
     <div class="card" style="margin-top:18px">
       <b>تغيير كلمة المرور</b>
       <label>كلمة المرور الحالية</label><div class="password-field">
@@ -381,6 +387,8 @@ $('#aGo').onclick = async () => {
 };
 function logout(expired){
   TOKEN = null; ME = null; store.del('token');
+  activeProjectId = null; sentenceAudio = new Map(); currentRecording = null;
+  $('#player').pause(); $('#result').style.display = 'none';
   $('#app').hidden = true; $('#guest').hidden = false; setMode('login');
   if (expired) toast('انتهت الجلسة، سجّل الدخول مرة أخرى');
 }
@@ -541,7 +549,7 @@ async function playSample(voice, btn, text){
   }catch(e){ toast(e.message); if (e.code==='expired'||e.code==='quota') location.hash = '#/plans'; }
   btn.disabled = false; btn.innerHTML = old;
 }
-$('#sampleBtn').onclick = e => { const t = $('#text').value.trim(); playSample($('#voice').value, e.currentTarget, t ? t.slice(0,150) : ''); };
+$('#sampleBtn').onclick = e => { const voice = $('#voice').value; if (!voice) return toast('اختر صوتًا أولًا'); playSample(voice, e.currentTarget); };
 
 const voicePresets = {
   reel: {ar:'ar-SA-HamedNeural', en:'en-US-AndrewNeural', rate:12, pitch:3, volume:3},
@@ -642,7 +650,7 @@ function updateVoiceEstimate(){
   const count = (spoken.match(/[\p{L}\p{N}\p{M}]+/gu) || []).length;
   const speed = (isArabic(spoken) ? 145 : 155) * (1 + params().rate / 100);
   const seconds = count * 60 / speed + (text.split(pauseToken).length - 1) * pauseSeconds;
-  $('#voiceEstimate').textContent = count ? 'المدة التقريبية ' + durationLabel(Math.max(1, seconds)) : '';
+  $('#voiceEstimate').textContent = count ? 'المدة التقريبية ' + fittedDuration(Math.max(1, seconds), +$('#voiceTarget').value) : '';
 }
 $('#voiceDialogue').onchange = () => {
   $('#secondVoicePanel').hidden = !$('#voiceDialogue').checked;
@@ -696,6 +704,7 @@ async function mp3Seconds(blob){
   return frames ? frames * 0.024 : blob.size * 8 / 96000;
 }
 function setVoiceDownload(blob, name, cues){
+  currentRecording = {blob, name};
   if (outputUrl) URL.revokeObjectURL(outputUrl);
   if (subtitleUrl) URL.revokeObjectURL(subtitleUrl);
   outputUrl = URL.createObjectURL(blob);
@@ -710,6 +719,116 @@ function setVoiceDownload(blob, name, cues){
   }
 }
 
+let currentRecording;
+let sentenceAudio = new Map();
+let activeProjectId = null;
+function fittedDuration(seconds, target){
+  const label = durationLabel(seconds);
+  if (!target) return label;
+  const delta = Math.round(seconds - target);
+  if (delta > 0) return label + ' · أطول من الهدف بـ' + fmt(delta) + ' ث';
+  return label + ' · ضمن هدف ' + fmt(target) + ' ث';
+}
+$('#voiceTarget').addEventListener('change', updateVoiceEstimate);
+$('.file-action').addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' '){ event.preventDefault(); $('#file').click(); }
+});
+$('#shareRecording').onclick = async () => {
+  if (!currentRecording) return;
+  const file = new File([currentRecording.blob], currentRecording.name, {type:'audio/mpeg'});
+  const data = {files:[file]};
+  try {
+    if (navigator.share && navigator.canShare?.(data)){
+      await navigator.share(data);
+      return;
+    }
+  } catch (error){
+    if (error.name === 'AbortError') return;
+  }
+  $('#dl').click();
+  toast('نزّل الملف ثم أرسله من واتساب');
+};
+function projectStorageKey(){ return 'projects_' + (ME?.username || ''); }
+function projects(){ return store.get(projectStorageKey(), []); }
+function renderProjects(){
+  const list = $('#projectList');
+  list.replaceChildren();
+  const items = projects();
+  if (!items.length){
+    const message = document.createElement('p');
+    message.className = 'muted'; message.textContent = 'لا توجد مشاريع محفوظة بعد.';
+    list.append(message);
+  }
+  for (const item of items){
+    const row = document.createElement('div'); row.className = 'row project-row';
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'btn project-item';
+    button.textContent = item.title; button.onclick = () => loadStudioProject(item);
+    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn sm danger'; remove.textContent = 'حذف';
+    remove.setAttribute('aria-label', 'حذف مشروع ' + item.title);
+    remove.onclick = () => {
+      if (!confirm('حذف المشروع «' + item.title + '»؟')) return;
+      store.set(projectStorageKey(), projects().filter(project => project.id !== item.id));
+      if (activeProjectId === item.id) activeProjectId = null;
+      renderProjects();
+    };
+    row.append(button, remove); list.append(row);
+  }
+}
+function openProjectDialog(saving){
+  if (!ME) return;
+  if (saving && !$('#text').value.trim()) return toast('اكتب النص أولًا');
+  $('#projectSaveForm').hidden = !saving;
+  $('#projectFeedback').hidden = true;
+  const selected = projects().find(project => project.id === activeProjectId);
+  $('#projectTitle').value = selected?.title || '';
+  renderProjects(); $('#projectDialog').showModal();
+  if (saving) $('#projectTitle').focus();
+}
+$('#openProjects').onclick = () => openProjectDialog(false);
+$('#saveProject').onclick = () => openProjectDialog(true);
+$('#projectTitle').addEventListener('keydown', event => {
+  if (event.key === 'Enter'){ event.preventDefault(); $('#confirmProjectSave').click(); }
+});
+function projectFeedback(message){
+  const feedback = $('#projectFeedback');
+  feedback.textContent = message; feedback.hidden = false;
+}
+$('#confirmProjectSave').onclick = () => {
+  if (!ME) return;
+  const title = $('#projectTitle').value.trim(), text = $('#text').value;
+  if (!title || !text.trim()) return projectFeedback('أدخل اسم المشروع والنص');
+  const items = projects(), selected = items.find(item => item.id === activeProjectId);
+  const updating = selected?.title === title;
+  if (!updating && items.length >= 20) return projectFeedback('الحد 20 مشروعًا. احذف مشروعًا لتوفير مكان.');
+  const id = updating ? selected.id : crypto.randomUUID();
+  const project = {id, title, text, lang:$('#lang').value, voice:$('#voice').value, settings:params(),
+    dialogue:$('#voiceDialogue').checked, second:$('#secondVoice').value, captions:$('#voiceSubtitles').checked,
+    reuse:$('#reuseSentences').checked, target:$('#voiceTarget').value, pronunciation:pronunciationRules};
+  store.set(projectStorageKey(), [project, ...items.filter(item => item.id !== id)]);
+  if (JSON.stringify(projects()[0]) !== JSON.stringify(project)) return projectFeedback('تعذر الحفظ في هذا المتصفح');
+  activeProjectId = id; $('#projectDialog').close(); toast('حُفظ المشروع');
+};
+function loadStudioProject(project){
+  activeProjectId = project.id;
+  $('#text').value = project.text;
+  $('#lang').value = project.lang;
+  $('#text').dispatchEvent(new Event('input'));
+  fillVoiceSelect(project.voice);
+  ['rate','pitch','volume'].forEach(id => { $('#'+id).value = project.settings[id]; });
+  $('#voiceDialogue').checked = project.dialogue;
+  $('#voiceDialogue').dispatchEvent(new Event('change'));
+  if (project.dialogue && VOICES.some(voice => voice.ShortName === project.second)) $('#secondVoice').value = project.second;
+  $('#voiceSubtitles').checked = project.captions;
+  $('#reuseSentences').checked = project.reuse;
+  $('#voiceTarget').value = project.target;
+  pronunciationRules = project.pronunciation.map(rule => ({...rule}));
+  clearPreset(); showVals(); renderPronunciation();
+  $('#player').pause(); $('#result').style.display = 'none';
+  $('#projectDialog').close();
+}
+$('#clear').addEventListener('click', () => {activeProjectId = null;});
+function sentenceKey(part, settings){ return JSON.stringify([part.voice, part.spoken, settings]); }
+
 $('#go').onclick = async () => {
   const text = $('#text').value.trim();
   if (!text) return toast('اكتب النص أولاً');
@@ -717,20 +836,35 @@ $('#go').onclick = async () => {
   const second = $('#secondVoice').value, captions = $('#voiceSubtitles').checked;
   if (!voice || (dialogue && !second)) return toast('اختر الأصوات أولًا');
   if (ME && !ME.active){ toast(ERR.expired); location.hash = '#/plans'; return; }
-  const parts = speechParts(text, dialogue, captions, [voice, second]);
+  const reuse = $('#reuseSentences').checked;
+  const target = +$('#voiceTarget').value;
+  const cache = reuse ? sentenceAudio : new Map();
+  const parts = speechParts(text, dialogue, captions || reuse, [voice, second]);
   const speechCount = parts.filter(part => !part.pause).length;
   if (!speechCount) return toast('أضف نصًا منطوقًا قبل التحويل');
   const chars = parts.reduce((sum, part) => sum + (part.spoken?.length || 0), 0);
-  if (ME && chars > ME.charsLeft) return toast('النص المنطوق ' + fmt(chars) + ' حرف ورصيدك ' + fmt(ME.charsLeft) + ' حرف فقط');
   const settings = params(), blobs = [], cues = [];
+  const needed = new Map();
+  for (const part of parts){
+    if (!part.pause && !cache.has(sentenceKey(part, settings))) needed.set(sentenceKey(part, settings), part.spoken.length);
+  }
+  const requiredChars = Array.from(needed.values()).reduce((sum, length) => sum + length, 0);
+  if (ME && requiredChars > ME.charsLeft) return toast('تحتاج إلى ' + fmt(requiredChars) + ' حرف ورصيدك ' + fmt(ME.charsLeft) + ' حرف');
   const btn = $('#go'), progress = $('#prog');
   btn.disabled = true; progress.style.display = 'block'; $('#prog i').style.width = '0%'; $('#result').style.display = 'none';
   let seconds = 0, completed = 0;
+  const conversionAudio = new Map();
   try{
     for (const part of parts){
       if (part.pause){ blobs.push(voicePause); seconds += pauseSeconds; continue; }
       btn.textContent = 'جاري التحويل ' + fmt(completed + 1) + ' / ' + fmt(speechCount);
-      const audio = await tts(part.spoken, part.voice, settings);
+      const key = sentenceKey(part, settings);
+      const audio = conversionAudio.get(key) || cache.get(key) || await tts(part.spoken, part.voice, settings);
+      conversionAudio.set(key, audio);
+      if (reuse){
+        cache.delete(key); cache.set(key, audio);
+        if (cache.size > 120) cache.delete(cache.keys().next().value);
+      }
       blobs.push(audio);
       const start = seconds;
       seconds += await mp3Seconds(audio);
@@ -745,7 +879,7 @@ $('#go').onclick = async () => {
     const name = 'VoiceLab-' + title + '-' + new Date().toISOString().slice(0,16).replace(/[:T]/g, '-') + '.mp3';
     setVoiceDownload(blob, name, cues);
     const label = dialogue ? vname(voice) + ' و' + vname(second) : vname(voice);
-    $('#resInfo').textContent = label + ' — ' + durationLabel(seconds) + ' — ' + (blob.size / 1024 / 1024).toFixed(2) + ' MB';
+    $('#resInfo').textContent = label + ' — ' + fittedDuration(seconds, target) + ' — ' + (blob.size / 1024 / 1024).toFixed(2) + ' MB';
     $('#result').style.display = 'block'; sampleAudio.pause(); $('#player').play().catch(()=>{});
     store.set('lastLang', voice.slice(0,2));
     saveHistory({name, voice, text:text.slice(0,300), chars, date:Date.now(), blob});
@@ -753,7 +887,7 @@ $('#go').onclick = async () => {
     toast(completed ? e.message + ' (تم تحويل ' + fmt(completed) + ' من ' + fmt(speechCount) + ' أجزاء)' : e.message, 6000);
     if (e.code==='expired'||e.code==='quota') location.hash = '#/plans';
   }finally{
-    btn.disabled = false; btn.innerHTML = '🎧 تحويل إلى صوت'; progress.style.display = 'none';
+    btn.disabled = false; btn.textContent = 'تحويل إلى صوت'; progress.style.display = 'none';
   }
 };
 
