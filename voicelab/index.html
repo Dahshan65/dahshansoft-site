@@ -116,6 +116,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
 @media(prefers-reduced-motion:reduce){.btn.trial-top{animation:none}}
 @media(max-width:400px){.header-actions{gap:5px}.header-actions .btn{font-size:12px;padding-inline:8px}.bar{gap:8px}.logo{font-size:17px}.auth label[for]{font-size:12px}}
 .script-tools{margin-top:12px}.script-tools .btn{min-height:40px}.script-undo[hidden]{display:none}#scriptTemplatePreview{min-height:130px;max-height:230px;font-size:15px}
+.manual-target{margin-top:8px}.manual-target label{margin:0 0 5px}.manual-target input{width:min(100%,9rem);min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:8px 11px;font:inherit}
 </style>
 </head>
 <body>
@@ -200,7 +201,11 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
           <button type="button" class="btn sm" id="cleanScript">نظّف النص</button>
           <button type="button" class="btn sm script-undo" id="undoCleanScript" hidden>تراجع عن التنظيف</button>
         </div>
-        <label class="studio-target" for="voiceTarget">المدة المستهدفة <select id="voiceTarget"><option value="0">بدون هدف</option><option value="15">15 ثانية</option><option value="30">30 ثانية</option></select></label>
+        <label class="studio-target" for="voiceTarget">المدة المستهدفة <select id="voiceTarget"><option value="0">بدون هدف</option><option value="15">15 ثانية</option><option value="30">30 ثانية</option><option value="60">دقيقة</option><option value="custom">إدخال يدوي</option></select></label>
+        <div id="manualTargetField" class="manual-target" hidden>
+          <label for="manualTargetSeconds">المدة بالثواني</label>
+          <input id="manualTargetSeconds" type="number" min="1" step="1" inputmode="numeric" placeholder="مثلًا 90">
+        </div>
       </div>
       <div class="card studio-settings">
         <label for="voice" class="studio-label">الصوت <span class="muted" id="vcount"></span></label>
@@ -675,7 +680,7 @@ function updateVoiceEstimate(){
   const count = (spoken.match(/[\p{L}\p{N}\p{M}]+/gu) || []).length;
   const speed = (isArabic(spoken) ? 145 : 155) * (1 + params().rate / 100);
   const seconds = count * 60 / speed + (text.split(pauseToken).length - 1) * pauseSeconds;
-  $('#voiceEstimate').textContent = count ? 'المدة التقريبية ' + fittedDuration(Math.max(1, seconds), +$('#voiceTarget').value) : '';
+  $('#voiceEstimate').textContent = count ? 'المدة التقريبية ' + fittedDuration(Math.max(1, seconds), targetSeconds()) : '';
 }
 $('#voiceDialogue').onchange = () => {
   $('#secondVoicePanel').hidden = !$('#voiceDialogue').checked;
@@ -754,7 +759,20 @@ function fittedDuration(seconds, target){
   if (delta > 0) return label + ' · أطول من الهدف بـ' + fmt(delta) + ' ث';
   return label + ' · ضمن هدف ' + fmt(target) + ' ث';
 }
-$('#voiceTarget').addEventListener('change', updateVoiceEstimate);
+function targetSeconds(){
+  const mode = $('#voiceTarget').value;
+  const seconds = mode === 'custom' ? $('#manualTargetSeconds').valueAsNumber : Number(mode);
+  return Number.isSafeInteger(seconds) && seconds > 0 ? seconds : 0;
+}
+function syncManualTarget(){
+  $('#manualTargetField').hidden = $('#voiceTarget').value !== 'custom';
+}
+$('#voiceTarget').addEventListener('change', () => {
+  syncManualTarget();
+  if (!$('#manualTargetField').hidden) $('#manualTargetSeconds').focus();
+  updateVoiceEstimate();
+});
+$('#manualTargetSeconds').addEventListener('input', updateVoiceEstimate);
 $('.file-action').addEventListener('keydown', event => {
   if (event.key === 'Enter' || event.key === ' '){ event.preventDefault(); $('#file').click(); }
 });
@@ -828,7 +846,7 @@ $('#confirmProjectSave').onclick = () => {
   const id = updating ? selected.id : crypto.randomUUID();
   const project = {id, title, text, lang:$('#lang').value, voice:$('#voice').value, settings:params(),
     dialogue:$('#voiceDialogue').checked, second:$('#secondVoice').value, captions:$('#voiceSubtitles').checked,
-    reuse:$('#reuseSentences').checked, target:$('#voiceTarget').value, pronunciation:pronunciationRules};
+    reuse:$('#reuseSentences').checked, target:$('#voiceTarget').value, manualTarget:$('#manualTargetSeconds').value, pronunciation:pronunciationRules};
   store.set(projectStorageKey(), [project, ...items.filter(item => item.id !== id)]);
   if (JSON.stringify(projects()[0]) !== JSON.stringify(project)) return projectFeedback('تعذر الحفظ في هذا المتصفح');
   activeProjectId = id; $('#projectDialog').close(); toast('حُفظ المشروع');
@@ -845,7 +863,9 @@ function loadStudioProject(project){
   if (project.dialogue && VOICES.some(voice => voice.ShortName === project.second)) $('#secondVoice').value = project.second;
   $('#voiceSubtitles').checked = project.captions;
   $('#reuseSentences').checked = project.reuse;
-  $('#voiceTarget').value = project.target;
+  $('#voiceTarget').value = project.target || '0';
+  $('#manualTargetSeconds').value = project.manualTarget || '';
+  syncManualTarget();
   pronunciationRules = project.pronunciation.map(rule => ({...rule}));
   clearPreset(); showVals(); renderPronunciation();
   $('#player').pause(); $('#result').style.display = 'none';
@@ -862,7 +882,11 @@ $('#go').onclick = async () => {
   if (!voice || (dialogue && !second)) return toast('اختر الأصوات أولًا');
   if (ME && !ME.active){ toast(ERR.expired); location.hash = '#/plans'; return; }
   const reuse = $('#reuseSentences').checked;
-  const target = +$('#voiceTarget').value;
+  const target = targetSeconds();
+  if ($('#voiceTarget').value === 'custom' && !target){
+    $('#manualTargetSeconds').focus();
+    return toast('أدخل عدد ثوانٍ صحيحًا أكبر من صفر');
+  }
   const cache = reuse ? sentenceAudio : new Map();
   const parts = speechParts(text, dialogue, captions || reuse, [voice, second]);
   const speechCount = parts.filter(part => !part.pause).length;
@@ -990,6 +1014,11 @@ async function startApp(){
   route();
 }
 const ENGLISH_UI = {
+  "دقيقة": "1 minute",
+  "إدخال يدوي": "Custom duration",
+  "المدة بالثواني": "Duration in seconds",
+  "مثلًا 90": "e.g. 90",
+  "أدخل عدد ثوانٍ صحيحًا أكبر من صفر": "Enter a whole number of seconds greater than zero",
 "أدوات نص التسجيل": "Script tools",
 "أدرج قالب نص": "Insert script template",
 "نظّف النص": "Clean script",
