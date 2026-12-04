@@ -115,6 +115,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
 @keyframes trial-glow{50%{box-shadow:0 0 23px 3px #fbbf2480}}
 @media(prefers-reduced-motion:reduce){.btn.trial-top{animation:none}}
 @media(max-width:400px){.header-actions{gap:5px}.header-actions .btn{font-size:12px;padding-inline:8px}.bar{gap:8px}.logo{font-size:17px}.auth label[for]{font-size:12px}}
+.script-tools{margin-top:12px}.script-tools .btn{min-height:40px}.script-undo[hidden]{display:none}#scriptTemplatePreview{min-height:130px;max-height:230px;font-size:15px}
 </style>
 </head>
 <body>
@@ -194,6 +195,11 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
           <div class="row"><span class="muted" id="count">0 حرف</span><span id="voiceEstimate" class="muted"></span></div>
           <div class="row"><label class="btn sm file-action" tabindex="0">فتح ملف نصي<input type="file" id="file" accept=".txt" hidden></label><button class="btn sm" id="clear">مسح</button></div>
         </div>
+        <div class="row script-tools" role="group" aria-label="أدوات نص التسجيل">
+          <button type="button" class="btn sm" id="openScriptTemplate">أدرج قالب نص</button>
+          <button type="button" class="btn sm" id="cleanScript">نظّف النص</button>
+          <button type="button" class="btn sm script-undo" id="undoCleanScript" hidden>تراجع عن التنظيف</button>
+        </div>
         <label class="studio-target" for="voiceTarget">المدة المستهدفة <select id="voiceTarget"><option value="0">بدون هدف</option><option value="15">15 ثانية</option><option value="30">30 ثانية</option></select></label>
       </div>
       <div class="card studio-settings">
@@ -241,6 +247,17 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
           </div>
         </div>
     </div>
+    <dialog id="scriptTemplateDialog" class="studio-dialog" aria-labelledby="scriptTemplateHeading">
+      <div class="row between"><h2 id="scriptTemplateHeading">قوالب نص التسجيل</h2><form method="dialog"><button class="btn sm">إغلاق</button></form></div>
+      <label for="scriptTemplateType">نوع النص</label>
+      <select id="scriptTemplateType"><option value="reel">ريلز</option><option value="lesson">شرح درس</option><option value="ad">إعلان</option><option value="story">سرد قصة</option></select>
+      <label for="scriptTemplateLanguage">لغة القالب</label>
+      <select id="scriptTemplateLanguage"><option value="ar">العربية</option><option value="en">الإنجليزية</option></select>
+      <label for="scriptTemplatePreview">معاينة القالب</label>
+      <textarea id="scriptTemplatePreview" dir="auto" readonly></textarea>
+      <p class="muted">عدّل النص بين الأقواس بعد إدراج القالب.</p>
+      <button type="button" class="btn main wide" id="insertScriptTemplate">أدرج في النص</button>
+    </dialog>
     <dialog id="projectDialog" aria-labelledby="projectHeading" class="studio-dialog">
       <div class="row between"><h2 id="projectHeading">مشاريعي</h2><form method="dialog"><button class="btn sm">إغلاق</button></form></div>
       <p class="muted">المشاريع محفوظة في هذا المتصفح.</p>
@@ -973,6 +990,19 @@ async function startApp(){
   route();
 }
 const ENGLISH_UI = {
+"أدوات نص التسجيل": "Script tools",
+"أدرج قالب نص": "Insert script template",
+"نظّف النص": "Clean script",
+"تراجع عن التنظيف": "Undo cleanup",
+"قوالب نص التسجيل": "Script templates",
+"نوع النص": "Script type",
+"لغة القالب": "Template language",
+"معاينة القالب": "Template preview",
+"عدّل النص بين الأقواس بعد إدراج القالب.": "Replace the bracketed text after inserting the template.",
+"أدرج في النص": "Insert into script",
+"النص نظيف بالفعل": "The script is already clean",
+"تم تنظيف النص": "Script cleaned",
+
   "عدد الزوار": "Visitors",
   "حوّل النص إلى صوت طبيعي بالعربي والإنجليزي": "Natural Arabic and English text to speech",
   "حوّل أي نص إلى صوت طبيعي": "Turn any text into natural speech",
@@ -1309,6 +1339,78 @@ async function showVisitorCount(){
   } catch (error) { /* The counter is optional when offline. */ }
 }
 showVisitorCount();
+
+const scriptTemplates = {
+  ar: {
+    reel: 'هل جرّبت [الفكرة]؟\nابدأ بـ[خطوة واحدة] وستلاحظ [النتيجة].\nجرّبها اليوم وأخبرنا بالنتيجة.',
+    lesson: 'في هذا الدرس سنتعلّم [الموضوع].\nأولًا، [اشرح الفكرة الأساسية].\nإليك مثالًا: [المثال].\nقبل أن ننهي، جرّب الإجابة عن هذا السؤال: [السؤال].',
+    ad: 'تبحث عن طريقة أسهل لـ[المهمة]؟\nمع [اسم المنتج] يمكنك [الفائدة الرئيسية].\nابدأ الآن من خلال [دعوة إلى الإجراء].',
+    story: 'في يوم من الأيام، كان [اسم الشخصية] في [المكان].\nفجأة، حدث شيء غيّر كل شيء: [الحدث].\nقرّر [اسم الشخصية] أن [القرار].\nوفي النهاية، [الخاتمة].'
+  },
+  en: {
+    reel: 'Have you tried [idea]?\nStart with [one step] and notice [the result].\nTry it today and tell us how it went.',
+    lesson: 'In this lesson, we will learn about [topic].\nFirst, [explain the main idea].\nHere is an example: [example].\nBefore we finish, try answering this question: [question].',
+    ad: 'Looking for an easier way to [task]?\nWith [product name], you can [main benefit].\nGet started by [call to action].',
+    story: 'One day, [character name] was in [place].\nThen something happened that changed everything: [event].\n[Character name] decided to [decision].\nIn the end, [ending].'
+  }
+};
+function showScriptTemplate(){
+  const language = $('#scriptTemplateLanguage').value;
+  $('#scriptTemplatePreview').value = scriptTemplates[language][$('#scriptTemplateType').value];
+}
+$('#openScriptTemplate').onclick = () => {
+  const editor = $('#text');
+  $('#scriptTemplateLanguage').value = editor.value.trim() ? currentLang() : ($('#lang').value === 'auto' ? uiLanguage : $('#lang').value);
+  const preset = document.querySelector('[data-preset][aria-pressed="true"]');
+  if (preset) $('#scriptTemplateType').value = preset.dataset.preset;
+  showScriptTemplate();
+  $('#scriptTemplateDialog').showModal();
+};
+$('#scriptTemplateLanguage').onchange = showScriptTemplate;
+$('#scriptTemplateType').onchange = showScriptTemplate;
+$('#insertScriptTemplate').onclick = () => {
+  const editor = $('#text');
+  const position = editor.selectionStart;
+  const before = position > 0 && editor.value[position - 1] !== '\n' ? '\n\n' : '';
+  const after = position < editor.value.length && editor.value[position] !== '\n' ? '\n\n' : '';
+  editor.setRangeText(before + $('#scriptTemplatePreview').value + after, position, position, 'end');
+  editor.dispatchEvent(new Event('input'));
+  $('#scriptTemplateDialog').close(); editor.focus();
+};
+let scriptBeforeCleaning;
+function cleanRecordingScript(text){
+  return text.replace(/\b(?:https?:\/\/|www\.)[^\s<>]+/giu, url => url.match(/[.!?,;:؟،؛)\]}]+$/u)?.[0] || '')
+    .replace(/[#*0-9]\uFE0F?\u20E3/gu, '')
+    .replace(/\p{Regional_Indicator}{2}|\p{Extended_Pictographic}(?:\uFE0[EF]|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0[EF]|\p{Emoji_Modifier})?)*/gu, '')
+    .replace(/^[\t ]*[•◦▪▫‣]+[\t ]*/gmu, '')
+    .replace(/(^|[\s([{])#(?=[\p{L}\p{N}_])/gu, '$1')
+    .replace(/[\t\u00a0 ]+/g, ' ')
+    .replace(/ *\r?\n */g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+$('#text').addEventListener('input', () => {
+  scriptBeforeCleaning = undefined;
+  $('#undoCleanScript').hidden = true;
+});
+$('#cleanScript').onclick = () => {
+  const editor = $('#text'), original = editor.value;
+  if (!original.trim()) return toast('اكتب النص أولًا');
+  const cleaned = cleanRecordingScript(original);
+  if (cleaned === original) return toast('النص نظيف بالفعل');
+  editor.value = cleaned;
+  editor.dispatchEvent(new Event('input'));
+  scriptBeforeCleaning = original;
+  $('#undoCleanScript').hidden = false;
+  toast('تم تنظيف النص');
+};
+$('#undoCleanScript').onclick = () => {
+  if (scriptBeforeCleaning === undefined) return;
+  const editor = $('#text');
+  editor.value = scriptBeforeCleaning;
+  editor.dispatchEvent(new Event('input'));
+  editor.focus();
+};
 
 if (TOKEN) startApp().catch(() => logout(true)); else { $('#guest').hidden = false; }
 </script>
