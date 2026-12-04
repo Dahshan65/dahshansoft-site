@@ -60,6 +60,9 @@ audio{width:100%;margin:8px 0}
 .empty{text-align:center;color:var(--muted);padding:40px}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
 .wa{color:#25d366;text-decoration:none;font-weight:700}
+.admin-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;padding:0 22px;border-radius:12px;background:var(--accent2);color:var(--bg);font-weight:800;text-decoration:none}
+.admin-link:hover{background:#67e8f9}
+.admin-link:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 .val{float:left;color:var(--text)}
 .status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:16px;font-size:15px}
 .meter{flex:1;min-width:140px;height:8px;background:var(--panel2);border-radius:99px;overflow:hidden}
@@ -120,7 +123,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
       <div class="feat">💳<b>أسعار بسيطة</b><span class="muted">شهر 5 دنانير، 3 أشهر 10 دنانير، سنة 35 ديناراً</span></div>
     </div>
   </main>
-  <footer>تطوير: Dahshan Soft — <a class="wa" href="https://wa.me/962779221235" target="_blank">تواصل عبر واتساب</a></footer>
+  <footer>تطوير: Dahshan Soft — <a class="wa" href="https://wa.me/962779221235" target="_blank">تواصل عبر واتساب</a>
+    <div><a class="admin-link" href="https://voicelab-api.waeldahshan.workers.dev/admin" target="_blank" rel="noopener noreferrer">الإدارة</a></div>
+  </footer>
 </div>
 
 <!-- ============ بعد تسجيل الدخول ============ -->
@@ -234,7 +239,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
     </div>
   </section>
 </main>
-<footer>تطوير: Dahshan Soft — <a class="wa" href="https://wa.me/962779221235" target="_blank">تواصل عبر واتساب</a></footer>
+<footer>تطوير: Dahshan Soft — <a class="wa" href="https://wa.me/962779221235" target="_blank">تواصل عبر واتساب</a>
+    <div><a class="admin-link" href="https://voicelab-api.waeldahshan.workers.dev/admin" target="_blank" rel="noopener noreferrer">الإدارة</a></div>
+  </footer>
 </div>
 
 <div class="toast" id="toast"></div>
