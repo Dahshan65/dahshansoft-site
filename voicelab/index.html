@@ -97,6 +97,15 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
 .password-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:10px}
 .password-slash{display:none}
 .password-toggle[data-visible] .password-slash{display:block}
+.voice-tools{margin:0 0 12px}
+.voice-tools [aria-pressed="true"]{border-color:var(--accent2);color:var(--accent2)}
+.voice-advanced{margin:10px 0 14px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.voice-advanced summary{font-weight:700;cursor:pointer}
+.voice-check{display:flex;gap:6px;align-items:center}
+.voice-pronunciation{align-items:end;margin-bottom:10px}
+.voice-pronunciation label{min-width:0;flex:1 1 125px;margin-bottom:0}
+.voice-pronunciation input{margin-top:4px}
+.voice-subtitle[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -158,6 +167,12 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
   <section class="page" id="page-convert">
     <div class="grid2">
       <div class="card">
+        <div class="row voice-tools" role="group" aria-label="إعدادات جاهزة">
+          <button type="button" class="btn sm" data-preset="reel" aria-pressed="false">ريلز</button>
+          <button type="button" class="btn sm" data-preset="lesson" aria-pressed="false">شرح درس</button>
+          <button type="button" class="btn sm" data-preset="ad" aria-pressed="false">إعلان</button>
+          <button type="button" class="btn sm" data-preset="story" aria-pressed="false">سرد قصة</button>
+        </div>
         <textarea id="text" placeholder="اكتب أو الصق النص هنا بالعربي أو بالإنجليزي..."></textarea>
         <div class="row between" style="margin-top:8px">
           <span class="muted" id="count">0 حرف</span>
@@ -166,12 +181,36 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
             <button class="btn sm" id="clear">مسح</button>
           </div>
         </div>
+<div class="row voice-tools">
+          <button type="button" class="btn sm" id="previewLine">▶ معاينة أول جملة</button>
+          <button type="button" class="btn sm" id="insertPause">أضف وقفة</button>
+          <span id="voiceEstimate" class="muted"></span>
+        </div>
+        <details class="voice-advanced">
+          <summary>النطق والحوار والترجمة</summary>
+          <div class="row">
+            <label class="voice-check"><input type="checkbox" id="voiceDialogue"> حوار بصوتين</label>
+            <label class="voice-check"><input type="checkbox" id="voiceSubtitles"> تصدير ترجمة SRT</label>
+          </div>
+          <div id="secondVoicePanel" hidden>
+            <label for="secondVoice">صوت المتحدث الثاني</label>
+            <select id="secondVoice"></select>
+            <p class="muted">ابدأ كل سطر بـ 1: أو 2: لتحديد المتحدث. يعمل اختيار الصوت الرئيسي للمتحدث الأول.</p>
+          </div>
+          <div class="row voice-pronunciation">
+            <label>الكلمة الأصلية<input type="text" id="pronWord" maxlength="80" placeholder="علم"></label>
+            <label>النطق المطلوب<input type="text" id="pronReading" maxlength="120" placeholder="عِلْم"></label>
+            <button type="button" class="btn sm" id="addPronunciation">أضف تصحيحًا</button>
+          </div>
+          <div id="pronRules" class="row"></div>
+        </details>
         <div class="progress" id="prog"><i></i></div>
         <div class="result" id="result">
           <div class="row between"><b>✅ تم التحويل</b><span class="muted" id="resInfo"></span></div>
           <audio id="player" controls></audio>
           <div class="row">
             <a class="btn" id="dl" href="#" download="voicelab.mp3">⬇️ تنزيل MP3</a>
+            <a class="btn voice-subtitle" id="dlSrt" download="voicelab.srt" hidden>⬇️ تنزيل SRT</a>
             <a class="btn" href="#/history">السجل</a>
           </div>
         </div>
@@ -483,8 +522,8 @@ function splitText(t){
   if (cur.trim()) parts.push(cur.trim());
   return parts.filter(Boolean);
 }
-async function tts(text, voice){
-  const r = await api('/api/tts', Object.assign({text, voice}, params()), true);
+async function tts(text, voice, settings=params()){
+  const r = await api('/api/tts', Object.assign({text, voice}, settings), true);
   const left = r.headers.get('X-Chars-Left'); if (left !== null && ME){ ME.charsLeft = +left; ME.charsUsed = ME.charsLimit - ME.charsLeft; renderStatus(); }
   return r.blob();
 }
@@ -504,35 +543,218 @@ async function playSample(voice, btn, text){
 }
 $('#sampleBtn').onclick = e => { const t = $('#text').value.trim(); playSample($('#voice').value, e.currentTarget, t ? t.slice(0,150) : ''); };
 
+const voicePresets = {
+  reel: {ar:'ar-SA-HamedNeural', en:'en-US-AndrewNeural', rate:12, pitch:3, volume:3},
+  lesson: {ar:'ar-JO-TaimNeural', en:'en-US-AndrewNeural', rate:-8, pitch:0, volume:0},
+  ad: {ar:'ar-SA-HamedNeural', en:'en-US-AriaNeural', rate:6, pitch:5, volume:8},
+  story: {ar:'ar-JO-SanaNeural', en:'en-US-JennyNeural', rate:-12, pitch:-3, volume:0}
+};
+const pauseToken = '[وقفة]';
+const pauseSeconds = 0.72;
+const silenceFrame = new Uint8Array(288);
+silenceFrame.set(Uint8Array.from(atob('//OkxAAAAANIAAAAAExBTUUzLjEwMAAA'), c => c.charCodeAt(0)));
+const voicePause = new Blob(Array(30).fill(silenceFrame), {type:'audio/mpeg'});
+let pronunciationRules = [];
+let outputUrl, subtitleUrl;
+
+function voiceSentences(text){
+  const locale = isArabic(text) ? 'ar' : 'en';
+  if (typeof Intl.Segmenter === 'function') {
+    return Array.from(new Intl.Segmenter(locale, {granularity:'sentence'}).segment(text), part => part.segment);
+  }
+  return text.match(/[^.!?؟。\n]+[.!?؟。\n]*|[.!?؟。\n]+/gu) || [text];
+}
+function pronounce(text){
+  for (const {word, reading} of pronunciationRules){
+    const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const match = new RegExp('(^|[^\\p{L}\\p{M}\\p{N}])(' + escaped + ')(?![\\p{L}\\p{M}\\p{N}])', 'gu');
+    text = text.replace(match, (_, prefix) => prefix + reading);
+  }
+  return text;
+}
+function renderPronunciation(){
+  const list = $('#pronRules');
+  list.replaceChildren();
+  pronunciationRules.forEach(({word, reading}, index) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'btn sm';
+    button.textContent = word + ' ← ' + reading + ' ×';
+    button.setAttribute('aria-label', 'احذف تصحيح ' + word);
+    button.onclick = () => { pronunciationRules.splice(index, 1); renderPronunciation(); };
+    list.append(button);
+  });
+  updateVoiceEstimate();
+}
+$('#addPronunciation').onclick = () => {
+  const word = $('#pronWord').value.trim(), reading = $('#pronReading').value.trim();
+  if (!word || !reading) return toast('اكتب الكلمة الأصلية والنطق المطلوب');
+  pronunciationRules = pronunciationRules.filter(rule => rule.word !== word);
+  pronunciationRules.push({word, reading});
+  $('#pronWord').value = ''; $('#pronReading').value = '';
+  renderPronunciation();
+};
+function fillSecondVoice(){
+  const select = $('#secondVoice'), previous = select.value;
+  select.replaceChildren(...VOICES.map(voice => new Option(vlabel(voice), voice.ShortName)));
+  const preferred = currentLang() === 'ar' ? 'ar-JO-SanaNeural' : 'en-US-JennyNeural';
+  select.value = VOICES.some(voice => voice.ShortName === previous) ? previous : preferred;
+  if (!select.value && select.options.length) select.selectedIndex = 0;
+}
+function dialogueLines(text, enabled){
+  if (!enabled) return [{speaker:1, text}];
+  let speaker = 1;
+  return text.split(/\r?\n/).map(line => {
+    const marker = /^\s*([12١٢])\s*[:：]\s*/u.exec(line);
+    if (marker) speaker = /[2٢]/u.test(marker[1]) ? 2 : 1;
+    return {speaker, text:marker ? line.slice(marker[0].length) : line};
+  });
+}
+function speechParts(text, dialogue, captions, voices, firstOnly = false){
+  const result = [];
+  for (const line of dialogueLines(text, dialogue)) {
+    const blocks = line.text.split(pauseToken);
+    for (const [index, block] of blocks.entries()){
+      if (index && !firstOnly) result.push({pause:true});
+      if (!block.trim()) continue;
+      const units = captions || firstOnly ? voiceSentences(block) : [block];
+      for (const unit of units){
+        const original = unit.trim();
+        if (!original) continue;
+        const spoken = pronounce(original);
+        const voice = voices[line.speaker - 1];
+        if (firstOnly) return [{spoken:Array.from(spoken).slice(0, 180).join(''), voice}];
+        const displayParts = splitText(original);
+        const spokenParts = splitText(spoken);
+        spokenParts.forEach((part, i) => result.push({spoken:part, caption:displayParts.length === spokenParts.length ? displayParts[i] : (i ? '' : original), voice}));
+      }
+    }
+  }
+  return result;
+}
+function durationLabel(seconds){
+  const total = Math.round(seconds);
+  return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0');
+}
+function updateVoiceEstimate(){
+  const text = $('#text').value;
+  const words = dialogueLines(text, $('#voiceDialogue').checked).map(line => line.text).join(' ');
+  const spoken = pronounce(words.split(pauseToken).join(' '));
+  const count = (spoken.match(/[\p{L}\p{N}\p{M}]+/gu) || []).length;
+  const speed = (isArabic(spoken) ? 145 : 155) * (1 + params().rate / 100);
+  const seconds = count * 60 / speed + (text.split(pauseToken).length - 1) * pauseSeconds;
+  $('#voiceEstimate').textContent = count ? 'المدة التقريبية ' + durationLabel(Math.max(1, seconds)) : '';
+}
+$('#voiceDialogue').onchange = () => {
+  $('#secondVoicePanel').hidden = !$('#voiceDialogue').checked;
+  if ($('#voiceDialogue').checked) fillSecondVoice();
+  updateVoiceEstimate();
+};
+$('#insertPause').onclick = () => {
+  const input = $('#text');
+  input.setRangeText(' ' + pauseToken + ' ', input.selectionEnd, input.selectionEnd, 'end');
+  input.dispatchEvent(new Event('input')); input.focus();
+};
+document.querySelectorAll('[data-preset]').forEach(button => {
+  button.onclick = () => {
+    const preset = voicePresets[button.dataset.preset];
+    fillVoiceSelect(preset[currentLang()]);
+    ['rate','pitch','volume'].forEach(id => { $('#'+id).value = preset[id]; });
+    showVals(); updateVoiceEstimate();
+    document.querySelectorAll('[data-preset]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  };
+});
+function clearPreset(){
+  document.querySelectorAll('[data-preset][aria-pressed="true"]').forEach(item => item.setAttribute('aria-pressed', 'false'));
+}
+$('#text').addEventListener('input', updateVoiceEstimate);
+['rate','pitch','volume'].forEach(id => $('#'+id).addEventListener('input', () => {clearPreset(); updateVoiceEstimate();}));
+$('#voice').addEventListener('change', clearPreset);
+$('#lang').addEventListener('change', clearPreset);
+$('#reset').addEventListener('click', () => {clearPreset(); updateVoiceEstimate();});
+$('#previewLine').onclick = event => {
+  const voices = [$('#voice').value, $('#secondVoice').value];
+  const [part] = speechParts($('#text').value, $('#voiceDialogue').checked, false, voices, true);
+  if (!part) return toast('اكتب جملة للمعاينة أولًا');
+  if (!part.voice) return toast('اختر صوتًا للمعاينة');
+  playSample(part.voice, event.currentTarget, part.spoken);
+};
+function subtitleTime(seconds){
+  const ms = Math.round(seconds * 1000);
+  const pad = n => String(n).padStart(2, '0');
+  return [pad(Math.floor(ms / 3600000)), pad(Math.floor(ms / 60000) % 60), pad(Math.floor(ms / 1000) % 60)].join(':') + ',' + String(ms % 1000).padStart(3, '0');
+}
+async function mp3Seconds(blob){
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let offset = 0, frames = 0;
+  if (bytes[0] === 73 && bytes[1] === 68 && bytes[2] === 51) {
+    offset = 10 + (bytes[6] << 21) + (bytes[7] << 14) + (bytes[8] << 7) + bytes[9];
+  }
+  // Azure returns MPEG-2 Layer III, 24 kHz mono, 96 kb/s. Each 288-byte frame is 24 ms.
+  while (offset + 288 <= bytes.length && bytes[offset] === 255 && (bytes[offset+1] & 254) === 242 && (bytes[offset+2] & 254) === 164){
+    frames++; offset += 288;
+  }
+  return frames ? frames * 0.024 : blob.size * 8 / 96000;
+}
+function setVoiceDownload(blob, name, cues){
+  if (outputUrl) URL.revokeObjectURL(outputUrl);
+  if (subtitleUrl) URL.revokeObjectURL(subtitleUrl);
+  outputUrl = URL.createObjectURL(blob);
+  $('#player').src = outputUrl; $('#dl').href = outputUrl; $('#dl').download = name;
+  const subtitle = $('#dlSrt');
+  subtitle.hidden = !cues.length;
+  if (cues.length){
+    subtitleUrl = URL.createObjectURL(new Blob([cues.join('\r\n\r\n') + '\r\n'], {type:'text/plain;charset=utf-8'}));
+    subtitle.href = subtitleUrl; subtitle.download = name.replace(/\.mp3$/, '.srt');
+  } else {
+    subtitleUrl = null; subtitle.removeAttribute('href');
+  }
+}
+
 $('#go').onclick = async () => {
   const text = $('#text').value.trim();
   if (!text) return toast('اكتب النص أولاً');
-  const voice = $('#voice').value; if (!voice) return toast('اختر صوتاً');
+  const voice = $('#voice').value, dialogue = $('#voiceDialogue').checked;
+  const second = $('#secondVoice').value, captions = $('#voiceSubtitles').checked;
+  if (!voice || (dialogue && !second)) return toast('اختر الأصوات أولًا');
   if (ME && !ME.active){ toast(ERR.expired); location.hash = '#/plans'; return; }
-  if (ME && text.length > ME.charsLeft){ toast(`النص ${fmt(text.length)} حرف ورصيدك ${fmt(ME.charsLeft)} حرف فقط`); return; }
-  const parts = splitText(text), blobs = [];
-  const btn = $('#go'); btn.disabled = true; $('#prog').style.display = 'block'; $('#result').style.display = 'none';
+  const parts = speechParts(text, dialogue, captions, [voice, second]);
+  const speechCount = parts.filter(part => !part.pause).length;
+  if (!speechCount) return toast('أضف نصًا منطوقًا قبل التحويل');
+  const chars = parts.reduce((sum, part) => sum + (part.spoken?.length || 0), 0);
+  if (ME && chars > ME.charsLeft) return toast('النص المنطوق ' + fmt(chars) + ' حرف ورصيدك ' + fmt(ME.charsLeft) + ' حرف فقط');
+  const settings = params(), blobs = [], cues = [];
+  const btn = $('#go'), progress = $('#prog');
+  btn.disabled = true; progress.style.display = 'block'; $('#prog i').style.width = '0%'; $('#result').style.display = 'none';
+  let seconds = 0, completed = 0;
   try{
-    for (let i = 0; i < parts.length; i++){
-      btn.innerHTML = `<span class="spin"></span> جاري التحويل ${parts.length>1 ? fmt(i+1)+' / '+fmt(parts.length) : '...'}`;
-      $('#prog i').style.width = (i / parts.length * 100) + '%';
-      blobs.push(await tts(parts[i], voice));
+    for (const part of parts){
+      if (part.pause){ blobs.push(voicePause); seconds += pauseSeconds; continue; }
+      btn.textContent = 'جاري التحويل ' + fmt(completed + 1) + ' / ' + fmt(speechCount);
+      const audio = await tts(part.spoken, part.voice, settings);
+      blobs.push(audio);
+      const start = seconds;
+      seconds += await mp3Seconds(audio);
+      if (part.caption && captions){
+        cues.push((cues.length + 1) + '\r\n' + subtitleTime(start) + ' --> ' + subtitleTime(seconds) + '\r\n' + part.caption);
+      }
+      completed++;
+      $('#prog i').style.width = (completed / speechCount * 100) + '%';
     }
-    $('#prog i').style.width = '100%';
     const blob = new Blob(blobs, {type:'audio/mpeg'});
-    const url = URL.createObjectURL(blob);
-    const name = 'VoiceLab-' + vname(voice).replace(/\s+/g,'') + '-' + new Date().toISOString().slice(0,16).replace(/[:T]/g,'-') + '.mp3';
-    $('#player').src = url; $('#dl').href = url; $('#dl').download = name;
-    $('#resInfo').textContent = vname(voice) + ' — ' + (blob.size/1024/1024).toFixed(2) + ' MB';
-    $('#result').style.display = 'block'; $('#player').play().catch(()=>{});
+    const title = dialogue ? 'Dialogue' : vname(voice).replace(/\s+/g, '');
+    const name = 'VoiceLab-' + title + '-' + new Date().toISOString().slice(0,16).replace(/[:T]/g, '-') + '.mp3';
+    setVoiceDownload(blob, name, cues);
+    const label = dialogue ? vname(voice) + ' و' + vname(second) : vname(voice);
+    $('#resInfo').textContent = label + ' — ' + durationLabel(seconds) + ' — ' + (blob.size / 1024 / 1024).toFixed(2) + ' MB';
+    $('#result').style.display = 'block'; sampleAudio.pause(); $('#player').play().catch(()=>{});
     store.set('lastLang', voice.slice(0,2));
-    saveHistory({name, voice, text:text.slice(0,300), chars:text.length, date:Date.now(), blob});
+    saveHistory({name, voice, text:text.slice(0,300), chars, date:Date.now(), blob});
   }catch(e){
-    toast(blobs.length ? `${e.message} (تم تحويل ${fmt(blobs.length)} من ${fmt(parts.length)} أجزاء)` : e.message, 6000);
+    toast(completed ? e.message + ' (تم تحويل ' + fmt(completed) + ' من ' + fmt(speechCount) + ' أجزاء)' : e.message, 6000);
     if (e.code==='expired'||e.code==='quota') location.hash = '#/plans';
+  }finally{
+    btn.disabled = false; btn.innerHTML = '🎧 تحويل إلى صوت'; progress.style.display = 'none';
   }
-  btn.disabled = false; btn.innerHTML = '🎧 تحويل إلى صوت';
-  setTimeout(() => $('#prog').style.display = 'none', 800);
 };
 
 /* ---------- صفحة الأصوات ---------- */
