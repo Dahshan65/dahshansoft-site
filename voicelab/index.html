@@ -152,6 +152,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
   </main>
   <footer>تطوير: Dahshan Soft — <a class="wa" href="https://wa.me/962779221235" target="_blank">تواصل عبر واتساب</a>
     <div><a class="admin-link" href="https://voicelab-api.waeldahshan.workers.dev/admin" target="_blank" rel="noopener noreferrer">الإدارة</a></div>
+    <p class="visitor-counter muted" hidden><span>عدد الزوار</span> <output></output></p>
   </footer>
 </div>
 
@@ -307,6 +308,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
 </main>
 <footer>تطوير: Dahshan Soft — <a class="wa" href="https://wa.me/962779221235" target="_blank">تواصل عبر واتساب</a>
     <div><a class="admin-link" href="https://voicelab-api.waeldahshan.workers.dev/admin" target="_blank" rel="noopener noreferrer">الإدارة</a></div>
+    <p class="visitor-counter muted" hidden><span>عدد الزوار</span> <output></output></p>
   </footer>
 </div>
 
@@ -971,6 +973,7 @@ async function startApp(){
   route();
 }
 const ENGLISH_UI = {
+  "عدد الزوار": "Visitors",
   "حوّل النص إلى صوت طبيعي بالعربي والإنجليزي": "Natural Arabic and English text to speech",
   "حوّل أي نص إلى صوت طبيعي": "Turn any text into natural speech",
   "بالعربي والإنجليزي": "In Arabic and English",
@@ -1200,7 +1203,7 @@ const uiExcluded = 'script,style,textarea,.htext,.project-item,#pronRules,#playe
 function translateUi(value){
   const text = value.trim();
   if (!text) return value;
-  let english = ENGLISH_UI[text];
+  let english = Object.hasOwn(ENGLISH_UI, text) ? ENGLISH_UI[text] : undefined;
   if (!english && /[\u0600-\u06ff]/.test(text)){
     const latin = text.replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632)).replace(/٬/g, ',');
     english = latin.replace(/^(?:·|—)\s*بدون بطاقة[.]?$/, '— No card required')
@@ -1284,6 +1287,28 @@ $('#trialTop').onclick = () => {
   $('#registerCard').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
   $('#aUser').focus({preventScroll:true});
 };
+
+async function showVisitorCount(){
+  let browserId = store.get('visitor_id', null);
+  if (!browserId && typeof crypto.randomUUID === 'function'){
+    browserId = crypto.randomUUID();
+    store.set('visitor_id', browserId);
+    if (store.get('visitor_id', null) !== browserId) browserId = null;
+  }
+  try {
+    const response = await fetch(API + '/api/visitors', browserId ? {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({browserId})
+    } : {cache:'no-store'});
+    if (!response.ok) return;
+    const {total} = await response.json();
+    if (!Number.isSafeInteger(total) || total < 0) return;
+    document.querySelectorAll('.visitor-counter').forEach(counter => {
+      counter.querySelector('output').textContent = total.toLocaleString('en-US');
+      counter.hidden = false;
+    });
+  } catch (error) { /* The counter is optional when offline. */ }
+}
+showVisitorCount();
 
 if (TOKEN) startApp().catch(() => logout(true)); else { $('#guest').hidden = false; }
 </script>
