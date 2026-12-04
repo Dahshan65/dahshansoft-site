@@ -110,27 +110,32 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
 .studio-head{margin:16px 0}.studio-head h1{margin:0}.studio-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:16px}
 .studio-layout .card{min-width:0}.studio-label{font-size:17px;color:var(--text);font-weight:800;margin:0 0 10px}.studio-editor textarea{min-height:260px}.studio-meta{margin-top:8px}.studio-meta label{margin:0}.studio-target{display:flex;align-items:center;gap:12px}.studio-target select{width:auto}.studio-voice{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}.studio-voice .star{min-height:44px}.studio-listen{margin:12px 0}.studio-settings summary{padding:4px 0}.studio-settings #go,.studio-dialog .main{background:var(--accent2);color:var(--bg)}.studio-settings .btn,.studio-result .btn{min-height:44px}.studio-result{grid-column:1/-1;margin:0}.project-save[hidden]{display:none}.project-save input{min-width:0;flex:1 1 130px}.studio-dialog{width:min(480px,calc(100% - 24px));max-height:85vh;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px}.studio-dialog::backdrop{background:#060815b8}.project-row{flex-wrap:nowrap;margin-top:8px}.project-item{flex:1;min-width:0;justify-content:space-between;overflow-wrap:anywhere;white-space:normal;text-align:start}.studio-nav a:focus-visible,.voice-tools button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 @media(max-width:760px){.studio-layout{grid-template-columns:minmax(0,1fr);gap:12px}.studio-head h1{font-size:21px}.studio-editor textarea{min-height:176px}.studio-editor .voice-tools{gap:6px}.studio-editor .voice-tools .btn{min-height:40px;padding:5px 9px}.studio-editor,.studio-settings{padding:14px}.studio-nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}.studio-nav a{display:grid;place-items:center;padding:8px 2px;text-align:center;min-height:44px;font-size:14px}.studio-nav [data-p="plans"]{display:none}.studio-nav a.on{color:var(--accent2)}#app>header{position:static;backdrop-filter:none}#app{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#app:not([hidden])~.toast{bottom:calc(70px + env(safe-area-inset-bottom))}#statusBar{font-size:13px;gap:6px}#statusBar .meter{min-width:80px}.voices,.plans{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+
+.header-actions{margin-inline-start:auto;display:flex;gap:8px;align-items:center}.header-actions button,.language-switch{white-space:nowrap}.btn.trial-top{position:relative;border:0;color:#172131;background:linear-gradient(120deg,#fbbf24,#fde68a);box-shadow:0 0 15px #fbbf2455;animation:trial-glow 2.8s ease-in-out 4}.language-switch{border-color:#53638c;color:#d8e6ff}.auth .tabs .on{background:#6247c7}.auth .btn.main{background:linear-gradient(135deg,#097a93,#116984);color:#fff}.auth label[for]{font-size:13px;white-space:nowrap}.auth .tabs button{font-size:14px;white-space:nowrap;padding-inline:8px}.auth #aHint{font-size:12px;line-height:1.55}.studio-listen #sampleBtn{background:#182e47;border-color:#315676}.studio-listen #previewLine{background:#30264a;border-color:#5b487e}.share-recording{background:#164135;border-color:#287257}.studio-head #saveProject{background:#29365e;border-color:#4c62a2}.hero h1{font-size:clamp(24px,5vw,38px)}.hero p{font-size:clamp(14px,3vw,17px)}.status .pill{white-space:nowrap}html[lang=en] body{font-family:system-ui,sans-serif}html[lang=en] .val{float:right}
+@keyframes trial-glow{50%{box-shadow:0 0 23px 3px #fbbf2480}}
+@media(prefers-reduced-motion:reduce){.btn.trial-top{animation:none}}
+@media(max-width:400px){.header-actions{gap:5px}.header-actions .btn{font-size:12px;padding-inline:8px}.bar{gap:8px}.logo{font-size:17px}.auth label[for]{font-size:12px}}
 </style>
 </head>
 <body>
 
 <!-- ============ قبل تسجيل الدخول ============ -->
 <div id="guest" hidden>
-  <header><div class="bar"><a class="logo" href="#"><img src="icon.png" alt=""> VoiceLab</a></div></header>
+  <header><div class="bar"><a class="logo" href="#"><img src="icon.png" alt=""> VoiceLab</a><div class="header-actions"><button type="button" class="btn sm trial-top" id="trialTop">جرّب مجانًا</button><button type="button" class="btn sm language-switch" aria-label="Switch to English">English</button></div></div></header>
   <main>
     <div class="hero">
       <h1>حوّل أي نص إلى صوت طبيعي<br>بالعربي والإنجليزي</h1>
       <p>أكثر من 180 صوتاً احترافياً من الأردن والسعودية ومصر والخليج وأمريكا وبريطانيا. اكتب النص، اختر الصوت، ونزّل الملف MP3 خلال ثوانٍ.</p>
       <p><b style="color:var(--accent2)">جرّبه مجاناً لمدة أسبوع</b> — بدون بطاقة.</p>
     </div>
-    <div class="card auth">
+    <div class="card auth" id="registerCard">
       <div class="tabs">
         <button class="btn on" id="tabReg">حساب جديد</button>
         <button class="btn" id="tabLogin">تسجيل الدخول</button>
       </div>
-      <label>اسم المستخدم (أو بريدك الإلكتروني)</label>
+      <label for="aUser">اسم المستخدم (أو بريدك الإلكتروني)</label>
       <input type="text" id="aUser" autocomplete="username" dir="ltr" placeholder="name@example.com">
-      <label>كلمة المرور</label>
+      <label for="aPass">كلمة المرور</label>
       <div class="password-field">
         <input type="password" id="aPass" autocomplete="current-password" dir="ltr" placeholder="6 أحرف على الأقل">
         <button type="button" class="password-toggle" aria-controls="aPass" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="password-slash" d="M3 3l18 18"/></svg></button>
@@ -154,6 +159,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
 <div id="app" hidden>
 <header><div class="bar">
   <a class="logo" href="#/convert"><img src="icon.png" alt=""> VoiceLab</a>
+  <div class="header-actions"><button type="button" class="btn sm language-switch" aria-label="Switch to English">English</button></div>
   <nav class="studio-nav" aria-label="التنقل الرئيسي">
     <a href="#/convert" data-p="convert">تحويل النص</a>
     <a href="#/voices" data-p="voices">الأصوات</a>
@@ -335,8 +341,8 @@ const vname = v => (typeof v === 'string' ? v : v.ShortName).split('-').slice(2)
 const gname = v => v.Gender === 'Female' ? 'أنثى' : 'ذكر';
 const vlabel = v => (favs.includes(v.ShortName)?'⭐ ':'') + vname(v) + ' — ' + gname(v) + ' — ' + (LOC[v.Locale] || v.Locale);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => Number(n).toLocaleString('ar-EG');
-const dateAr = t => new Date(t).toLocaleDateString('ar-JO', {year:'numeric', month:'long', day:'numeric'});
+const fmt = n => Number(n).toLocaleString(uiLanguage === 'en' ? 'en-US' : 'ar-EG');
+const dateAr = t => new Date(t).toLocaleDateString(uiLanguage === 'en' ? 'en-US' : 'ar-JO', {year:'numeric', month:'long', day:'numeric'});
 const isArabic = t => (t.match(/[؀-ۿ]/g)||[]).length >= (t.match(/[A-Za-z]/g)||[]).length;
 function toast(m, ms=3500){ const t=$('#toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none', ms); }
 
@@ -895,7 +901,7 @@ $('#go').onclick = async () => {
 function renderVoices(){
   const q = $('#vsearch').value.trim().toLowerCase(), lang = $('#vlang').value, g = $('#vgender').value;
   const list = VOICES.filter(v => (!lang || (lang==='fav' ? favs.includes(v.ShortName) : v.Locale.startsWith(lang+'-'))) && (!g || v.Gender===g)
-    && (!q || (v.ShortName + ' ' + (LOC[v.Locale]||'')).toLowerCase().includes(q)));
+    && (!q || (v.ShortName + ' ' + (LOC[v.Locale]||'') + ' ' + (ENGLISH_UI[LOC[v.Locale]]||'')).toLowerCase().includes(q)));
   $('#vlist').innerHTML = list.length ? list.map(v => `
     <div class="vcard">
       <div class="row between"><b>${esc(vname(v))}</b><button class="star ${favs.includes(v.ShortName)?'on':''}" data-fav="${v.ShortName}">★</button></div>
@@ -926,7 +932,7 @@ async function loadHistory(){
     (box._urls||[]).forEach(u => URL.revokeObjectURL(u)); box._urls = [];
     box.innerHTML = items.length ? items.map(i => { const u = URL.createObjectURL(i.blob); box._urls.push(u); return `
       <div class="hitem">
-        <div class="row between"><b>${esc(vname(i.voice))}</b><span class="muted">${new Date(i.date).toLocaleString('ar-JO')} — ${fmt(i.chars)} حرف</span></div>
+        <div class="row between"><b>${esc(vname(i.voice))}</b><span class="muted">${new Date(i.date).toLocaleString(uiLanguage === 'en' ? 'en-US' : 'ar-JO')} — ${fmt(i.chars)} حرف</span></div>
         <div class="htext">${esc(i.text)}${i.chars>300?'…':''}</div>
         <audio controls preload="none" src="${u}"></audio>
         <div class="row"><a class="btn sm" href="${u}" download="${esc(i.name)}">⬇️ تنزيل</a>
@@ -942,7 +948,7 @@ $('#hlist').addEventListener('click', async e => {
     $('#text').value = it.text; $('#text').dispatchEvent(new Event('input')); $('#lang').value = it.voice.slice(0,2); fillVoiceSelect(it.voice);
     location.hash = '#/convert'; if (it.chars > 300) toast('السجل يحفظ أول 300 حرف فقط من النص'); }
 });
-$('#clearHist').onclick = async () => { if (!confirm('حذف كل الملفات من السجل؟')) return; const d = await db(); d.transaction('h','readwrite').objectStore('h').clear(); setTimeout(loadHistory, 100); };
+$('#clearHist').onclick = async () => { if (!confirm(uiLanguage === 'en' ? 'Delete all recordings in your history?' : 'حذف كل الملفات من السجل؟')) return; const d = await db(); d.transaction('h','readwrite').objectStore('h').clear(); setTimeout(loadHistory, 100); };
 
 /* ---------- حسابي ---------- */
 $('#chPass').onclick = async () => {
@@ -964,6 +970,321 @@ async function startApp(){
     toast('شكراً لك! يتم تفعيل اشتراكك خلال ثوانٍ...', 5000); setTimeout(() => refreshMe().catch(()=>{}), 4000); setTimeout(() => refreshMe().catch(()=>{}), 10000); }
   route();
 }
+const ENGLISH_UI = {
+  "حوّل النص إلى صوت طبيعي بالعربي والإنجليزي": "Natural Arabic and English text to speech",
+  "حوّل أي نص إلى صوت طبيعي": "Turn any text into natural speech",
+  "بالعربي والإنجليزي": "In Arabic and English",
+  "أكثر من 180 صوتاً احترافياً من الأردن والسعودية ومصر والخليج وأمريكا وبريطانيا. اكتب النص، اختر الصوت، ونزّل الملف MP3 خلال ثوانٍ.": "Choose from over 180 voices across Arabic and English dialects. Enter your text, pick a voice, and download an MP3.",
+  "جرّبه مجاناً لمدة أسبوع": "Try free for one week",
+  "بدون بطاقة": "No card required",
+  "جرّب مجانًا": "Try for free",
+  "حساب جديد": "Create account",
+  "تسجيل الدخول": "Sign in",
+  "دخول": "Sign in",
+  "اسم المستخدم (أو بريدك الإلكتروني)": "Username or email",
+  "كلمة المرور": "Password",
+  "6 أحرف على الأقل": "At least 6 characters",
+  "إظهار كلمة المرور": "Show password",
+  "إخفاء كلمة المرور": "Hide password",
+  "ابدأ التجربة المجانية": "Start free trial",
+  "بإنشاء حساب توافق على": "By creating an account, you agree to the",
+  "الشروط": "Terms",
+  "سياسة الخصوصية": "Privacy Policy",
+  "و": "and",
+  "أصوات طبيعية": "Natural voices",
+  "أصوات عصبية من Microsoft بنطق عربي فصيح وإنجليزي أصلي": "Microsoft neural voices for Arabic and English",
+  "سريع وسهل": "Quick and easy",
+  "الصق نصاً طويلاً ويحوّله كاملاً إلى ملف صوتي واحد": "Turn a long script into a single audio file",
+  "تحكم كامل": "Voice controls",
+  "السرعة وطبقة الصوت والارتفاع، واستمع لعينة قبل التحويل": "Adjust speed, pitch, and volume, and preview before converting",
+  "أسعار بسيطة": "Simple pricing",
+  "شهر 5 دنانير، 3 أشهر 10 دنانير، سنة 35 ديناراً": "JOD 5 monthly, JOD 10 for 3 months, JOD 35 yearly",
+  "تطوير": "Developed by",
+  "تواصل عبر واتساب": "Contact us on WhatsApp",
+  "الدعم عبر واتساب": "WhatsApp support",
+  "الإدارة": "Administration",
+  "التنقل الرئيسي": "Main navigation",
+  "تحويل النص إلى صوت": "Text to speech",
+  "تحويل النص": "Convert",
+  "الأصوات": "Voices",
+  "السجل": "History",
+  "الاشتراك": "Subscription",
+  "حسابي": "My account",
+  "المشاريع": "Projects",
+  "مشاريعي": "My projects",
+  "حفظ المشروع": "Save project",
+  "المشاريع محفوظة في هذا المتصفح.": "Projects are saved in this browser.",
+  "اسم المشروع": "Project name",
+  "حفظ": "Save",
+  "إغلاق": "Close",
+  "نص التسجيل": "Recording script",
+  "إعدادات جاهزة": "Presets",
+  "ريلز": "Reels",
+  "شرح درس": "Lesson",
+  "إعلان": "Ad",
+  "سرد قصة": "Story",
+  "اكتب النص أو الصقه هنا...": "Type or paste your script here…",
+  "فتح ملف نصي": "Open text file",
+  "مسح": "Clear",
+  "المدة المستهدفة": "Target duration",
+  "بدون هدف": "No target",
+  "15 ثانية": "15 seconds",
+  "30 ثانية": "30 seconds",
+  "الصوت": "Voice",
+  "المفضلة": "Favorites",
+  "اللغة": "Language",
+  "تلقائي حسب النص": "Auto-detect from text",
+  "العربية": "Arabic",
+  "الإنجليزية": "English",
+  "استمع لعينة": "Play voice sample",
+  "معاينة أول جملة": "Preview first sentence",
+  "إعدادات متقدمة": "Advanced settings",
+  "السرعة": "Speed",
+  "طبقة الصوت": "Pitch",
+  "مستوى الصوت": "Volume",
+  "أضف وقفة": "Insert pause",
+  "إعادة ضبط الصوت": "Reset voice settings",
+  "حوار بصوتين": "Two-voice dialogue",
+  "تصدير ترجمة SRT": "Export SRT subtitles",
+  "أعد استخدام الجمل غير المعدّلة": "Reuse unchanged sentences",
+  "يحفظ صوت الجمل مؤقتًا أثناء العمل في هذا التبويب.": "Audio for unchanged sentences is cached in this tab.",
+  "صوت المتحدث الثاني": "Second speaker’s voice",
+  "ابدأ كل سطر بـ 1: أو 2: لتحديد المتحدث. يعمل اختيار الصوت الرئيسي للمتحدث الأول.": "Start each line with 1: or 2: to assign the speaker. The main voice is used for the first speaker.",
+  "الكلمة الأصلية": "Original word",
+  "النطق المطلوب": "Preferred pronunciation",
+  "أضف تصحيحًا": "Add correction",
+  "تحويل إلى صوت": "Generate audio",
+  "تم التحويل": "Audio ready",
+  "تنزيل MP3": "Download MP3",
+  "تنزيل SRT": "Download SRT",
+  "مشاركة التسجيل": "Share recording",
+  "مكتبة الأصوات": "Voice library",
+  "ابحث باسم الصوت أو الدولة...": "Search by voice name or country…",
+  "كل اللغات": "All languages",
+  "الكل": "All",
+  "ذكر": "Male",
+  "أنثى": "Female",
+  "متعدد اللغات": "Multilingual",
+  "العينة تستهلك حروفاً قليلة من رصيدك (حوالي 50 حرفاً)، وتُحفظ مؤقتاً فلا تُحسب مرتين.": "A short sample uses a few characters and is cached for replay.",
+  "حذف الكل": "Delete all",
+  "حذف": "Delete",
+  "الملفات محفوظة على هذا الجهاز فقط (آخر 30 ملفاً). نزّل ما تحتاجه للاحتفاظ به.": "The last 30 recordings are stored on this device. Download the ones you want to keep.",
+  "باقات الاشتراك": "Subscription plans",
+  "تغيير كلمة المرور": "Change password",
+  "كلمة المرور الحالية": "Current password",
+  "كلمة المرور الجديدة": "New password",
+  "تسجيل الخروج": "Sign out",
+  "تجربة مجانية": "Free trial",
+  "اشتراك شهر": "Monthly plan",
+  "اشتراك 3 أشهر": "3-month plan",
+  "اشتراك سنة": "Annual plan",
+  "اشترك الآن": "Subscribe now",
+  "عرض الباقات": "View plans",
+  "منتهي": "Expired",
+  "انتهت الفترة": "Plan ended",
+  "اسم المستخدم": "Username",
+  "الباقة": "Plan",
+  "تنتهي في": "Expires on",
+  "انتهت في": "Expired on",
+  "الحروف المستخدمة": "Characters used",
+  "يتجدد الرصيد في": "Quota renews on",
+  "اشترك عبر واتساب": "Subscribe via WhatsApp",
+  "لا توجد مشاريع محفوظة بعد.": "No saved projects yet.",
+  "حُفظ المشروع": "Project saved",
+  "اكتب النص أولًا": "Enter text first",
+  "أدخل اسم المشروع والنص": "Enter a project name and script",
+  "تعذر الحفظ في هذا المتصفح": "Could not save in this browser",
+  "الحد 20 مشروعًا. احذف مشروعًا لتوفير مكان.": "You can save up to 20 projects. Delete a project to make room.",
+  "نزّل الملف ثم أرسله من واتساب": "Download the file, then share it in WhatsApp",
+  "اكتب النص أولاً": "Enter text first",
+  "اكتب جملة للمعاينة أولًا": "Enter a sentence to preview",
+  "اختر صوتًا للمعاينة": "Choose a voice to preview",
+  "اختر صوتًا أولًا": "Choose a voice first",
+  "اختر الأصوات أولًا": "Choose the voices first",
+  "أضف نصًا منطوقًا قبل التحويل": "Enter text to convert",
+  "اكتب الكلمة الأصلية والنطق المطلوب": "Enter the original word and preferred pronunciation",
+  "تحقق من اتصالك بالإنترنت": "Check your internet connection",
+  "حدث خطأ في الخادم، حاول بعد قليل": "Server error. Please try again shortly.",
+  "تعذر التحويل، حاول مرة أخرى بعد قليل": "Conversion failed. Please try again shortly.",
+  "اختر صوتاً من القائمة": "Choose a voice from the list",
+  "اسم المستخدم أو كلمة المرور غير صحيحة": "Incorrect username or password",
+  "كلمة المرور يجب أن تكون 6 أحرف على الأقل": "Password must have at least 6 characters",
+  "اسم المستخدم مستخدم من قبل، اختر اسماً آخر أو سجّل الدخول": "Username is already in use. Choose another or sign in.",
+  "اسم المستخدم من 3 إلى 40 حرفاً إنجليزياً أو أرقام (يمكنك استخدام بريدك الإلكتروني)": "Use 3–40 letters or digits, or enter your email address.",
+  "انتهت الجلسة، سجّل الدخول مرة أخرى": "Your session expired. Please sign in again.",
+  "انتهت فترتك. اشترك للمتابعة": "Your plan ended. Subscribe to continue.",
+  "انتهى رصيد الحروف لهذه الفترة": "You have used your character allowance",
+  "هذا الحساب موقوف، تواصل معنا": "This account is suspended. Contact support.",
+  "الدفع بالبطاقة غير متاح حالياً، تواصل معنا عبر واتساب": "Card payments are currently unavailable. Contact us on WhatsApp.",
+  "PayPal غير متاح حالياً": "PayPal is currently unavailable",
+  "لم نتمكن من تأكيد الدفع، تواصل معنا": "We could not verify your payment. Contact support.",
+  "تم تغيير كلمة المرور": "Password changed",
+  "كلمة المرور الحالية غير صحيحة": "Incorrect current password",
+  "تعذر تحميل الأصوات، حدّث الصفحة": "Could not load voices. Refresh the page.",
+  "السعودية": "Saudi Arabia",
+  "الأردن": "Jordan",
+  "مصر": "Egypt",
+  "الإمارات": "United Arab Emirates",
+  "البحرين": "Bahrain",
+  "الجزائر": "Algeria",
+  "العراق": "Iraq",
+  "الكويت": "Kuwait",
+  "لبنان": "Lebanon",
+  "ليبيا": "Libya",
+  "المغرب": "Morocco",
+  "عُمان": "Oman",
+  "قطر": "Qatar",
+  "سوريا": "Syria",
+  "تونس": "Tunisia",
+  "اليمن": "Yemen",
+  "أمريكا": "United States",
+  "بريطانيا": "United Kingdom",
+  "أستراليا": "Australia",
+  "كندا": "Canada",
+  "الهند": "India",
+  "أيرلندا": "Ireland",
+  "نيوزيلندا": "New Zealand",
+  "جنوب أفريقيا": "South Africa",
+  "سنغافورة": "Singapore",
+  "الفلبين": "Philippines",
+  "نيجيريا": "Nigeria",
+  "كينيا": "Kenya",
+  "تنزانيا": "Tanzania",
+  "هونغ كونغ": "Hong Kong",
+  "كل الباقات فيها كل الأصوات وكل الميزات، و150,000 حرف كل 30 يوماً (حوالي ساعتين ونصف من الصوت). يتجدد الرصيد تلقائياً كل 30 يوماً طوال مدة الاشتراك. الدفع لمرة واحدة، بدون تجديد تلقائي.": "Every plan includes all voices and features, plus 150,000 characters per 30 days (about 2.5 hours of audio). Your allowance resets each month. One-time payment with no automatic renewal.",
+  "تفضّل الدفع عبر كليك أو التحويل البنكي؟": "Prefer CliQ or bank transfer?",
+  "راسلنا على واتساب مع اسم المستخدم، ونفعّل اشتراكك يدوياً بعد الدفع.": "Send us your username on WhatsApp and we will activate your plan after payment.",
+  "💬 تواصل عبر واتساب": "💬 Contact us on WhatsApp",
+  "شهر": "1 month",
+  "3 أشهر": "3 months",
+  "سنة": "1 year",
+  "مناسب للتجربة والاستخدام الخفيف": "For occasional use",
+  "وفّر 5 دنانير": "Save JOD 5",
+  "وفّر 25 ديناراً — الأوفر": "Save JOD 25 · Best value",
+  "الأكثر طلباً": "Most popular",
+  "دينار أردني": "JOD",
+  "كل الأصوات العربية والإنجليزية": "All Arabic and English voices",
+  "150,000 حرف كل 30 يوماً": "150,000 characters every 30 days",
+  "نصوص طويلة في ملف واحد": "Long scripts in one file",
+  "تنزيل MP3 بدون علامة مائية": "Download watermark-free MP3s",
+  "💳 ادفع بالبطاقة": "💳 Pay by card",
+  "💬 اشترك عبر واتساب": "💬 Subscribe via WhatsApp",
+  "▶ عينة": "▶ Sample",
+  "استخدم هذا الصوت": "Use this voice",
+  "لا توجد أصوات مطابقة": "No matching voices",
+  "تم اختيار الصوت": "Voice selected",
+  "⬇️ تنزيل": "⬇️ Download",
+  "⬇️ تنزيل MP3": "⬇️ Download MP3",
+  "⬇️ تنزيل SRT": "⬇️ Download SRT",
+  "✅ تم التحويل": "✅ Audio ready",
+  "✏️ استخدم النص": "✏️ Reuse text",
+  "🗑️ حذف": "🗑️ Delete",
+  "لا توجد ملفات بعد.": "No recordings yet.",
+  "ابدأ التحويل": "Start converting",
+  "السجل غير متاح في هذا المتصفح": "History is unavailable in this browser",
+  "السجل يحفظ أول 300 حرف فقط من النص": "History stores the first 300 characters of a script",
+  "حذف كل الملفات من السجل؟": "Delete all recordings in your history?",
+  "تعذر إكمال الدفع عبر PayPal": "PayPal could not complete the payment",
+  "🎉 أهلاً بك! تجربتك المجانية بدأت لمدة 7 أيام": "🎉 Welcome! Your seven-day free trial has started.",
+  "🎉 تم تفعيل اشتراكك، شكراً لك!": "🎉 Your subscription is now active. Thank you!",
+  "شكراً لك! يتم تفعيل اشتراكك خلال ثوانٍ...": "Thank you! Your subscription should activate shortly…",
+  "⚡": "⚡",
+  "علم": "Original",
+  "عِلْم": "Pronunciation"
+};
+let uiLanguage = store.get('interface_language', 'ar') === 'en' ? 'en' : 'ar';
+const localizedNodes = new WeakMap();
+const localizedAttributes = new WeakMap();
+const uiAttributes = ['placeholder','aria-label','title'];
+const uiExcluded = 'script,style,textarea,.htext,.project-item,#pronRules,#player,.language-switch';
+function translateUi(value){
+  const text = value.trim();
+  if (!text) return value;
+  let english = ENGLISH_UI[text];
+  if (!english && /[\u0600-\u06ff]/.test(text)){
+    const latin = text.replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632)).replace(/٬/g, ',');
+    english = latin.replace(/^(?:·|—)\s*بدون بطاقة[.]?$/, '— No card required')
+      .replace(/تطوير:/g, 'Developed by')
+      .replace(/ · أو (\d+(?:\.\d+)?)\$ عبر PayPal/g, ' · or $1 USD via PayPal')
+      .replace(/^(جاري التحويل)\s+(.+)$/, 'Generating $2')
+      .replace(/^المدة التقريبية\s+(.+)$/, 'Estimated duration $1')
+      .replace(/ضمن هدف\s+([0-9]+)\s*ث/g, 'within $1 s target')
+      .replace(/أطول من الهدف بـ\s*([0-9]+)\s*ث/g, '$1 s over target')
+      .replace(/^متبقٍ\s+([0-9]+)\s+يوم$/, '$1 days left')
+      .replace(/([0-9,]+)\s+حرف متبقٍ من\s+([0-9,]+)/g, '$1 of $2 characters remaining')
+      .replace(/([0-9,]+)\s+حرف(?=\s*$|[)])/g, '$1 characters')
+      .replace(/([0-9,]+)\s+صوت(?=\s*$|[)])/g, '$1 voices');
+    if (/[\u0600-\u06ff]/.test(english)) {
+      const segments = english.split(/( — | · )/);
+      english = segments.map(part => ENGLISH_UI[part.trim()] || part.replace(/^⭐\s+(.+)$/, (_, rest) => '⭐ ' + (ENGLISH_UI[rest] || rest))).join('');
+    }
+  }
+  if (!english || english === text) return value;
+  return value.replace(text, () => english);
+}
+function localizeText(node){
+  if (!node.parentElement || node.parentElement.closest(uiExcluded)) return;
+  const entry = localizedNodes.get(node);
+  const original = entry && node.data === entry.rendered ? entry.original : node.data;
+  const rendered = uiLanguage === 'en' ? translateUi(original) : original;
+  localizedNodes.set(node, {original, rendered});
+  if (node.data !== rendered) node.data = rendered;
+}
+function localizeAttributes(element){
+  let entries = localizedAttributes.get(element);
+  if (!entries) localizedAttributes.set(element, entries = {});
+  for (const name of uiAttributes){
+    const current = element.getAttribute(name);
+    if (current === null) continue;
+    const entry = entries[name];
+    const original = entry && current === entry.rendered ? entry.original : current;
+    const rendered = uiLanguage === 'en' ? translateUi(original) : original;
+    entries[name] = {original, rendered};
+    if (current !== rendered) element.setAttribute(name, rendered);
+  }
+}
+function localizeTree(root){
+  if (root.nodeType === Node.TEXT_NODE) return localizeText(root);
+  if (root.nodeType !== Node.ELEMENT_NODE || root.matches('script,style')) return;
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode(node){ return node.nodeType === Node.ELEMENT_NODE && node.matches('script,style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+  });
+  localizeAttributes(root);
+  for (let node = walk.nextNode(); node; node = walk.nextNode()){
+    if (node.nodeType === Node.TEXT_NODE) localizeText(node);
+    else localizeAttributes(node);
+  }
+}
+function setUiLanguage(language){
+  uiLanguage = language;
+  store.set('interface_language', language);
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'en' ? 'ltr' : 'rtl';
+  localizeTree(document.body);
+  document.title = language === 'en' ? 'VoiceLab — Natural Arabic and English text to speech' : 'VoiceLab — حوّل النص إلى صوت طبيعي بالعربي والإنجليزي';
+  document.querySelectorAll('.language-switch').forEach(button => {
+    button.textContent = language === 'en' ? 'العربية' : 'English';
+    button.setAttribute('aria-label', language === 'en' ? 'Switch to Arabic' : 'Switch to English');
+  });
+}
+document.querySelectorAll('.language-switch').forEach(button => {
+  button.onclick = () => setUiLanguage(uiLanguage === 'en' ? 'ar' : 'en');
+});
+const uiObserver = new MutationObserver(records => {
+  for (const record of records){
+    if (record.type === 'characterData') localizeText(record.target);
+    else if (record.type === 'attributes') localizeAttributes(record.target);
+    else record.addedNodes.forEach(localizeTree);
+  }
+});
+setUiLanguage(uiLanguage);
+uiObserver.observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:uiAttributes});
+$('#trialTop').onclick = () => {
+  setMode('register');
+  $('#registerCard').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
+  $('#aUser').focus({preventScroll:true});
+};
+
 if (TOKEN) startApp().catch(() => logout(true)); else { $('#guest').hidden = false; }
 </script>
 </body>
