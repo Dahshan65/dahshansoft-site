@@ -1,0 +1,12 @@
+{
+  "name": "VoiceLab — تحويل النص إلى صوت",
+  "short_name": "VoiceLab",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1220",
+  "theme_color": "#0f1220",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}

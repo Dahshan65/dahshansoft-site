@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VoiceLab — حوّل النص إلى صوت طبيعي بالعربي والإنجليزي</title>
+<meta name="description" content="VoiceLab من Dahshan Soft: حوّل أي نص عربي أو إنجليزي إلى صوت طبيعي واحترافي، ونزّله MP3. أكثر من 180 صوتاً. جرّبه مجاناً لمدة أسبوع.">
+<meta name="theme-color" content="#0f1220">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1220;--panel:#171b2e;--panel2:#1e2340;--line:#2a3052;--text:#eef0fa;--muted:#9aa2c7;--accent:#7c5cff;--accent2:#22d3ee;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b;--r:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#2a1f6b55,transparent),var(--bg);color:var(--text);min-height:100vh}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:#0f1220e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo img{width:34px;height:34px;border-radius:10px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
+nav a.on,nav a:hover{background:var(--panel2);color:var(--text)}
+main{max-width:1100px;margin:auto;padding:18px 16px 60px}
+h1{font-size:24px;margin:4px 0 14px}
+h2{font-size:20px;margin:0 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grid2{display:grid;grid-template-columns:1fr 330px;gap:18px}
+@media(max-width:850px){.grid2{grid-template-columns:1fr}}
+textarea{width:100%;min-height:280px;resize:vertical;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;font-size:18px;line-height:1.8}
+textarea:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.muted{color:var(--muted);font-size:14px}
+label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+select,input[type=text],input[type=search],input[type=password]{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.btn{border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--panel2);color:var(--text);border:1px solid var(--line);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.main{background:linear-gradient(135deg,var(--accent),#5b3df5);border:0;font-size:17px;padding:13px 22px}
+.btn.wide{width:100%}
+.btn.sm{padding:7px 12px;font-size:14px}
+.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.55;cursor:wait}
+.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.result{margin-top:16px;display:none}
+audio{width:100%;margin:8px 0}
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:16px}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.vcard b{font-size:18px}
+.star{background:none;border:0;font-size:20px;cursor:pointer;color:#555c85}
+.star.on{color:#facc15}
+.hitem{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:12px}
+.htext{color:#cfd3ee;line-height:1.7;max-height:5.1em;overflow:hidden}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#000d;border:1px solid var(--line);padding:12px 20px;border-radius:12px;display:none;z-index:20;max-width:90vw;text-align:center}
+.spin{width:16px;height:16px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite;display:inline-block}
+@keyframes s{to{transform:rotate(360deg)}}
+.empty{text-align:center;color:var(--muted);padding:40px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
+.wa{color:#25d366;text-decoration:none;font-weight:700}
+.val{float:left;color:var(--text)}
+.status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:16px;font-size:15px}
+.meter{flex:1;min-width:140px;height:8px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.alert{border-radius:12px;padding:12px 14px;margin-bottom:14px;border:1px solid}
+.alert.warn{background:#f59e0b18;border-color:#f59e0b66}
+.alert.ok{background:#22c55e18;border-color:#22c55e66}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;position:relative}
+.plan.best{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.plan .price{font-size:34px;font-weight:800}
+.plan .price small{font-size:16px;color:var(--muted);font-weight:500}
+.badge{position:absolute;top:-11px;left:16px;background:var(--accent);color:#fff;font-size:13px;padding:3px 10px;border-radius:99px}
+.plan ul{margin:0;padding-inline-start:18px;color:#cfd3ee;line-height:1.9}
+.pp{min-height:45px}
+/* auth */
+.auth{max-width:440px;margin:30px auto}
+.hero{text-align:center;margin:30px auto 10px;max-width:640px}
+.hero h1{font-size:30px;line-height:1.4}
+.hero p{color:var(--muted);font-size:17px;line-height:1.8}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1}
+.tabs .on{background:var(--accent);border-color:var(--accent)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:900px;margin:30px auto}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.feat b{display:block;font-size:17px;margin:6px 0}
+.progress{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:10px;display:none}
+.progress i{display:block;height:100%;width:0;background:var(--accent2);transition:width .3s}
+</style>
+</head>
+<body>
+
+<!-- ============ قبل تسجيل الدخول ============ -->
+<div id="guest" hidden>
+  <header><div class="bar"><a class="logo" href="#"><img src="icon.png" alt=""> VoiceLab</a></div></header>
+  <main>
+    <div class="hero">
+      <h1>حوّل أي نص إلى صوت طبيعي<br>بالعربي والإنجليزي</h1>
+      <p>أكثر من 180 صوتاً احترافياً من الأردن والسعودية ومصر والخليج وأمريكا وبريطانيا. اكتب النص، اختر الصوت، ونزّل الملف MP3 خلال ثوانٍ.</p>
+      <p><b style="color:var(--accent2)">جرّبه مجاناً لمدة أسبوع</b> — بدون بطاقة.</p>
+    </div>
+    <div class="card auth">
+      <div class="tabs">
+        <button class="btn on" id="tabReg">حساب جديد</button>
+        <button class="btn" id="tabLogin">تسجيل الدخول</button>
+      </div>
+      <label>اسم المستخدم (أو بريدك الإلكتروني)</label>
+      <input type="text" id="aUser" autocomplete="username" dir="ltr" placeholder="name@example.com">
+      <label>كلمة المرور</label>
+      <input type="password" id="aPass" autocomplete="current-password" dir="ltr" placeholder="6 أحرف على الأقل">
+      <div style="margin-top:16px"><button class="btn main wide" id="aGo">ابدأ التجربة المجانية</button></div>
+      <p class="muted" id="aHint" style="text-align:center">بإنشاء حساب توافق على <a href="https://dahshansoft.com/terms.html" target="_blank">الشروط</a> و<a href="https://dahshansoft.com/privacy.html" target="_blank">سياسة الخصوصية</a>.</p>
+    </div>
+    <div class="feats">
+      <div class="feat">🎙️<b>أصوات طبيعية</b><span class="muted">أصوات عصبية من Microsoft بنطق عربي فصيح وإنجليزي أصلي</span></div>
+      <div class="feat">⚡<b>سريع وسهل</b><span class="muted">الصق نصاً طويلاً ويحوّله كاملاً إلى ملف صوتي واحد</span></div>
+      <div class="feat">🎚️<b>تحكم كامل</b><span class="muted">السرعة وطبقة الصوت والارتفاع، واستمع لعينة قبل التحويل</span></div>
+      <div class="feat">💳<b>أسعار بسيطة</b><span class="muted">شهر 5 دنانير، 3 أشهر 10 دنانير، سنة 35 ديناراً</span></div>
+    </div>
+  </main>
+  <footer>تطوير: Dahshan Soft — <a class="wa" href="https://wa.me/962779221235" target="_blank">تواصل عبر واتساب</a></footer>
+</div>
+
+<!-- ============ بعد تسجيل الدخول ============ -->
+<div id="app" hidden>
+<header><div class="bar">
+  <a class="logo" href="#/convert"><img src="icon.png" alt=""> VoiceLab</a>
+  <nav>
+    <a href="#/convert" data-p="convert">تحويل النص</a>
+    <a href="#/voices" data-p="voices">الأصوات</a>
+    <a href="#/history" data-p="history">السجل</a>
+    <a href="#/plans" data-p="plans">الاشتراك</a>
+    <a href="#/account" data-p="account">حسابي</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="status" id="statusBar"></div>
+  <div id="notice"></div>
+
+  <!-- التحويل -->
+  <section class="page" id="page-convert">
+    <div class="grid2">
+      <div class="card">
+        <textarea id="text" placeholder="اكتب أو الصق النص هنا بالعربي أو بالإنجليزي..."></textarea>
+        <div class="row between" style="margin-top:8px">
+          <span class="muted" id="count">0 حرف</span>
+          <div class="row">
+            <label class="btn sm" style="margin:0">📄 فتح ملف نصي<input type="file" id="file" accept=".txt" hidden></label>
+            <button class="btn sm" id="clear">مسح</button>
+          </div>
+        </div>
+        <div class="progress" id="prog"><i></i></div>
+        <div class="result" id="result">
+          <div class="row between"><b>✅ تم التحويل</b><span class="muted" id="resInfo"></span></div>
+          <audio id="player" controls></audio>
+          <div class="row">
+            <a class="btn" id="dl" href="#" download="voicelab.mp3">⬇️ تنزيل MP3</a>
+            <a class="btn" href="#/history">السجل</a>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <label>اللغة</label>
+        <select id="lang"><option value="auto">تلقائي حسب النص</option><option value="ar">العربية</option><option value="en">الإنجليزية</option></select>
+        <label>الصوت <span class="muted" id="vcount"></span></label>
+        <div class="row" style="flex-wrap:nowrap">
+          <select id="voice"></select>
+          <button class="star" id="favBtn" title="مفضلة">★</button>
+        </div>
+        <label>السرعة <span class="val" id="rateV">0%</span></label>
+        <input type="range" id="rate" min="-50" max="100" value="0">
+        <label>طبقة الصوت <span class="val" id="pitchV">0%</span></label>
+        <input type="range" id="pitch" min="-50" max="50" value="0">
+        <label>مستوى الصوت <span class="val" id="volumeV">0%</span></label>
+        <input type="range" id="volume" min="-50" max="50" value="0">
+        <div class="row" style="margin:14px 0">
+          <button class="btn sm" id="reset">إعادة الضبط</button>
+          <button class="btn sm" id="sampleBtn">▶ استمع لعينة</button>
+        </div>
+        <button class="btn main wide" id="go">🎧 تحويل إلى صوت</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- الأصوات -->
+  <section class="page" id="page-voices" hidden>
+    <h1>مكتبة الأصوات</h1>
+    <div class="card row">
+      <input type="search" id="vsearch" placeholder="ابحث باسم الصوت أو الدولة..." style="flex:2;min-width:200px">
+      <select id="vlang" style="flex:1;min-width:140px"><option value="ar">العربية</option><option value="en">الإنجليزية</option><option value="">كل اللغات</option><option value="fav">⭐ المفضلة</option></select>
+      <select id="vgender" style="flex:1;min-width:120px"><option value="">الكل</option><option value="Male">ذكر</option><option value="Female">أنثى</option></select>
+    </div>
+    <p class="muted">العينة تستهلك حروفاً قليلة من رصيدك (حوالي 50 حرفاً)، وتُحفظ مؤقتاً فلا تُحسب مرتين.</p>
+    <div class="voices" id="vlist"></div>
+  </section>
+
+  <!-- السجل -->
+  <section class="page" id="page-history" hidden>
+    <div class="row between"><h1>السجل</h1><button class="btn sm danger" id="clearHist">حذف الكل</button></div>
+    <p class="muted">الملفات محفوظة على هذا الجهاز فقط (آخر 30 ملفاً). نزّل ما تحتاجه للاحتفاظ به.</p>
+    <div id="hlist"></div>
+  </section>
+
+  <!-- الاشتراك -->
+  <section class="page" id="page-plans" hidden>
+    <h1>الاشتراك</h1>
+    <p class="muted">كل الباقات فيها كل الأصوات وكل الميزات، و150,000 حرف كل 30 يوماً (حوالي ساعتين ونصف من الصوت). يتجدد الرصيد تلقائياً كل 30 يوماً طوال مدة الاشتراك. الدفع لمرة واحدة، بدون تجديد تلقائي.</p>
+    <div class="plans" id="plansBox"></div>
+    <div class="card" style="margin-top:18px">
+      <b>تفضّل الدفع عبر كليك أو التحويل البنكي؟</b>
+      <p class="muted">راسلنا على واتساب مع اسم المستخدم، ونفعّل اشتراكك يدوياً بعد الدفع.</p>
+      <a class="btn wa" id="waPay" target="_blank" href="#">💬 تواصل عبر واتساب</a>
+    </div>
+  </section>
+
+  <!-- حسابي -->
+  <section class="page" id="page-account" hidden>
+    <h1>حسابي</h1>
+    <div class="card" id="accInfo"></div>
+    <div class="card" style="margin-top:18px">
+      <b>تغيير كلمة المرور</b>
+      <label>كلمة المرور الحالية</label><input type="password" id="oldPass" dir="ltr">
+      <label>كلمة المرور الجديدة</label><input type="password" id="newPass" dir="ltr">
+      <div style="margin-top:12px"><button class="btn" id="chPass">حفظ</button></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <div class="row between">
+        <span>تطوير: Dahshan Soft — <a class="wa" href="https://wa.me/962779221235" target="_blank">الدعم عبر واتساب</a></span>
+        <button class="btn danger" id="logout">تسجيل الخروج</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>تطوير: Dahshan Soft — <a class="wa" href="https://wa.me/962779221235" target="_blank">تواصل عبر واتساب</a></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'https://voicelab-api.waeldahshan.workers.dev';
+const WA = '962779221235';
+const CHUNK = 2800;
+const $ = s => document.querySelector(s);
+const LOC = {"ar-SA":"السعودية","ar-EG":"مصر","ar-JO":"الأردن","ar-AE":"الإمارات","ar-BH":"البحرين","ar-DZ":"الجزائر","ar-IQ":"العراق","ar-KW":"الكويت","ar-LB":"لبنان","ar-LY":"ليبيا","ar-MA":"المغرب","ar-OM":"عُمان","ar-QA":"قطر","ar-SY":"سوريا","ar-TN":"تونس","ar-YE":"اليمن",
+ "en-US":"أمريكا","en-GB":"بريطانيا","en-AU":"أستراليا","en-CA":"كندا","en-IN":"الهند","en-IE":"أيرلندا","en-NZ":"نيوزيلندا","en-ZA":"جنوب أفريقيا","en-SG":"سنغافورة","en-PH":"الفلبين","en-NG":"نيجيريا","en-KE":"كينيا","en-TZ":"تنزانيا","en-HK":"هونغ كونغ"};
+const PLAN_NAMES = {trial:'تجربة مجانية', month:'اشتراك شهر', q3:'اشتراك 3 أشهر', year:'اشتراك سنة', expired:'منتهي'};
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('vl_'+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('vl_'+k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem('vl_'+k); }catch(e){} }
+};
+let TOKEN = store.get('token', null), ME = null, INFO = null, VOICES = [], favs = store.get('favs', []);
+
+const vname = v => (typeof v === 'string' ? v : v.ShortName).split('-').slice(2).join(' ').replace('Neural','').replace('Multilingual',' (متعدد اللغات)').trim();
+const gname = v => v.Gender === 'Female' ? 'أنثى' : 'ذكر';
+const vlabel = v => (favs.includes(v.ShortName)?'⭐ ':'') + vname(v) + ' — ' + gname(v) + ' — ' + (LOC[v.Locale] || v.Locale);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n).toLocaleString('ar-EG');
+const dateAr = t => new Date(t).toLocaleDateString('ar-JO', {year:'numeric', month:'long', day:'numeric'});
+const isArabic = t => (t.match(/[؀-ۿ]/g)||[]).length >= (t.match(/[A-Za-z]/g)||[]).length;
+function toast(m, ms=3500){ const t=$('#toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none', ms); }
+
+const ERR = {
+  bad_username:'اسم المستخدم من 3 إلى 40 حرفاً إنجليزياً أو أرقام (يمكنك استخدام بريدك الإلكتروني)',
+  bad_password:'كلمة المرور يجب أن تكون 6 أحرف على الأقل', taken:'اسم المستخدم مستخدم من قبل، اختر اسماً آخر أو سجّل الدخول',
+  wrong:'اسم المستخدم أو كلمة المرور غير صحيحة', expired:'انتهت فترتك. اشترك للمتابعة', quota:'انتهى رصيد الحروف لهذه الفترة',
+  blocked:'هذا الحساب موقوف، تواصل معنا', tts_failed:'تعذر التحويل، حاول مرة أخرى بعد قليل', bad_voice:'اختر صوتاً من القائمة',
+  dodo_disabled:'الدفع بالبطاقة غير متاح حالياً، تواصل معنا عبر واتساب', paypal_disabled:'PayPal غير متاح حالياً',
+  dodo_failed:'تعذر فتح صفحة الدفع، حاول مرة أخرى', payment_not_verified:'لم نتمكن من تأكيد الدفع، تواصل معنا',
+  server:'حدث خطأ في الخادم، حاول بعد قليل', network:'تحقق من اتصالك بالإنترنت'
+};
+async function api(path, body, raw){
+  let r;
+  try{
+    r = await fetch(API + path, body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(Object.assign({token:TOKEN}, body))});
+  }catch(e){ throw Object.assign(new Error(ERR.network), {code:'network'}); }
+  if (raw && r.ok) return r;
+  const j = await r.json().catch(() => ({error:'server'}));
+  if (!r.ok){
+    if (j.error === 'auth' && path !== '/api/login'){ logout(true); }
+    if (j.me){ ME = j.me; renderStatus(); }
+    throw Object.assign(new Error(ERR[j.error] || j.error || 'خطأ'), {code:j.error});
+  }
+  return j;
+}
+
+/* ---------- الدخول والتسجيل ---------- */
+let mode = 'register';
+function setMode(m){
+  mode = m;
+  $('#tabReg').classList.toggle('on', m==='register'); $('#tabLogin').classList.toggle('on', m==='login');
+  $('#aGo').textContent = m==='register' ? 'ابدأ التجربة المجانية' : 'دخول';
+  $('#aPass').autocomplete = m==='register' ? 'new-password' : 'current-password';
+}
+$('#tabReg').onclick = () => setMode('register');
+$('#tabLogin').onclick = () => setMode('login');
+$('#aPass').addEventListener('keydown', e => { if(e.key==='Enter') $('#aGo').click(); });
+$('#aGo').onclick = async () => {
+  const b = $('#aGo'); b.disabled = true; const old = b.textContent; b.innerHTML = '<span class="spin"></span>';
+  try{
+    const j = await api(mode==='register' ? '/api/register' : '/api/login', {username:$('#aUser').value.trim(), password:$('#aPass').value});
+    TOKEN = j.token; store.set('token', TOKEN); ME = j.me;
+    await startApp();
+    if (mode==='register') toast('🎉 أهلاً بك! تجربتك المجانية بدأت لمدة 7 أيام');
+  }catch(e){ toast(e.message); }
+  b.disabled = false; b.textContent = old;
+};
+function logout(expired){
+  TOKEN = null; ME = null; store.del('token');
+  $('#app').hidden = true; $('#guest').hidden = false; setMode('login');
+  if (expired) toast('انتهت الجلسة، سجّل الدخول مرة أخرى');
+}
+$('#logout').onclick = () => logout();
+
+/* ---------- الحالة والاشتراك ---------- */
+function daysLeft(t){ return Math.max(0, Math.ceil((t - Date.now()) / 864e5)); }
+function renderStatus(){
+  if (!ME) return;
+  const pct = Math.min(100, ME.charsUsed / ME.charsLimit * 100);
+  $('#statusBar').innerHTML = `
+    <span class="pill" style="color:${ME.active?'var(--ok)':'var(--bad)'}">${PLAN_NAMES[ME.plan]||ME.plan}</span>
+    <span>${ME.active ? 'متبقٍ ' + fmt(daysLeft(ME.until)) + ' يوم' : 'انتهت الفترة'}</span>
+    <div class="meter" title="الحروف المستخدمة"><i style="width:${pct}%"></i></div>
+    <span class="muted">${fmt(ME.charsLeft)} حرف متبقٍ من ${fmt(ME.charsLimit)}</span>
+    ${ME.paid ? '' : '<a class="btn sm main" href="#/plans">اشترك الآن</a>'}`;
+  let n = '';
+  if (!ME.active) n = `<div class="alert warn">⏳ ${ME.blocked ? ERR.blocked : 'انتهت فترتك التجريبية. اختر باقة لتكمل استخدام VoiceLab.'} <a href="#/plans">عرض الباقات</a></div>`;
+  else if (ME.trial && daysLeft(ME.until) <= 2) n = `<div class="alert warn">تنتهي تجربتك المجانية خلال ${fmt(daysLeft(ME.until))} يوم. <a href="#/plans">اشترك الآن</a></div>`;
+  else if (ME.charsLeft < 1000) n = `<div class="alert warn">رصيد الحروف قارب على النفاد. ${ME.paid ? 'يتجدد في ' + dateAr(ME.periodEnds) : '<a href="#/plans">اشترك للحصول على 150,000 حرف شهرياً</a>'}</div>`;
+  $('#notice').innerHTML = n;
+  $('#accInfo').innerHTML = `
+    <div class="row between"><b>اسم المستخدم</b><span dir="ltr">${esc(ME.username)}</span></div><hr style="border-color:var(--line)">
+    <div class="row between"><b>الباقة</b><span>${PLAN_NAMES[ME.plan]||ME.plan}</span></div><hr style="border-color:var(--line)">
+    <div class="row between"><b>${ME.active ? 'تنتهي في' : 'انتهت في'}</b><span>${dateAr(ME.until)}</span></div><hr style="border-color:var(--line)">
+    <div class="row between"><b>الحروف المستخدمة</b><span>${fmt(ME.charsUsed)} / ${fmt(ME.charsLimit)}</span></div>
+    ${ME.paid ? `<hr style="border-color:var(--line)"><div class="row between"><b>يتجدد الرصيد في</b><span>${dateAr(ME.periodEnds)}</span></div>` : ''}`;
+  $('#waPay').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('مرحباً، أريد الاشتراك في VoiceLab. اسم المستخدم: ' + ME.username);
+}
+async function refreshMe(){ const j = await api('/api/me', {}); ME = j.me; INFO = j; renderStatus(); renderPlans(); return j; }
+
+/* ---------- الباقات والدفع ---------- */
+let paypalLoaded = null;
+function renderPlans(){
+  if (!INFO) return;
+  const P = INFO.plans;
+  const items = [
+    {k:'month', title:'شهر', note:'مناسب للتجربة والاستخدام الخفيف'},
+    {k:'q3', title:'3 أشهر', note:'وفّر 5 دنانير', best:true},
+    {k:'year', title:'سنة', note:'وفّر 25 ديناراً — الأوفر'}
+  ];
+  $('#plansBox').innerHTML = items.map(it => `
+    <div class="plan ${it.best?'best':''}">
+      ${it.best ? '<span class="badge">الأكثر طلباً</span>' : ''}
+      <b style="font-size:20px">${it.title}</b>
+      <div class="price">${P[it.k].jod} <small>دينار أردني</small></div>
+      <span class="muted">${it.note}${INFO.paypal ? ' · أو ' + (P[it.k].usd/100).toFixed(2) + '$ عبر PayPal' : ''}</span>
+      <ul><li>كل الأصوات العربية والإنجليزية</li><li>150,000 حرف كل 30 يوماً</li><li>نصوص طويلة في ملف واحد</li><li>تنزيل MP3 بدون علامة مائية</li></ul>
+      ${INFO.dodo ? `<button class="btn main wide" data-dodo="${it.k}">💳 ادفع بالبطاقة</button>` : ''}
+      ${INFO.paypal ? `<div class="pp" id="pp-${it.k}"></div>` : ''}
+      ${!INFO.dodo && !INFO.paypal ? `<a class="btn main wide" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent('أريد الاشتراك في VoiceLab باقة ' + it.title + '. اسم المستخدم: ' + (ME?ME.username:''))}">💬 اشترك عبر واتساب</a>` : ''}
+    </div>`).join('');
+  if (INFO.paypal) loadPayPal().then(() => items.forEach(it => mountPayPal(it.k))).catch(() => {});
+}
+$('#plansBox').addEventListener('click', async e => {
+  const b = e.target.closest('[data-dodo]'); if (!b) return;
+  b.disabled = true; const old = b.innerHTML; b.innerHTML = '<span class="spin"></span> جاري فتح صفحة الدفع...';
+  try{ const j = await api('/api/pay/dodo', {plan:b.dataset.dodo}); location.href = j.url; }
+  catch(err){ toast(err.message); b.disabled = false; b.innerHTML = old; }
+});
+async function loadPayPal(){
+  if (paypalLoaded) return paypalLoaded;
+  paypalLoaded = (async () => {
+    const c = await api('/api/pay/paypal-config', {});
+    await new Promise((res, rej) => { const s = document.createElement('script');
+      s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(c.clientId) + '&currency=USD&intent=capture&components=buttons';
+      s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  })();
+  return paypalLoaded;
+}
+function mountPayPal(plan){
+  const el = document.getElementById('pp-' + plan); if (!el || !window.paypal) return;
+  el.innerHTML = '';
+  window.paypal.Buttons({
+    style:{layout:'horizontal', tagline:false, height:42, color:'gold'},
+    createOrder: async () => (await api('/api/pay/paypal-create', {plan})).orderID,
+    onApprove: async data => {
+      try{ const j = await api('/api/pay/paypal-capture', {orderID:data.orderID}); ME = j.me; renderStatus(); toast('🎉 تم تفعيل اشتراكك، شكراً لك!', 6000); location.hash = '#/convert'; }
+      catch(e){ toast(e.message, 6000); }
+    },
+    onError: () => toast('تعذر إكمال الدفع عبر PayPal')
+  }).render(el);
+}
+
+/* ---------- التنقل ---------- */
+const PAGES = ['convert','voices','history','plans','account'];
+function route(){
+  const p0 = location.hash.replace('#/','') || 'convert';
+  const p = PAGES.includes(p0) ? p0 : 'convert';
+  document.querySelectorAll('.page').forEach(s => s.hidden = s.id !== 'page-'+p);
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.p === p));
+  if (p==='history') loadHistory();
+  if (p==='voices') renderVoices();
+  if (p==='plans' || p==='account') refreshMe().catch(()=>{});
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- صفحة التحويل ---------- */
+function currentLang(){
+  const l = $('#lang').value; if (l !== 'auto') return l;
+  const t = $('#text').value.trim(); return t ? (isArabic(t) ? 'ar' : 'en') : store.get('lastLang', 'ar');
+}
+function fillVoiceSelect(keep){
+  const lang = currentLang();
+  const list = VOICES.filter(v => v.Locale.startsWith(lang+'-')).sort((a,b) => favs.includes(b.ShortName) - favs.includes(a.ShortName));
+  const sel = $('#voice'), prev = keep || sel.value;
+  sel.innerHTML = list.map(v => `<option value="${v.ShortName}">${esc(vlabel(v))}</option>`).join('');
+  const def = store.get('def_'+lang, lang==='ar' ? 'ar-JO-TaimNeural' : 'en-US-AndrewNeural');
+  if (list.some(v=>v.ShortName===prev)) sel.value = prev; else if (list.some(v=>v.ShortName===def)) sel.value = def;
+  $('#vcount').textContent = '('+fmt(list.length)+' صوت)';
+  $('#favBtn').classList.toggle('on', favs.includes(sel.value));
+}
+const params = () => ({rate:+$('#rate').value, pitch:+$('#pitch').value, volume:+$('#volume').value});
+function showVals(){ const p = params(); const s = n => (n>0?'+':'')+n+'%';
+  $('#rateV').textContent = s(p.rate); $('#pitchV').textContent = s(p.pitch); $('#volumeV').textContent = s(p.volume); store.set('params', p); }
+let lastDetected = null;
+$('#text').addEventListener('input', () => {
+  const t = $('#text').value; $('#count').textContent = fmt(t.length) + ' حرف'; store.set('draft', t);
+  if ($('#lang').value==='auto' && t.trim()){ const l = isArabic(t) ? 'ar' : 'en'; if (l !== lastDetected){ lastDetected = l; fillVoiceSelect(); } }
+});
+$('#lang').addEventListener('change', () => fillVoiceSelect());
+$('#voice').addEventListener('change', () => $('#favBtn').classList.toggle('on', favs.includes($('#voice').value)));
+['rate','pitch','volume'].forEach(id => $('#'+id).addEventListener('input', showVals));
+$('#reset').onclick = () => { ['rate','pitch','volume'].forEach(id => $('#'+id).value = 0); showVals(); };
+$('#clear').onclick = () => { $('#text').value=''; $('#text').dispatchEvent(new Event('input')); $('#result').style.display='none'; };
+$('#file').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+  r.onload = () => { $('#text').value = r.result; $('#text').dispatchEvent(new Event('input')); }; r.readAsText(f, 'utf-8'); e.target.value=''; });
+$('#favBtn').onclick = () => { toggleFav($('#voice').value); fillVoiceSelect(); };
+function toggleFav(n){ favs = favs.includes(n) ? favs.filter(x=>x!==n) : favs.concat(n); store.set('favs', favs); }
+
+/* تقسيم النص الطويل على حدود الجمل */
+function splitText(t){
+  const parts = [], sentences = t.replace(/\r/g,'').match(/[^.!?؟\n]+[.!?؟\n]*|[.!?؟\n]+/g) || [t];
+  let cur = '';
+  for (let s of sentences){
+    while (s.length > CHUNK){ let cut = s.lastIndexOf(' ', CHUNK); if (cut < CHUNK/2) cut = CHUNK; if (cur.trim()) { parts.push(cur.trim()); cur=''; } parts.push(s.slice(0,cut).trim()); s = s.slice(cut); }
+    if ((cur + s).length > CHUNK){ if (cur.trim()) parts.push(cur.trim()); cur = s; } else cur += s;
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return parts.filter(Boolean);
+}
+async function tts(text, voice){
+  const r = await api('/api/tts', Object.assign({text, voice}, params()), true);
+  const left = r.headers.get('X-Chars-Left'); if (left !== null && ME){ ME.charsLeft = +left; ME.charsUsed = ME.charsLimit - ME.charsLeft; renderStatus(); }
+  return r.blob();
+}
+const sampleCache = {};
+let sampleAudio = new Audio();
+async function playSample(voice, btn, text){
+  const key = voice + '|' + JSON.stringify(params()) + '|' + (text||'');
+  const old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+  try{
+    if (!sampleCache[key]){
+      const t = text || (voice.startsWith('ar') ? 'مرحباً، هذا مثال على صوتي في فويس لاب.' : 'Hello, this is a sample of my voice on VoiceLab.');
+      sampleCache[key] = URL.createObjectURL(await tts(t, voice));
+    }
+    sampleAudio.pause(); sampleAudio = new Audio(sampleCache[key]); await sampleAudio.play();
+  }catch(e){ toast(e.message); if (e.code==='expired'||e.code==='quota') location.hash = '#/plans'; }
+  btn.disabled = false; btn.innerHTML = old;
+}
+$('#sampleBtn').onclick = e => { const t = $('#text').value.trim(); playSample($('#voice').value, e.currentTarget, t ? t.slice(0,150) : ''); };
+
+$('#go').onclick = async () => {
+  const text = $('#text').value.trim();
+  if (!text) return toast('اكتب النص أولاً');
+  const voice = $('#voice').value; if (!voice) return toast('اختر صوتاً');
+  if (ME && !ME.active){ toast(ERR.expired); location.hash = '#/plans'; return; }
+  if (ME && text.length > ME.charsLeft){ toast(`النص ${fmt(text.length)} حرف ورصيدك ${fmt(ME.charsLeft)} حرف فقط`); return; }
+  const parts = splitText(text), blobs = [];
+  const btn = $('#go'); btn.disabled = true; $('#prog').style.display = 'block'; $('#result').style.display = 'none';
+  try{
+    for (let i = 0; i < parts.length; i++){
+      btn.innerHTML = `<span class="spin"></span> جاري التحويل ${parts.length>1 ? fmt(i+1)+' / '+fmt(parts.length) : '...'}`;
+      $('#prog i').style.width = (i / parts.length * 100) + '%';
+      blobs.push(await tts(parts[i], voice));
+    }
+    $('#prog i').style.width = '100%';
+    const blob = new Blob(blobs, {type:'audio/mpeg'});
+    const url = URL.createObjectURL(blob);
+    const name = 'VoiceLab-' + vname(voice).replace(/\s+/g,'') + '-' + new Date().toISOString().slice(0,16).replace(/[:T]/g,'-') + '.mp3';
+    $('#player').src = url; $('#dl').href = url; $('#dl').download = name;
+    $('#resInfo').textContent = vname(voice) + ' — ' + (blob.size/1024/1024).toFixed(2) + ' MB';
+    $('#result').style.display = 'block'; $('#player').play().catch(()=>{});
+    store.set('lastLang', voice.slice(0,2));
+    saveHistory({name, voice, text:text.slice(0,300), chars:text.length, date:Date.now(), blob});
+  }catch(e){
+    toast(blobs.length ? `${e.message} (تم تحويل ${fmt(blobs.length)} من ${fmt(parts.length)} أجزاء)` : e.message, 6000);
+    if (e.code==='expired'||e.code==='quota') location.hash = '#/plans';
+  }
+  btn.disabled = false; btn.innerHTML = '🎧 تحويل إلى صوت';
+  setTimeout(() => $('#prog').style.display = 'none', 800);
+};
+
+/* ---------- صفحة الأصوات ---------- */
+function renderVoices(){
+  const q = $('#vsearch').value.trim().toLowerCase(), lang = $('#vlang').value, g = $('#vgender').value;
+  const list = VOICES.filter(v => (!lang || (lang==='fav' ? favs.includes(v.ShortName) : v.Locale.startsWith(lang+'-'))) && (!g || v.Gender===g)
+    && (!q || (v.ShortName + ' ' + (LOC[v.Locale]||'')).toLowerCase().includes(q)));
+  $('#vlist').innerHTML = list.length ? list.map(v => `
+    <div class="vcard">
+      <div class="row between"><b>${esc(vname(v))}</b><button class="star ${favs.includes(v.ShortName)?'on':''}" data-fav="${v.ShortName}">★</button></div>
+      <div class="row"><span class="pill">${gname(v)}</span><span class="pill">${esc(LOC[v.Locale]||v.Locale)}</span></div>
+      <div class="row"><button class="btn sm" data-play="${v.ShortName}">▶ عينة</button><button class="btn sm" data-use="${v.ShortName}">استخدم هذا الصوت</button></div>
+    </div>`).join('') : '<div class="empty">لا توجد أصوات مطابقة</div>';
+}
+$('#vlist').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.fav){ toggleFav(b.dataset.fav); renderVoices(); fillVoiceSelect(); }
+  if (b.dataset.play) playSample(b.dataset.play, b);
+  if (b.dataset.use){ const v = b.dataset.use; $('#lang').value = v.slice(0,2); fillVoiceSelect(v); store.set('def_'+v.slice(0,2), v); location.hash = '#/convert'; toast('تم اختيار الصوت'); }
+});
+['vsearch','vlang','vgender'].forEach(id => $('#'+id).addEventListener('input', renderVoices));
+
+/* ---------- السجل (على هذا الجهاز) ---------- */
+function db(){ return new Promise((res, rej) => { const r = indexedDB.open('voicelab', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('h', {keyPath:'id', autoIncrement:true}); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function saveHistory(item){
+  try{ const d = await db(); const tx = d.transaction('h','readwrite'); const st = tx.objectStore('h'); st.add(item);
+    const all = await new Promise(r => { const q = st.getAllKeys(); q.onsuccess = () => r(q.result); });
+    all.slice(0, Math.max(0, all.length - 30)).forEach(k => st.delete(k)); }catch(e){}
+}
+async function loadHistory(){
+  const box = $('#hlist');
+  try{
+    const d = await db(); const items = await new Promise(r => { const q = d.transaction('h').objectStore('h').getAll(); q.onsuccess = () => r(q.result.reverse()); });
+    (box._urls||[]).forEach(u => URL.revokeObjectURL(u)); box._urls = [];
+    box.innerHTML = items.length ? items.map(i => { const u = URL.createObjectURL(i.blob); box._urls.push(u); return `
+      <div class="hitem">
+        <div class="row between"><b>${esc(vname(i.voice))}</b><span class="muted">${new Date(i.date).toLocaleString('ar-JO')} — ${fmt(i.chars)} حرف</span></div>
+        <div class="htext">${esc(i.text)}${i.chars>300?'…':''}</div>
+        <audio controls preload="none" src="${u}"></audio>
+        <div class="row"><a class="btn sm" href="${u}" download="${esc(i.name)}">⬇️ تنزيل</a>
+        <button class="btn sm" data-reuse="${i.id}">✏️ استخدم النص</button><button class="btn sm danger" data-del="${i.id}">🗑️ حذف</button></div>
+      </div>`; }).join('') : '<div class="empty">لا توجد ملفات بعد.<br><br><a class="btn" href="#/convert">ابدأ التحويل</a></div>';
+    box._items = items;
+  }catch(e){ box.innerHTML = '<div class="empty">السجل غير متاح في هذا المتصفح</div>'; }
+}
+$('#hlist').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.del){ const d = await db(); d.transaction('h','readwrite').objectStore('h').delete(+b.dataset.del); setTimeout(loadHistory, 100); }
+  if (b.dataset.reuse){ const it = ($('#hlist')._items||[]).find(x => x.id === +b.dataset.reuse); if (!it) return;
+    $('#text').value = it.text; $('#text').dispatchEvent(new Event('input')); $('#lang').value = it.voice.slice(0,2); fillVoiceSelect(it.voice);
+    location.hash = '#/convert'; if (it.chars > 300) toast('السجل يحفظ أول 300 حرف فقط من النص'); }
+});
+$('#clearHist').onclick = async () => { if (!confirm('حذف كل الملفات من السجل؟')) return; const d = await db(); d.transaction('h','readwrite').objectStore('h').clear(); setTimeout(loadHistory, 100); };
+
+/* ---------- حسابي ---------- */
+$('#chPass').onclick = async () => {
+  try{ await api('/api/password', {password:$('#oldPass').value, newPassword:$('#newPass').value}); toast('تم تغيير كلمة المرور'); $('#oldPass').value = $('#newPass').value = ''; }
+  catch(e){ toast(e.code==='wrong' ? 'كلمة المرور الحالية غير صحيحة' : e.message); }
+};
+
+/* ---------- البدء ---------- */
+async function startApp(){
+  $('#guest').hidden = true; $('#app').hidden = false;
+  const p = store.get('params', {rate:0,pitch:0,volume:0}); $('#rate').value=p.rate; $('#pitch').value=p.pitch; $('#volume').value=p.volume; showVals();
+  const draft = store.get('draft', ''); if (draft) $('#text').value = draft;
+  $('#text').dispatchEvent(new Event('input'));
+  const [me, v] = await Promise.allSettled([refreshMe(), api('/api/voices')]);
+  if (v.status === 'fulfilled') VOICES = v.value; else toast('تعذر تحميل الأصوات، حدّث الصفحة');
+  fillVoiceSelect();
+  const q = new URLSearchParams(location.search);
+  if (q.get('paid')){ history.replaceState(null, '', location.pathname + location.hash);
+    toast('شكراً لك! يتم تفعيل اشتراكك خلال ثوانٍ...', 5000); setTimeout(() => refreshMe().catch(()=>{}), 4000); setTimeout(() => refreshMe().catch(()=>{}), 10000); }
+  route();
+}
+if (TOKEN) startApp().catch(() => logout(true)); else { $('#guest').hidden = false; }
+</script>
+</body>
+</html>
