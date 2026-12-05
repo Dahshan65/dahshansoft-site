@@ -78,30 +78,27 @@ jobs:
         working-directory: android
         run: ./gradlew bundleRelease --no-daemon
 
-      - name: Restore signing key
+      - name: Sign AAB (if signing secrets exist)
         env:
           KEYSTORE_BASE64: ${{ secrets.VOICELAB_KEYSTORE_BASE64 }}
-        run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::Secret VOICELAB_KEYSTORE_BASE64 is missing"; exit 1; fi
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/voicelab-upload.jks"
-
-      - name: Sign AAB
-        env:
           KEYSTORE_PASSWORD: ${{ secrets.VOICELAB_KEYSTORE_PASSWORD }}
         run: |
           mkdir -p release
-          jarsigner -keystore "$RUNNER_TEMP/voicelab-upload.jks" -storetype PKCS12 \
-            -storepass:env KEYSTORE_PASSWORD \
-            -signedjar "release/VoiceLab-${VERSION_NAME}.aab" \
-            android/app/build/outputs/bundle/release/app-release.aab voicelab
-          jarsigner -verify "release/VoiceLab-${VERSION_NAME}.aab"
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/voicelab-upload.jks"
+            jarsigner -keystore "$RUNNER_TEMP/voicelab-upload.jks" -storetype PKCS12 \
+              -storepass:env KEYSTORE_PASSWORD \
+              -signedjar "release/VoiceLab-${VERSION_NAME}.aab" \
+              android/app/build/outputs/bundle/release/app-release.aab voicelab
+            jarsigner -verify "release/VoiceLab-${VERSION_NAME}.aab"
+            rm -f "$RUNNER_TEMP/voicelab-upload.jks"
+          else
+            echo "No signing secrets: uploading UNSIGNED bundle (sign it locally)."
+            cp android/app/build/outputs/bundle/release/app-release.aab "release/VoiceLab-${VERSION_NAME}-unsigned.aab"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
           name: VoiceLab-Android-${{ env.VERSION_NAME }}
           path: release/*.aab
           retention-days: 30
-
-      - name: Remove signing key
-        if: always()
-        run: rm -f "$RUNNER_TEMP/voicelab-upload.jks"
