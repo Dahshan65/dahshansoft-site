@@ -171,7 +171,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:20px}
     <div class="card">
       <p style="line-height:1.9">VoiceLab تطبيق <b>مجاني</b> لتحويل النصوص العربية والإنجليزية إلى صوت طبيعي واحترافي، بأكثر من 180 صوتاً من الأردن والسعودية ومصر والخليج وأمريكا وبريطانيا، مع تنزيل الصوت ملف MP3.</p>
       <p style="line-height:1.9">لكل جهاز <b>1,500 حرف مجاناً كل يوم</b> (حوالي دقيقتين من الصوت)، ويتجدد الرصيد تلقائياً عند منتصف الليل بتوقيت الأردن. لا يحتاج التطبيق إلى تسجيل أو حساب.</p>
-      <p class="muted">النصوص تُرسل إلى خادمنا لتحويلها إلى صوت فقط ولا نحتفظ بها. <a href="https://dahshansoft.com/privacy.html" target="_blank">سياسة الخصوصية</a> · <a href="https://dahshansoft.com/terms.html" target="_blank">الشروط</a></p>
+      <p class="muted">النصوص تُرسل إلى خادمنا لتحويلها إلى صوت فقط ولا نحتفظ بها. <a href="https://dahshansoft.com/voicelab/privacy.html" target="_blank">سياسة الخصوصية</a> · <a href="https://dahshansoft.com/terms.html" target="_blank">الشروط</a></p>
     </div>
     <div class="card" style="margin-top:18px">
       <div class="row between">
@@ -306,9 +306,27 @@ $('#go').onclick = async () => {
   }catch(e){ toast(e.message, 5000); }
   btn.disabled = false; btn.innerHTML = '🎧 تحويل إلى صوت'; setTimeout(() => $('#prog').style.display='none', 800);
 };
+/* داخل تطبيق أندرويد: حفظ ومشاركة عبر النظام */
+const NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+const blobB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(b); });
+async function nativeSave(blob, name, share){
+  const P = Capacitor.Plugins, data = await blobB64(blob);
+  if (!share){
+    try{ await P.Filesystem.writeFile({path:'VoiceLab/'+name, data, directory:'DOCUMENTS', recursive:true}); toast('✅ تم الحفظ في: Documents/VoiceLab', 4500); return; }
+    catch(e){ /* إن تعذر الحفظ نفتح المشاركة ليختار المستخدم مكان الحفظ */ }
+  }
+  const w = await P.Filesystem.writeFile({path:name, data, directory:'CACHE'});
+  await P.Share.share({title:'VoiceLab', text: share ? 'صنعته بتطبيق VoiceLab المجاني' : undefined, files:[w.uri], dialogTitle: share ? 'مشاركة الصوت' : 'حفظ الملف'});
+}
+if (NATIVE) document.addEventListener('click', async e => {
+  const a = e.target.closest('a[download]'); if (!a || !a.href.startsWith('blob:')) return;
+  e.preventDefault();
+  try{ await nativeSave(await (await fetch(a.href)).blob(), a.getAttribute('download') || 'voicelab.mp3', false); }catch(err){ toast('تعذر حفظ الملف'); }
+}, true);
 $('#share').onclick = async () => {
   if (!lastBlob) return;
   try{
+    if (NATIVE) return await nativeSave(lastBlob, lastName, true);
     const f = new File([lastBlob], lastName, {type:'audio/mpeg'});
     if (navigator.canShare && navigator.canShare({files:[f]})) await navigator.share({files:[f], title:'VoiceLab', text:'صنعته بتطبيق VoiceLab المجاني'});
     else if (navigator.share) await navigator.share({title:'VoiceLab', text:'حوّل النص إلى صوت مجاناً', url:'https://dahshansoft.com/voicelab/'});
