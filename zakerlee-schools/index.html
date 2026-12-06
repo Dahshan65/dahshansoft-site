@@ -1,1 +1,131 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>ذاكرلي للمدارس</title></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ذاكرلي للمدارس | اختبارات الكفايات وتقارير الطلاب</title>
+  <meta name="description" content="بوابة ذاكرلي للمدارس لتشغيل اختبارات الكفايات على عدة أجهزة، ومتابعة أداء الطلاب والمهارات في تقارير المدرسة.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://dahshansoft.com/zakerlee-schools/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dahshan Soft">
+  <meta property="og:url" content="https://dahshansoft.com/zakerlee-schools/">
+  <meta property="og:title" content="ذاكرلي للمدارس">
+  <meta property="og:description" content="شغّل اختبارات الكفايات لصف كامل وتابع درجات الطلاب وأداءهم حسب المهارة.">
+  <meta property="og:image" content="https://dahshansoft.com/zakerli-icon.png">
+  <link rel="icon" href="/zakerli-icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="school.css">
+  <script src="school.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-en="Skip to content">انتقل إلى المحتوى</a>
+  <header class="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Dahshan Soft">
+        <img src="/zakerli-icon.png" alt="" width="45" height="45">
+        <span><strong data-en="Zakerlee Schools">ذاكرلي للمدارس</strong><small dir="ltr">Dahshan Soft</small></span>
+      </a>
+      <nav aria-label="التنقل" data-aria-en="Navigation">
+        <a href="#workflow" data-en="How it works">كيف يعمل</a>
+        <a href="#plans" data-en="Plans">الباقات</a>
+        <a href="#install" data-en="Install">التثبيت</a>
+      </nav>
+      <div class="header-actions">
+        <button id="language" type="button" class="language" lang="en" aria-label="English">EN</button>
+        <a class="button compact outline" href="https://zakerlee-schools.greateft16.chatgpt.site/" data-en="School sign-in">دخول المدرسة</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1><span data-en="Competency tests">اختبارات الكفايات</span><span class="accent" data-en="for your whole school">لمدرستك</span></h1>
+          <p data-en="Run a class test on multiple devices at once. See who submitted, review individual grades and find the skills that need more practice.">شغّل اختبارًا لصف كامل على عدة أجهزة في الوقت نفسه. تابع التسليمات ودرجات الطلاب، وحدّد المهارات التي تحتاج إلى مزيد من التدريب.</p>
+          <div class="actions">
+            <a href="#access" class="button gold" data-en="Request school access">اطلب تفعيل مدرستك</a>
+            <a class="button hero-outline" href="https://zakerlee-schools.greateft16.chatgpt.site/?student=1" data-en="Student entry">دخول الطالب</a>
+          </div>
+          <ul class="hero-facts">
+            <li data-en="Up to 150 seats per session">حتى ١٥٠ مقعدًا في الجلسة</li>
+            <li data-en="Separate school reports">تقارير مستقلة لكل مدرسة</li>
+          </ul>
+        </div>
+        <figure class="demo" aria-labelledby="example-label">
+          <div class="demo-top">
+            <img src="/zakerli-icon.png" alt="" width="38" height="38">
+            <div><strong data-en="Skills assessment">اختبار الكفايات</strong><small data-en="Grade 7 · Group A">الصف السابع · الشعبة أ</small></div>
+            <figcaption id="example-label" data-en="Illustrative report">تقرير توضيحي</figcaption>
+          </div>
+          <div class="metrics">
+            <div><span data-en="Submitted">التسليمات</span><strong><bdi>22 / 24</bdi></strong></div>
+            <div><span data-en="Average grade">متوسط الدرجات</span><strong><bdi>78%</bdi></strong></div>
+          </div>
+          <div class="analysis-heading"><strong data-en="Accuracy by skill">دقة الإجابة حسب المهارة</strong></div>
+          <div class="skill"><label for="sample-reading" data-en="Reading comprehension">فهم المقروء</label><span><bdi>86%</bdi></span><progress id="sample-reading" max="100" value="86"></progress></div>
+          <div class="skill"><label for="sample-grammar" data-en="Grammar">النحو</label><span><bdi>72%</bdi></span><progress id="sample-grammar" max="100" value="72"></progress></div>
+          <div class="skill"><label for="sample-spelling" data-en="Spelling">الإملاء</label><span><bdi>76%</bdi></span><progress id="sample-spelling" max="100" value="76"></progress></div>
+        </figure>
+      </div>
+    </section>
+    <section id="workflow" class="wrap section">
+      <div class="section-intro"><h2 data-en="From test setup to results">من إعداد الاختبار إلى النتائج</h2><p data-en="Manage the session from the school dashboard and let students join with their assigned seat codes.">أدر الجلسة من لوحة المدرسة، ودع الطلاب يدخلون برموز المقاعد المخصّصة لهم.</p></div>
+      <ol class="workflow">
+        <li><span aria-hidden="true">01</span><h3 data-en="Build the test">أنشئ الاختبار</h3><p data-en="Use the Arabic, math or science bank, or write your own questions. Set the timer and passing score.">اختر من بنوك العربية والرياضيات والعلوم، أو أضف أسئلتك الخاصة وحدّد الوقت ونسبة الاجتياز.</p></li>
+        <li><span aria-hidden="true">02</span><h3 data-en="Open a session">افتح الجلسة</h3><p data-en="Assign a different code to each seat. Students sign in and join on different computers, tablets or phones.">وزّع رمزًا مختلفًا لكل مقعد. يدخل الطلاب بعد تسجيل الدخول من أجهزة الكمبيوتر أو الأجهزة اللوحية أو الهواتف.</p></li>
+        <li><span aria-hidden="true">03</span><h3 data-en="Review performance">راجع الأداء</h3><p data-en="Review grades, individual answers and skill accuracy. Export the results as CSV.">اطّلع على الدرجات وإجابات كل طالب ودقة الإجابة حسب المهارة، ونزّل النتائج بصيغة CSV.</p></li>
+      </ol>
+    </section>
+    <section id="plans" class="strip">
+      <div class="wrap section">
+        <div class="section-intro"><h2 data-en="School plans">باقات المدارس</h2><p data-en="Choose by access period or open a single test session. Ask about pricing and availability when requesting school access.">اختر حسب مدة الإتاحة أو افتح جلسة واحدة. يمكنك الاستفسار عن الأسعار والإتاحة عند طلب تفعيل مدرستك.</p></div>
+        <div class="plans">
+          <article><h3 data-en="Monthly">شهرية</h3><p data-en="Run multiple sessions over 30 days.">أنشئ عدة جلسات خلال ٣٠ يومًا.</p></article>
+          <article><h3 data-en="Annual">سنوية</h3><p data-en="Run multiple sessions over 365 days.">أنشئ عدة جلسات خلال ٣٦٥ يومًا.</p></article>
+          <article><h3 data-en="Per test">لكل اختبار</h3><p data-en="One credit opens a single session.">رصيد واحد يفتح جلسة واحدة.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="install" class="wrap section support">
+      <div>
+        <div class="section-intro"><h2 data-en="Install the web app">ثبّت تطبيق الويب</h2><p data-en="Open the private portal in a supported browser and sign in before installing.">افتح البوابة الخاصة في متصفح يدعم التثبيت وسجّل الدخول أولًا.</p></div>
+        <dl class="platforms">
+          <div><dt data-en="Android">أندرويد</dt><dd data-en="In Chrome, open the menu and choose Install app or Add to Home screen.">في Chrome، افتح القائمة واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</dd></div>
+          <div><dt data-en="iPhone or iPad">آيفون أو آيباد</dt><dd data-en="In Safari, open Share and choose Add to Home Screen.">في Safari، اضغط «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية».</dd></div>
+          <div><dt data-en="Desktop">الكمبيوتر</dt><dd data-en="Use the install icon in the Chrome or Edge address bar or look for Install in the browser menu.">استخدم رمز التثبيت في شريط العنوان في Chrome أو Edge، أو خيار التثبيت في قائمة المتصفح.</dd></div>
+        </dl>
+      </div>
+      <div class="faq">
+        <h2 data-en="School access">الوصول للمدارس</h2>
+        <details>
+          <summary data-en="How does a school join?">كيف تنضم المدرسة؟</summary>
+          <p data-en="Request access via Dahshan Soft. Once the administrator's email is authorized, they can sign in with ChatGPT and manage their school account.">اطلب التفعيل من Dahshan Soft. بعد اعتماد بريد المدير، يسجّل الدخول بحساب ChatGPT المرتبط بالبريد ويدير حساب مدرسته.</p>
+        </details>
+        <details>
+          <summary data-en="What does a student need to join?">ماذا يحتاج الطالب للدخول؟</summary>
+          <p data-en="A ChatGPT account authorized for the private portal and the seat code assigned by the school.">حساب ChatGPT مصرحًا له بدخول البوابة الخاصة، ورمز المقعد الذي خصّصته له المدرسة.</p>
+        </details>
+        <details>
+          <summary data-en="Who can see student results?">من يستطيع الاطّلاع على النتائج؟</summary>
+          <p data-en="The school's authorized administrator and the portal owner can access the school report. Students see their own result.">يستطيع مدير المدرسة المصرّح له ومالك البوابة فتح تقرير المدرسة. ويشاهد الطالب نتيجته فقط.</p>
+        </details>
+      </div>
+    </section>
+    <section id="access" class="wrap access-wrap">
+      <div class="access">
+        <div><h2 data-en="Bring Zakerlee to your school">فعّل ذاكرلي لمدرستك</h2><p data-en="Request access and include your school name and the administrator's email.">اطلب التفعيل، وأرفق اسم المدرسة والبريد الإلكتروني لمديرها.</p></div>
+        <div class="actions">
+          <a class="button gold" id="contact" href="https://wa.me/962779221235?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%B0%D8%A7%D9%83%D8%B1%D9%84%D9%8A%20%D9%84%D9%84%D9%85%D8%AF%D8%A7%D8%B1%D8%B3.%0A%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%3A%0A%D8%A8%D8%B1%D9%8A%D8%AF%20%D9%85%D8%AF%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%3A" rel="noopener noreferrer" target="_blank" data-en="Request access on WhatsApp">طلب التفعيل عبر واتساب</a>
+          <a class="button hero-outline" href="https://zakerlee-schools.greateft16.chatgpt.site/" data-en="Open school portal">دخول المدرسة</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap foot-inner"><a href="/" data-en="Dahshan Soft apps">تطبيقات Dahshan Soft</a><span data-en="Zakerlee Schools">ذاكرلي للمدارس</span></div>
+  </footer>
+</body>
+</html>
