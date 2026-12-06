@@ -89,6 +89,8 @@ html[dir="ltr"] .hero { background: radial-gradient(ellipse at 78% 16%, #2a4981,
 .workflow li:nth-child(2) > span { color: #0b645d; background: #e6f4f0; }
 .workflow li:nth-child(3) > span { color: #795108; background: #fbefd0; }
 .workflow p, .plans p { color: var(--muted); margin-top: 5px; }
+.tutorial { padding-block-start: 0; }
+.tutorial video { display: block; width: min(100%, 960px); height: auto; aspect-ratio: 16 / 9; background: var(--navy); border-radius: 14px; box-shadow: 0 10px 25px #152e5220; }
 .strip { background: var(--bg); border-block: 1px solid var(--line); }
 .plans article { border-block-start: 3px solid #98aed4; }
 .plans.plans-monthly { grid-template-columns: minmax(0, 1fr); }
@@ -108,7 +110,9 @@ html[dir="ltr"] .hero { background: radial-gradient(ellipse at 78% 16%, #2a4981,
 .access h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
 .access p { color: #dbe6f5; margin-top: 5px; }
 .site-footer { background: var(--bg); border-top: 1px solid var(--line); }
-.foot-inner { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding-block: 19px; font-size: .9rem; color: var(--muted); }
+.foot-inner { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding-block: 19px; font-size: .9rem; color: var(--muted); }
+.admin-link { display: inline-flex; align-items: center; min-height: 42px; padding-inline: 10px; border: 1px solid var(--line); border-radius: 7px; color: var(--navy); font-size: .8rem; font-weight: 700; }
+.admin-link:hover { background: #fff; }
 @media(max-width: 860px) {
   .header-inner nav { display: none; }
   .hero-inner { grid-template-columns: minmax(0,1fr); gap: 35px; }

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="school.css">
+  <link rel="stylesheet" href="school.css?v=20261206">
   <script src="school.js" defer></script>
 </head>
 <body>
@@ -30,6 +30,7 @@
       </a>
       <nav aria-label="التنقل" data-aria-en="Navigation">
         <a href="#workflow" data-en="How it works">كيف يعمل</a>
+        <a href="#tutorial" data-en="Video guide">فيديو الشرح</a>
         <a href="#plans" data-en="Subscription">الاشتراك</a>
         <a href="#install" data-en="Install">التثبيت</a>
       </nav>
@@ -79,11 +80,22 @@
         <li><span aria-hidden="true">03</span><h3 data-en="Review performance">راجع الأداء</h3><p data-en="Review grades, individual answers and skill accuracy. Export the results as CSV.">اطّلع على الدرجات وإجابات كل طالب ودقة الإجابة حسب المهارة، ونزّل النتائج بصيغة CSV.</p></li>
       </ol>
     </section>
+    <section id="tutorial" class="wrap section tutorial" aria-labelledby="tutorial-title">
+      <div class="section-intro">
+        <h2 id="tutorial-title" data-en="Watch the step-by-step guide">شاهد الشرح خطوة بخطوة</h2>
+        <p data-en="Follow a sample Arabic test for Grade 7, from setting up the session to reviewing the results. The video is in Arabic.">تابع مثالًا لاختبار اللغة العربية للصف السابع، من إعداد الجلسة وتوزيع الرموز إلى قراءة النتائج.</p>
+      </div>
+      <video controls playsinline preload="metadata" width="1920" height="1080" poster="school-tutorial.webp" aria-labelledby="tutorial-title">
+        <source src="school-tutorial.mp4" type="video/mp4">
+        <track kind="captions" src="school-tutorial.ar.vtt" srclang="ar" label="العربية">
+        <a href="school-tutorial.mp4" data-en="Open the Arabic guide video">افتح فيديو الشرح</a>
+      </video>
+    </section>
     <section id="plans" class="strip">
       <div class="wrap section">
         <div class="section-intro"><h2 data-en="Monthly school subscription">الاشتراك الشهري للمدارس</h2><p data-en="Run test sessions and view your school's reports for 30 days.">أنشئ جلسات الاختبار واطّلع على تقارير مدرستك لمدة ٣٠ يومًا.</p></div>
         <div class="plans plans-monthly">
-          <article><h3 data-en="20 JOD / month per school">٢٠ دينارًا أردنيًا شهريًا لكل مدرسة</h3><p data-en="Pay locally with CliQ. Available online methods appear in the private school portal.">يتوفر الدفع المحلي عبر كليك، وتظهر طرق الدفع الإلكترونية المتاحة داخل بوابة المدرسة الخاصة.</p></article>
+          <article><h3 data-en="30 USD per school every 30 days">٣٠ دولارًا أمريكيًا لكل مدرسة لمدة ٣٠ يومًا</h3><p data-en="Pay the local equivalent of 21.27 JOD via CliQ. Available online payment options appear in the private school portal.">ادفع المقابل المحلي ٢١٫٢٧ دينارًا أردنيًا عبر كليك. تظهر طرق الدفع الإلكترونية المتاحة داخل بوابة المدرسة الخاصة.</p></article>
         </div>
       </div>
     </section>
@@ -123,7 +135,11 @@
     </section>
   </main>
   <footer class="site-footer">
-    <div class="wrap foot-inner"><a href="/" data-en="Dahshan Soft apps">تطبيقات Dahshan Soft</a><span data-en="Zakerlee Schools">ذاكرلي للمدارس</span></div>
+    <div class="wrap foot-inner">
+      <a href="/" data-en="Dahshan Soft apps">تطبيقات Dahshan Soft</a>
+      <a class="admin-link" href="https://zakerlee-schools.greateft16.chatgpt.site/?view=subscriptions" data-en="Manage subscriptions">إدارة وتفعيل الاشتراكات</a>
+      <span data-en="Zakerlee Schools">ذاكرلي للمدارس</span>
+    </div>
   </footer>
 </body>
 </html>
