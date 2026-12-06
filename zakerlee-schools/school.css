@@ -91,8 +91,8 @@ html[dir="ltr"] .hero { background: radial-gradient(ellipse at 78% 16%, #2a4981,
 .workflow p, .plans p { color: var(--muted); margin-top: 5px; }
 .strip { background: var(--bg); border-block: 1px solid var(--line); }
 .plans article { border-block-start: 3px solid #98aed4; }
-.plans article:nth-child(2) { border-block-start-color: #d6ad48; }
-.plans article:nth-child(3) { border-block-start-color: #4e9d91; }
+.plans.plans-monthly { grid-template-columns: minmax(0, 1fr); }
+.plans-monthly article { border-block-start-color: #d6ad48; }
 .support { display: grid; grid-template-columns: 1.17fr 1fr; gap: clamp(23px, 5vw, 63px); align-items: start; }
 .platforms { display: grid; gap: 10px; }
 .platforms div { border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; background: #fbfcff; }
