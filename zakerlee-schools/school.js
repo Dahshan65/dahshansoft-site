@@ -14,7 +14,7 @@ function setLanguage(language) {
   const english = language === "en";
   document.documentElement.lang = english ? "en" : "ar";
   document.documentElement.dir = english ? "ltr" : "rtl";
-  document.title = english ? "Zakerlee Schools | Competency testing and student reports" : titleArabic;
+  document.title = english ? "Zakerlee Schools | Student assessment and reports" : titleArabic;
   for (const { element, arabic } of translated) element.textContent = english ? element.dataset.en : arabic;
   for (const { element, arabic } of ariaLabels) element.setAttribute("aria-label", english ? element.dataset.ariaEn : arabic);
   languageButton.textContent = english ? "عربي" : "EN";
