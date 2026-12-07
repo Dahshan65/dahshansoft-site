@@ -1,0 +1,7 @@
+{
+  "name": "ds-admin",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-07",
+  "workers_dev": true,
+  "kv_namespaces": [{ "binding": "KV", "id": "d6c1551a1dca4182a7a293297db82b40" }]
+}
