@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>الإدارة – Dahshan Soft</title>
+<link rel="icon" href="../favicon.ico">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#f1f5f4;color:#0f2a24;padding:16px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+h1{font-size:22px}
+.home{color:#0f5c4d;text-decoration:none;font-size:14px;border:1px solid #cfe0db;border-radius:10px;padding:6px 12px;background:#fff}
+.app{background:#fff;border:1px solid #dbe7e3;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.app h2{font-size:18px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.app p.d{color:#5a726b;font-size:13.5px;margin-bottom:10px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:6px;background:#0f5c4d;color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px;font-size:14.5px}
+.links a.alt{background:#e6f1ee;color:#0f5c4d}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f2a24;color:#fff;padding:8px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>⚙️ الإدارة</h1>
+  <a class="home" href="../">← الصفحة الرئيسية</a>
+</header>
+
+<section class="app">
+  <h2>📚 ذاكرلي – Zakerlee</h2>
+  <p class="d">تفعيل باقات الطلاب، ومتابعة الحسابات والمسوّقين.</p>
+  <div class="links">
+    <a href="https://zakerli-api.waeldahshan.workers.dev/?admin" target="_blank" rel="noopener">🔑 لوحة التفعيل</a>
+    <a class="alt" href="https://zakerli-api.waeldahshan.workers.dev/?admin=rs" target="_blank" rel="noopener">🤝 لوحة المسوّقين</a>
+    <a class="alt" href="https://zakerlee.com" target="_blank" rel="noopener">🌐 الموقع</a>
+  </div>
+</section>
+
+<section class="app">
+  <h2>🏠 أملاكي – Amlaki</h2>
+  <p class="d">رموز التفعيل تُستخرج من مولّد الرموز الموجود عندك على جهازك. التفعيل بالبطاقة وPayPal تلقائي.</p>
+  <div class="links">
+    <a class="alt" href="https://amlaki.dahshansoft.com" target="_blank" rel="noopener">🌐 التطبيق</a>
+  </div>
+</section>
+
+<section class="app">
+  <h2>🎙️ VoiceLab</h2>
+  <p class="d">تفعيل يدوي أو هدية، وحظر الحسابات، وعرض المشتركين.</p>
+  <div class="links">
+    <a href="https://voicelab-api.waeldahshan.workers.dev/admin" target="_blank" rel="noopener">🔑 لوحة التحكم</a>
+    <a class="alt" href="../voicelab/" target="_blank" rel="noopener">🌐 التطبيق</a>
+  </div>
+</section>
+
+<section class="app">
+  <h2>📊 CMA بالعربي</h2>
+  <p class="d">إدارة الطلاب والتفعيل، ولوحة المندوبين.</p>
+  <div class="links">
+    <a href="../cma/admin.html" target="_blank" rel="noopener">🔑 لوحة الإدارة</a>
+    <a class="alt" href="../cma/rep.html" target="_blank" rel="noopener">🤝 لوحة المندوب</a>
+  </div>
+</section>
+
+<section class="app">
+  <h2>🇬🇧 English 11</h2>
+  <p class="d">مولّد رموز التفعيل.</p>
+  <div class="links">
+    <a href="https://english11.dahshansoft.com/English11-KeyGen.html" target="_blank" rel="noopener">🔑 مولّد الرموز</a>
+  </div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
+async function cp(el){const c=el.querySelector('b').textContent;try{await navigator.clipboard.writeText(c);toast('تم نسخ الرمز '+c)}catch(e){toast('الرمز: '+c)}}
+
+</script>
+</body>
+</html>
