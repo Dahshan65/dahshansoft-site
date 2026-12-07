@@ -63,9 +63,18 @@ async function unlock(saved){
   }catch(e){err.textContent=saved?'':'كلمة المرور غير صحيحة';try{sessionStorage.removeItem('ds_admin')}catch(x){}}
 }
 function openAmlaki(){
-  const w=window.open(URL.createObjectURL(new Blob([AMLAKI],{type:'text/html'})),'_blank');
-  if(!w)location.href=URL.createObjectURL(new Blob([AMLAKI],{type:'text/html'}));
+  const panel=document.getElementById('panel');
+  panel.hidden=true;
+  let box=document.getElementById('amlakiBox');
+  if(!box){
+    box=document.createElement('div');box.id='amlakiBox';
+    box.innerHTML='<button type="button" class="home" style="cursor:pointer;margin-bottom:10px" onclick="closeAmlaki()">← رجوع إلى الإدارة</button><iframe id="amlakiFrame" style="width:100%;height:640px;border:0;border-radius:16px;background:#eef5f3"></iframe>';
+    panel.after(box);
+    document.getElementById('amlakiFrame').srcdoc=AMLAKI;
+  }
+  box.hidden=false;window.scrollTo(0,0);
 }
+function closeAmlaki(){document.getElementById('amlakiBox').hidden=true;document.getElementById('panel').hidden=false}
 try{const s=sessionStorage.getItem('ds_admin');if(s)unlock(s)}catch(e){}
 </script>
 </body>
