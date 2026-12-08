@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسابقة السيرة النبوية - Dahshan Soft</title>
+<meta name="description" content="مسابقة السيرة النبوية - حمّل التطبيق مجانًا من Google Play">
+<meta property="og:title" content="مسابقة السيرة النبوية">
+<meta property="og:description" content="حمّل التطبيق مجانًا من Google Play">
+<meta property="og:url" content="https://dahshansoft.com/seerah/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#0f3d2e;color:#fff;
+       display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}
+  .box{padding:30px 20px;max-width:420px}
+  h1{font-size:26px;margin:0 0 10px}
+  p{font-size:16px;line-height:1.8;opacity:.9}
+  a.btn{display:block;margin:18px auto 0;padding:15px;border-radius:12px;background:#f4b400;
+        color:#000;font-weight:bold;font-size:18px;text-decoration:none}
+  .small{font-size:13px;opacity:.7;margin-top:20px}
+  .small a{color:#fff}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>📖 مسابقة السيرة النبوية</h1>
+  <p id="msg">جارٍ فتح Google Play...</p>
+  <a class="btn" id="btn" href="https://play.google.com/store/apps/details?id=com.waeldahshan.seerahquiz">حمّل التطبيق من Google Play</a>
+  <div class="small"><a href="https://dahshansoft.com/">Dahshan Soft</a></div>
+</div>
+<script>
+  var pkg = "com.waeldahshan.seerahquiz";
+  var web = "https://play.google.com/store/apps/details?id=" + pkg;
+  var ua = navigator.userAgent || "";
+  if (/android/i.test(ua)) {
+    // يفتح تطبيق Google Play مباشرة حتى من داخل متصفح إنستجرام
+    var intent = "intent://details?id=" + pkg + "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+    document.getElementById("btn").href = intent;
+    window.location.href = intent;
+  } else if (/iphone|ipad|ipod/i.test(ua)) {
+    document.getElementById("msg").innerHTML = "التطبيق متوفر حاليًا لأجهزة أندرويد فقط.<br>أرسل هذا الرابط إلى هاتف أندرويد لتحميله.";
+  } else {
+    window.location.href = web;
+  }
+</script>
+</body>
+</html>
