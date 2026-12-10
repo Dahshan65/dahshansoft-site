@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="/style.css?v=2">
-  <script src="/app.js?v=2" defer></script>
+  <link rel="stylesheet" href="/style.css?v=3">
+  <script src="/app.js?v=3" defer></script>
 </head>
 <body>
   <header class="top no-print">
@@ -108,7 +108,16 @@
             <label>إلى<input name="dateTo" type="date"></label>
           </div>
           <div id="ai-box" class="ai-box" hidden>
-            <label class="wide">ملاحظات للمساعد (اختياري)<input name="aiNotes" placeholder="مثال: الطلبة ضعاف في الكسور، أريد نشاطا جماعيا"></label>
+            <p class="ai-title"><b>✨ المساعد الذكي:</b> اكتب المبحث والصف وعنوان الدرس، وأضف صفحات الكتاب ليبني الخطة على محتواها.</p>
+            <label class="ai-files">صور صفحات الكتاب أو ملف PDF (اختياري، حتى 4)
+              <input id="ai-files" type="file" accept="image/*,application/pdf" multiple>
+            </label>
+            <div id="ai-file-list" class="file-list"></div>
+            <details class="ai-more">
+              <summary>أو الصق نص الدرس، وأضف ملاحظاتك</summary>
+              <label>نص الدرس (اختياري)<textarea name="aiLessonText" rows="4" placeholder="الصق هنا نص الدرس من الكتاب"></textarea></label>
+              <label>ملاحظات للمساعد (اختياري)<input name="aiNotes" placeholder="مثال: الطلبة ضعاف في الكسور، أريد نشاطا جماعيا"></label>
+            </details>
             <button id="ai-generate" type="button" class="button gold">✨ اقترح خطة كاملة</button>
             <p class="muted small">يملأ المساعد الحقول أدناه بمسودة. راجعها وعدّلها قبل الحفظ.</p>
           </div>

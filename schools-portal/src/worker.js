@@ -353,6 +353,8 @@ async function generatePlan(request, env, teacher) {
   const unit = clean(body.unit, 200);
   const periods = clean(body.periods, 10) || "1";
   const notes = clean(body.notes, 800);
+  const lessonText = clean(body.lessonText, 20000, true);
+  const attachments = readAttachments(body.files);
   const country = clean(body.country, 40) || "الأردن";
   if (!subject || !grade || !lesson) throw new HttpError(400, "اكتب المبحث والصف وعنوان الدرس أولا.");
 
@@ -364,7 +366,7 @@ async function generatePlan(request, env, teacher) {
   ).bind(teacher.id, day).first();
   if (usage.count > limit) throw new HttpError(429, `وصلت إلى الحد اليومي (${limit}) لاقتراحات المساعد. جرّب غدا.`);
 
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined });
   const userText = [
     `الدولة/المنهاج: ${country}`,
     `المبحث: ${subject}`,
@@ -373,7 +375,10 @@ async function generatePlan(request, env, teacher) {
     `عنوان الدرس: ${lesson}`,
     `عدد الحصص: ${periods}`,
     notes && `ملاحظات المعلم: ${notes}`,
+    attachments.length && "مرفق صفحات الدرس من الكتاب المدرسي: اعتمد على محتواها في النتاجات والأمثلة والأنشطة، واذكر أرقام الصفحات إن ظهرت.",
+    lessonText && `نص الدرس كما كتبه المعلم:\n"""\n${lessonText}\n"""`,
   ].filter(Boolean).join("\n");
+  const content = [...attachments, { type: "text", text: userText }];
 
   let response;
   try {
@@ -384,7 +389,7 @@ async function generatePlan(request, env, teacher) {
       fallbacks: "default",
       output_config: { effort: "medium", format: { type: "json_schema", schema: PLAN_SCHEMA } },
       system: SYSTEM_PROMPT,
-      messages: [{ role: "user", content: userText }],
+      messages: [{ role: "user", content }],
     });
   } catch (error) {
     await refundUsage(env, teacher.id, day);
@@ -413,6 +418,28 @@ async function generatePlan(request, env, teacher) {
     throw new HttpError(502, "لم تكتمل إجابة المساعد، حاول مرة أخرى.");
   }
   return json({ draft: sanitizePlan({ ...draft, subject, grade, lesson, unit, periods }), remaining: Math.max(0, limit - usage.count) });
+}
+
+// صور صفحات الكتاب أو ملف PDF يرفعها المعلم (base64)
+const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+const MAX_ATTACH_BASE64 = 14 * 1024 * 1024;
+
+function readAttachments(files) {
+  if (!Array.isArray(files) || !files.length) return [];
+  if (files.length > 4) throw new HttpError(400, "يمكن رفع 4 ملفات على الأكثر.");
+  let total = 0;
+  return files.map((f) => {
+    const type = String(f && f.type || "");
+    const data = String(f && f.data || "");
+    if (!/^[A-Za-z0-9+/=]+$/.test(data)) throw new HttpError(400, "ملف غير صالح.");
+    total += data.length;
+    if (total > MAX_ATTACH_BASE64) throw new HttpError(413, "حجم الملفات كبير. ارفع صفحات أقل أو ملف PDF أصغر.");
+    if (type === "application/pdf") {
+      return { type: "document", source: { type: "base64", media_type: "application/pdf", data } };
+    }
+    if (IMAGE_TYPES.has(type)) return { type: "image", source: { type: "base64", media_type: type, data } };
+    throw new HttpError(400, "نوع الملف غير مدعوم. ارفع صورا أو ملف PDF.");
+  });
 }
 
 async function refundUsage(env, teacherId, day) {

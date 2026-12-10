@@ -180,6 +180,8 @@ async function openPlan(id) {
     history.replaceState(null, "", "/plan/new");
   }
   fillForm(state.plan);
+  aiFiles.length = 0; renderAiFiles();
+  $("[name=aiNotes]").value = ""; $("[name=aiLessonText]").value = "";
   state.dirty = false;
   updateSaveState();
   $("#delete").hidden = !state.plan.id;
@@ -190,7 +192,7 @@ async function openPlan(id) {
 function fillForm(plan) {
   const form = $("#plan-form");
   for (const el of $$("input[name], textarea[name]", form)) {
-    if (el.name === "aiNotes") continue;
+    if (el.name === "aiNotes" || el.name === "aiLessonText") continue;
     const [a, b] = el.name.split(".");
     el.value = (b ? (plan[a] || {})[b] : plan[a]) || "";
   }
@@ -204,7 +206,7 @@ function readForm() {
   const form = $("#plan-form");
   const plan = { assessment: {}, reflection: {} };
   for (const el of $$("input[name], textarea[name]", form)) {
-    if (el.name === "aiNotes") continue;
+    if (el.name === "aiNotes" || el.name === "aiLessonText") continue;
     const [a, b] = el.name.split(".");
     if (b) plan[a][b] = el.value;
     else plan[a] = el.value;
@@ -369,6 +371,68 @@ async function savePlan() {
   }
 }
 
+// ---------- مرفقات المساعد: صور الصفحات أو PDF ----------
+const aiFiles = [];
+const MAX_PDF_BYTES = 9 * 1024 * 1024;
+
+function renderAiFiles() {
+  $("#ai-file-list").replaceChildren(...aiFiles.map((f, i) => {
+    const chip = document.createElement("span");
+    chip.className = "file-chip";
+    chip.textContent = f.name;
+    chip.append(removeButton(() => { aiFiles.splice(i, 1); renderAiFiles(); }));
+    return chip;
+  }));
+}
+
+function readAsDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(blob);
+  });
+}
+
+// تصغير الصورة لتسريع الرفع وتقليل التكلفة، مع بقاء النص مقروءا
+async function shrinkImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const i = new Image(); i.onload = () => resolve(i); i.onerror = reject; i.src = url;
+    });
+    const scale = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.naturalWidth * scale);
+    canvas.height = Math.round(img.naturalHeight * scale);
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+    return { type: "image/jpeg", data: dataUrl.split(",")[1] };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function addAiFiles(list) {
+  for (const file of list) {
+    if (aiFiles.length >= 4) { toast("يمكن رفع 4 ملفات على الأكثر."); break; }
+    try {
+      if (file.type === "application/pdf") {
+        if (file.size > MAX_PDF_BYTES) { toast("ملف PDF كبير. ارفع صفحات الدرس فقط (أقل من 9 ميغابايت)."); continue; }
+        const data = (await readAsDataUrl(file)).split(",")[1];
+        aiFiles.push({ name: file.name, type: "application/pdf", data });
+      } else if (file.type.startsWith("image/")) {
+        aiFiles.push({ name: file.name, ...(await shrinkImage(file)) });
+      } else {
+        toast("ارفع صورا أو ملف PDF فقط.");
+      }
+    } catch {
+      toast(`تعذرت قراءة الملف ${file.name}`);
+    }
+  }
+  renderAiFiles();
+}
+
 async function generateWithAI() {
   const plan = readForm();
   if (!plan.subject || !plan.grade || !plan.lesson) {
@@ -387,6 +451,8 @@ async function generateWithAI() {
       body: {
         subject: plan.subject, grade: plan.grade, lesson: plan.lesson, unit: plan.unit,
         periods: plan.periods, notes: $("[name=aiNotes]").value,
+        lessonText: $("[name=aiLessonText]").value,
+        files: aiFiles.map(({ type, data }) => ({ type, data })),
       },
     });
     const merged = {
@@ -474,7 +540,7 @@ function buildPrint(plan) {
 function setupEditor() {
   const form = $("#plan-form");
   form.addEventListener("input", (e) => {
-    if (e.target.name === "aiNotes") return;
+    if (e.target.name === "aiNotes" || e.target.name === "aiLessonText" || e.target.id === "ai-files") return;
     markDirty();
     if (e.target.dataset.k === "time" || e.target.name === "periods") updateTimeTotal();
     if (e.target.closest(".list-field[data-list=strategies]")) syncChips();
@@ -515,6 +581,7 @@ function setupEditor() {
     } catch (err) { toast(err.message); }
   });
   $("#ai-generate").addEventListener("click", generateWithAI);
+  $("#ai-files").addEventListener("change", async (e) => { await addAiFiles([...e.target.files]); e.target.value = ""; });
   $("#new-plan").addEventListener("click", () => openPlan(null));
   $("#search").addEventListener("input", renderList);
   setupChips();

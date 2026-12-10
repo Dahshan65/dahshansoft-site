@@ -80,9 +80,13 @@ legend { font-weight: 800; font-size: 1.08rem; color: var(--navy); padding: 0 6p
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .grid.two { grid-template-columns: 1fr 1fr; }
 .grid .wide { grid-column: span 2; }
-.ai-box { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: end; background: #fff9e8; border: 1px dashed var(--gold); border-radius: 12px; padding: 12px; }
-.ai-box .wide { grid-column: auto; }
-.ai-box p { grid-column: 1 / -1; }
+.ai-box { display: grid; gap: 10px; background: #fff9e8; border: 1px dashed var(--gold); border-radius: 12px; padding: 12px; }
+.ai-box > .button { justify-self: start; }
+.ai-more summary { cursor: pointer; font-weight: 600; color: var(--blue); }
+.ai-more[open] { display: grid; gap: 10px; }
+.file-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.file-chip { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 2px 4px 2px 12px; font-size: .88rem; }
+.file-chip .remove { width: 26px; height: 26px; font-size: 1rem; }
 .list-field { display: grid; gap: 8px; justify-items: start; }
 .list-row { display: flex; gap: 6px; width: 100%; }
 .remove { border: 1px solid var(--line); background: #fff; border-radius: 8px; width: 36px; flex: none; color: var(--danger); font-size: 1.2rem; line-height: 1; }
