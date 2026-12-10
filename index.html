@@ -226,9 +226,6 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
 .hero .pattern{position:absolute;inset:0;opacity:.04;background-image:radial-gradient(circle,#fff 3px,transparent 4px),linear-gradient(90deg,transparent 47%,#fff 48% 51%,transparent 52%),linear-gradient(0deg,transparent 47%,#fff 48% 51%,transparent 52%);background-size:44px 44px;pointer-events:none}
 .hero-mark{position:absolute;inset-inline-end:5%;top:50%;transform:translateY(-50%);font:700 clamp(5rem,20vw,15rem)/1 monospace;opacity:.04;pointer-events:none;direction:ltr}
 .hero h1{font-family:var(--display);font-size:clamp(1.45rem,3vw,2.5rem);line-height:1.4;margin-bottom:16px}
-.trust{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 16px;font-size:.92rem}
-.trust>span{padding:5px 12px;border-radius:999px;background:#ffffff1a;border:1px solid #ffffff30}
-.trust b{font-size:1.05rem}
 .hero-top{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin-bottom:18px}
 .hero-brand{display:flex;align-items:center;gap:14px}
 .hero-brand .emblem{width:64px;height:64px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
@@ -377,7 +374,6 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
         <a class="btn b-w" href="https://wa.me/962779221235?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%A3%D9%83%D8%AB%D8%B1." target="_blank" rel="noopener">💬 <span class="t" data-en="WhatsApp">واتساب</span></a>
       </div>
     </div>
-    <p class="trust"><span><b id="appCount">17</b> <span data-en="apps">تطبيقاً</span></span><span data-en="✔ On Google Play">✔ منشورة على Google Play</span><span data-en="📱 Android · iPhone · Web">📱 أندرويد · آيفون · متصفح</span><span data-en="💬 Direct WhatsApp support">💬 دعم مباشر عبر واتساب</span></p>
     <nav class="featured" aria-label="التطبيقات المميزة">
       <a href="#amlaki"><img src="amlak-icon.png" alt="" width="68" height="68"><span><b data-en="Amlaki">أملاكي</b><small data-en="Property and rent management">إدارة العقارات والإيجارات</small></span></a>
       <a href="#zakerli"><img src="zakerli-icon-128.png" alt="" width="68" height="68"><span><b data-en="Zakerlee">ذاكرلي</b><small data-en="AI study assistant">مساعد الدراسة بالذكاء الاصطناعي</small></span></a>
@@ -707,8 +703,6 @@ document.getElementById('agrid').addEventListener('click', async event => {
   clearTimeout(status._t); status._t = setTimeout(() => status.textContent = '', 5000);
 });
 
-/* عدد التطبيقات في الواجهة */
-document.getElementById('appCount').textContent = cards.length;
 
 /* الآيفون: إخفاء أزرار الأندرويد إذا كان للتطبيق زر آخر يعمل على الآيفون */
 if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
