@@ -32,7 +32,7 @@ const noAi = process.argv.includes("--no-ai");
 if (noAi) writeFileSync(join(root, "dist", "sdk-stub.js"), "export default class Anthropic { constructor() { throw new Error('AI disabled in this build'); } }\n");
 await build({
   entryPoints: [join(root, "dist", "entry.js")],
-  bundle: true, format: "esm", platform: "neutral", target: "es2022", minify: false,
+  bundle: true, format: "esm", platform: "neutral", target: "es2022", minify: true, legalComments: "none",
   outfile: join(root, "dist", "worker-single.js"),
   alias: noAi ? { "@anthropic-ai/sdk": join(root, "dist", "sdk-stub.js") } : {},
   conditions: ["workerd", "worker", "browser"], mainFields: ["module", "main"],
