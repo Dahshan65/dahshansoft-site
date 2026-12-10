@@ -198,6 +198,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
 .vthumb .vl{position:absolute;bottom:10px;inset-inline-start:12px;z-index:1;color:#fff;font-weight:700;font-size:.9rem;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .vm{position:fixed;inset:0;z-index:100;background:rgba(4,20,17,.85);display:grid;place-items:center;padding:18px}
 .vm[hidden]{display:none}
+.btns a[hidden]{display:none}
 .vbox{position:relative;width:min(960px,100%)}
 .vfr{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .vfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -225,6 +226,9 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
 .hero .pattern{position:absolute;inset:0;opacity:.04;background-image:radial-gradient(circle,#fff 3px,transparent 4px),linear-gradient(90deg,transparent 47%,#fff 48% 51%,transparent 52%),linear-gradient(0deg,transparent 47%,#fff 48% 51%,transparent 52%);background-size:44px 44px;pointer-events:none}
 .hero-mark{position:absolute;inset-inline-end:5%;top:50%;transform:translateY(-50%);font:700 clamp(5rem,20vw,15rem)/1 monospace;opacity:.04;pointer-events:none;direction:ltr}
 .hero h1{font-family:var(--display);font-size:clamp(1.45rem,3vw,2.5rem);line-height:1.4;margin-bottom:16px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 16px;font-size:.92rem}
+.trust>span{padding:5px 12px;border-radius:999px;background:#ffffff1a;border:1px solid #ffffff30}
+.trust b{font-size:1.05rem}
 .featured{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .featured a{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #ffffff38;border-radius:16px;background:#ffffff12;line-height:1.35}
 .featured a:hover,.featured a:focus-visible{background:#ffffff26}
@@ -244,6 +248,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
 .pc .tr{font-size:.42rem;padding-inline:3px}
 .ac .desc{line-height:1.55}
 .ac .demo{margin:9px 0 0}
+.share-status{font-size:.85rem;color:var(--a2);direction:ltr;unicode-bidi:plaintext}
 .share-app{align-self:flex-start;background:none;border:0;color:var(--a2);font:700 .9rem var(--body);text-decoration:underline;cursor:pointer;padding:6px 0}
 .share-status{font-size:.85rem;color:var(--mut);overflow-wrap:anywhere}
 .demo[open] summary{margin-bottom:10px}
@@ -360,6 +365,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
   <span class="hero-mark" aria-hidden="true">&lt;/&gt;</span>
   <div class="wrap">
     <h1 data-en="Arabic apps for work, learning and everyday life">تطبيقات عربية للعمل والتعلّم والحياة اليومية</h1>
+    <p class="trust"><span><b id="appCount">17</b> <span data-en="apps">تطبيقاً</span></span><span data-en="✔ On Google Play">✔ منشورة على Google Play</span><span data-en="📱 Android · iPhone · Web">📱 أندرويد · آيفون · متصفح</span><span data-en="💬 Direct WhatsApp support">💬 دعم مباشر عبر واتساب</span></p>
     <nav class="featured" aria-label="التطبيقات المميزة">
       <a href="#amlaki"><img src="amlak-icon.png" alt="" width="68" height="68"><span><b data-en="Amlaki">أملاكي</b><small data-en="Property and rent management">إدارة العقارات والإيجارات</small></span></a>
       <a href="#zakerli"><img src="zakerli-icon-128.png" alt="" width="68" height="68"><span><b data-en="Zakerlee">ذاكرلي</b><small data-en="AI study assistant">مساعد الدراسة بالذكاء الاصطناعي</small></span></a>
@@ -381,7 +387,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
     <p class="desc" data-en="For every property owner or real-estate office: all your apartments, shops, tenants and payments in one place.">لكل مالك عقار أو مكتب عقاري: كل شققك ومحلاتك ومستأجريك ودفعاتك في مكان واحد.</p>
     <div class="plats"><span class="pf" data-en="▶ Google Play">▶ Google Play</span><span class="pf" data-en="🍎 iPhone">🍎 آيفون</span><span class="pf" data-en="🌐 Web">🌐 متصفح</span></div>
     <details class="more"><summary data-en="Features &amp; details">المزايا والتفاصيل</summary><ul class="list"><li data-en="Instant alerts for due and late payments">تنبيه فوري بالدفعات المتأخرة والمستحقة</li><li data-en="Ready WhatsApp reminders for tenants">تذكير المستأجر على الواتساب برسالة جاهزة</li><li data-en="Contracts, cheques, due dates and contract photos">العقود والشيكات ومواعيد الدفع وصور العقود</li><li data-en="Printable statement for each tenant and full reports">كشف حساب مطبوع لكل مستأجر وتقارير شاملة</li><li data-en="Property taxes, services and legal procedures">المسقفات والمعارف والإجراءات القانونية</li><li data-en="Password, fingerprint and automatic backup">كلمة سر وبصمة ونسخ احتياطي تلقائي</li></ul><p class="note" data-en="iPhone: open the link in Safari → Share ⬆️ → “Add to Home Screen”.">للآيفون: افتح الرابط في Safari ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».</p></details>
-    <div class="btns"><a class="btn b-play" href="https://play.google.com/store/apps/details?id=com.dahshansoft.amlaki" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#ffce00" d="m16.8 8.6 3.4 2c.9.5.9 1.8 0 2.3l-3.4 2L13.4 12z"/><path fill="#00f076" d="M3.6 1.8c.4-.2.9-.2 1.4.1l11.8 6.7-3.4 3.4z"/><path fill="#ff3a44" d="M13.4 12l3.4 3.4L5 22.1c-.5.3-1 .3-1.4.1z"/></svg><span class="gp"><small>GET IT ON</small><b>Google Play</b></span></a><a class="btn b-oa" href="https://amlaki.dahshansoft.com" target="_blank" rel="noopener" data-en="🍎 iPhone">🍎 للآيفون</a><a class="btn b-oa" href="https://amlaki.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open in browser">🌐 افتح بالمتصفح</a></div>
+    <div class="btns"><a class="btn b-play" href="https://play.google.com/store/apps/details?id=com.dahshansoft.amlaki" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#ffce00" d="m16.8 8.6 3.4 2c.9.5.9 1.8 0 2.3l-3.4 2L13.4 12z"/><path fill="#00f076" d="M3.6 1.8c.4-.2.9-.2 1.4.1l11.8 6.7-3.4 3.4z"/><path fill="#ff3a44" d="M13.4 12l3.4 3.4L5 22.1c-.5.3-1 .3-1.4.1z"/></svg><span class="gp"><small>GET IT ON</small><b>Google Play</b></span></a><a class="btn b-oa" href="https://amlaki.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open app (iPhone &amp; browser)">🌐 افتح التطبيق (آيفون ومتصفح)</a></div>
     <details class="more demo"><summary data-en="Watch the demo">شاهد الشرح</summary>
     <a class="vthumb" href="https://youtu.be/iR8QDuwQIUE" data-v="iR8QDuwQIUE" target="_blank" rel="noopener" aria-label="شاهد الشرح"><img src="https://i.ytimg.com/vi/iR8QDuwQIUE/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="vl" data-en="▶ Watch the demo">▶ شاهد الشرح</span></a>
     </details>
@@ -392,7 +398,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
     <p class="desc" data-en="Snap a page from your book, upload a PDF or paste your notes: in one minute you get a full explanation, a question bank with explained answers, flashcards, a mind map and a personal AI tutor.">صوّر صفحة من كتابك، أو ارفع ملف PDF، أو الصق ملخصك: وخلال دقيقة يصير عندك شرح تفصيلي، وبنك أسئلة مع شرح كل إجابة، وبطاقات حفظ، وخريطة ذهنية، ومعلّم ذكي خاص بك.</p>
     <div class="plats"><span class="pf" data-en="🤖 Android">🤖 أندرويد</span><span class="pf" data-en="🍎 iPhone">🍎 آيفون</span><span class="pf" data-en="🌐 Web">🌐 متصفح</span><span class="pf" data-en="🌍 Arabic &amp; English">🌍 عربي وEnglish</span></div>
     <details class="more"><summary data-en="Features &amp; details">المزايا والتفاصيل</summary><ul class="list"><li data-en="From a photo, a PDF of up to 1000 pages, text or just a topic">من صورة، أو ملف PDF حتى 1000 صفحة، أو نص، أو اسم موضوع فقط</li><li data-en="Full lesson explanation with solved examples, common mistakes and exam tips">شرح تفصيلي للدرس بأمثلة محلولة وأخطاء شائعة ونصائح للامتحان</li><li data-en="Question bank with an explanation for every answer, including ministry exam style">بنك أسئلة مع شرح لكل إجابة، ومنها نمط أسئلة الوزارة</li><li data-en="Flashcards, summary, mind map and glossary">بطاقات حفظ وملخص وخريطة ذهنية وقاموس مصطلحات</li><li data-en="Written questions graded by AI out of 10">أسئلة كتابية يصحّحها الذكاء الاصطناعي بعلامة من 10</li><li data-en="Exam mode, AI tutor, focus timer and friend challenges">وضع الامتحان، والمعلّم الذكي، ومؤقت التركيز، وتحدّي الأصدقاء</li><li data-en="One account on your phone, laptop and tablet">حساب واحد على الهاتف واللابتوب والتابلت</li></ul><p class="note" data-en="Plans from 7 JOD / $10 a month · 3 free lessons for every student. iPhone: open the link in Safari → Share ⬆️ → “Add to Home Screen”.">الباقات تبدأ من 7 دنانير شهرياً · 3 دروس مجانية لكل طالب. للآيفون: افتح الرابط في Safari ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».</p></details>
-    <div class="btns"><a class="btn b-a" href="https://github.com/Dahshan65/Zakerli/releases/latest/download/zakerli.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://zakerlee.com" target="_blank" rel="noopener" data-en="🍎 iPhone">🍎 للآيفون</a><a class="btn b-oa" href="https://zakerlee.com" target="_blank" rel="noopener" data-en="🌐 Open in browser">🌐 افتح بالمتصفح</a></div>
+    <div class="btns"><a class="btn b-a" href="https://github.com/Dahshan65/Zakerli/releases/latest/download/zakerli.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://zakerlee.com" target="_blank" rel="noopener" data-en="🌐 Open app (iPhone &amp; browser)">🌐 افتح التطبيق (آيفون ومتصفح)</a></div>
     <details class="more demo"><summary data-en="Watch the demo">شاهد الشرح</summary>
     <video controls playsinline preload="none" poster="./zakerli-poster.jpg" width="1280" height="720" aria-label="شرح تطبيق ذاكرلي" style="display:block;width:100%;height:auto;aspect-ratio:16/9;margin:4px 0 12px;border-radius:16px;background:#0B1F3A;box-shadow:0 8px 20px rgba(0,0,0,.15)">
       <source src="./zakerli.mp4" type="video/mp4">
@@ -406,9 +412,9 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
     <p class="desc" data-en="Every family member appears on one map with the time of their last update and battery level. A “Safe arrival” button, an emergency button, and alerts when someone arrives at or leaves home or university.">يظهر كل أفراد العائلة على خريطة واحدة مع وقت آخر تحديث ونسبة البطارية، مع زر «وصلت بالسلامة» وزر طوارئ، وتنبيه عند الوصول إلى البيت أو الجامعة أو مغادرتها.</p>
     <div class="plats"><span class="pf" data-en="🤖 Android">🤖 أندرويد</span><span class="pf" data-en="🍎 iPhone">🍎 آيفون</span><span class="pf" data-en="🌐 Web">🌐 متصفح</span></div>
     <details class="more"><summary data-en="Features &amp; details">المزايا والتفاصيل</summary><ul class="list"><li data-en="Family map with each member’s last update and battery">خريطة العائلة مع آخر تحديث ونسبة البطارية لكل فرد</li><li data-en="“Safe arrival” button that notifies the family">زر «وصلت بالسلامة» يصل إشعاره للعائلة</li><li data-en="Emergency button that sends your location to everyone">زر طوارئ يرسل موقعك للجميع فورًا</li><li data-en="Important places (home, university) with arrive/leave alerts">أماكن مهمة (البيت، الجامعة) مع تنبيه الوصول والمغادرة</li><li data-en="One-tap Google sign-in, join with a family code">دخول بحساب Google بضغطة، والانضمام برمز العائلة</li><li data-en="Family admin approves members; anyone can pause sharing, visibly">مدير العائلة يقبل الأفراد، وكل فرد يستطيع إيقاف المشاركة ويظهر ذلك للعائلة</li><li data-en="Written messages to the whole family and low-battery alerts">رسائل مكتوبة لكل العائلة وتنبيه عند ضعف البطارية</li><li data-en="Arabic and English">بالعربية والإنجليزية</li></ul><p class="note" data-en="Android sends your location every 15 minutes even when the app is closed. iPhone: open the link in Safari → Share ⬆️ → “Add to Home Screen”; your location is sent when you open the app. Privacy policy: dahshansoft.com/tammenna/privacy.html">الأندرويد يرسل موقعك كل 15 دقيقة حتى والتطبيق مغلق. للآيفون: افتح الرابط في Safari ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية»، ويُرسَل موقعك عند فتح التطبيق. <a href="tammenna/privacy.html">سياسة الخصوصية</a></p></details>
-    <div class="btns"><a class="btn b-a" href="https://tammenna.dahshansoft.com/tammenna.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://tammenna.dahshansoft.com" target="_blank" rel="noopener" data-en="🍎 iPhone">🍎 للآيفون</a><a class="btn b-oa" href="https://tammenna.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open in browser">🌐 افتح بالمتصفح</a></div>
+    <div class="btns"><a class="btn b-a" href="https://tammenna.dahshansoft.com/tammenna.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://tammenna.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open app (iPhone &amp; browser)">🌐 افتح التطبيق (آيفون ومتصفح)</a></div>
   </article>
-  <article class="ac rv" id="zakerlee-schools" data-cat="biz" data-k="ذاكرلي للمدارس zakerlee schools student assessment reports قياس مستوى الطلاب اختبارات تحديد المستوى تقارير علامات أجهزة معمل" style="--a:#1E3A8A;--a2:#0B1F3A;--t:#e6ebf7">
+  <article class="ac rv" id="zakerlee-schools" data-link="https://dahshansoft.com/zakerlee-schools/" data-cat="biz" data-k="ذاكرلي للمدارس zakerlee schools student assessment reports قياس مستوى الطلاب اختبارات تحديد المستوى تقارير علامات أجهزة معمل" style="--a:#1E3A8A;--a2:#0B1F3A;--t:#e6ebf7">
     <div class="ah"><img class="ai" src="./zakerli-icon-128.png" alt="" loading="lazy"><div><h3 data-en="Zakerlee Schools">ذاكرلي للمدارس</h3><small data-en="Student assessment and reports">قياس مستوى الطلاب وتقارير الأداء</small></div></div>
     <span class="pill" data-en="Private portal for schools">بوابة خاصة بالمدارس</span>
     <p class="desc" data-en="Test a whole class at once. Distribute individual codes, follow submissions across devices and review performance by student and skill.">شغّل اختبارًا لصف كامل على عدة أجهزة، ووزّع رموزًا فردية، وتابع التسليمات والدرجات حسب الطالب والمهارة.</p>
@@ -452,7 +458,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
     <p class="desc" data-en="Everything a Grade 11 chemistry student needs: every lesson explained, solved examples, hundreds of questions, the activity book solved, and the textbooks inside the app, offline.">كل ما يحتاجه طالب الحادي عشر في الكيمياء: شرح كل الدروس، وأمثلة محلولة، ومئات الأسئلة، وحلول كتاب الأنشطة، والكتب المدرسية داخل التطبيق دون إنترنت.</p>
     <div class="plats"><span class="pf" data-en="🤖 Android">🤖 أندرويد</span><span class="pf" data-en="🍎 iPhone">🍎 آيفون</span><span class="pf" data-en="🌐 Web">🌐 متصفح</span></div>
     <details class="more"><summary data-en="Features &amp; details">المزايا والتفاصيل</summary><ul class="list"><li data-en="All four units fully explained">شرح كامل لدروس الوحدات الأربع</li><li data-en="Step-by-step solved examples">أمثلة محلولة خطوة بخطوة</li><li data-en="200+ questions with explained answers">أكثر من 200 سؤال مع تفسير الإجابة</li><li data-en="Activity book solved: experiments and thinking questions">حلول كتاب الأنشطة: التجارب وأسئلة التفكير</li><li data-en="Student and activity books, offline">كتاب الطالب وكتاب الأنشطة دون إنترنت</li><li data-en="Full exam, flashcards, periodic table and calculators">اختبار شامل وبطاقات وجدول دوري وحاسبات</li></ul><p class="note" data-en="iPhone: open the link in Safari → Share ⬆️ → “Add to Home Screen”.">للآيفون: افتح الرابط في Safari ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».</p></details>
-    <div class="btns"><a class="btn b-a" href="https://chemistry.dahshansoft.com/Chemistry11.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://chemistry.dahshansoft.com/app/" target="_blank" rel="noopener" data-en="🍎 iPhone">🍎 للآيفون</a><a class="btn b-oa" href="https://chemistry.dahshansoft.com/app/" target="_blank" rel="noopener" data-en="🌐 Open in browser">🌐 افتح بالمتصفح</a></div>
+    <div class="btns"><a class="btn b-a" href="https://chemistry.dahshansoft.com/Chemistry11.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://chemistry.dahshansoft.com/app/" target="_blank" rel="noopener" data-en="🌐 Open app (iPhone &amp; browser)">🌐 افتح التطبيق (آيفون ومتصفح)</a></div>
     <details class="more demo"><summary data-en="Watch the demo">شاهد الشرح</summary>
     <a class="vthumb" href="https://youtu.be/gb5SIbSO3cs" data-v="gb5SIbSO3cs" target="_blank" rel="noopener" aria-label="شاهد الشرح"><img src="https://i.ytimg.com/vi/gb5SIbSO3cs/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="vl" data-en="▶ Watch the demo">▶ شاهد الشرح</span></a>
     </details>
@@ -463,7 +469,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
     <p class="desc" data-en="Review all 13 lessons with simple explanations, mind maps, flashcards and quizzes with explained answers.">راجع الدروس الثلاثة عشر بشرح مبسّط وخرائط ذهنية وبطاقات حفظ واختبارات مع شرح الإجابات.</p>
     <div class="plats"><span class="pf" data-en="🌐 Web">🌐 متصفح</span></div>
     <details class="more"><summary data-en="Features &amp; details">المزايا والتفاصيل</summary><ul class="list"><li data-en="Full timeline">خط زمني لتواريخ الكتاب</li><li data-en="Comprehensive quizzes and error review">اختبارات شاملة ومراجعة الأخطاء</li><li data-en="Practice exam questions with model answers">أسئلة امتحانية مع إجابات نموذجية</li></ul></details>
-    <div class="btns"><a class="btn b-a" href="https://github.com/Dahshan65/History11/releases/download/v1.2/History11.apk" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="./history11/" data-en="🍎 iPhone">🍎 للآيفون</a><a class="btn b-oa" href="./history11/" data-en="🌐 Open in browser">🌐 افتح بالمتصفح</a></div>
+    <div class="btns"><a class="btn b-a" href="https://github.com/Dahshan65/History11/releases/download/v1.2/History11.apk" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="./history11/" data-en="🌐 Open app (iPhone &amp; browser)">🌐 افتح التطبيق (آيفون ومتصفح)</a></div>
     <details class="more demo"><summary data-en="Watch the demo">شاهد الشرح</summary>
     <a class="vthumb" href="https://youtu.be/qkEYNAi7Lx4" data-v="qkEYNAi7Lx4" target="_blank" rel="noopener" aria-label="شاهد الشرح"><img src="https://i.ytimg.com/vi/qkEYNAi7Lx4/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="vl" data-en="▶ Watch the demo">▶ شاهد الشرح</span></a>
     </details>
@@ -474,7 +480,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
     <p class="desc" data-en="Everything a Grade 11 student needs to understand English and prepare for the exam: the five units explained in Arabic, with practice, model answers and the 2026 ministry exam solved.">كل ما يحتاجه طالب الحادي عشر لفهم مادة الإنجليزي والاستعداد للامتحان: الوحدات الخمس مشروحة بالعربي، مع تمارين ونماذج إجابة، وامتحان 2026 الوزاري محلولاً.</p>
     <div class="plats"><span class="pf" data-en="🤖 Android">🤖 أندرويد</span><span class="pf" data-en="🍎 iPhone">🍎 آيفون</span><span class="pf" data-en="🌐 Web">🌐 متصفح</span></div>
     <details class="more"><summary data-en="Features &amp; details">المزايا والتفاصيل</summary><ul class="list"><li data-en="342 words and phrases with Arabic meaning and pronunciation">342 كلمة وتعبيراً بالمعنى العربي والنطق</li><li data-en="Grammar in Arabic with 100+ explained exercises">القواعد بالعربي وأكثر من 100 تمرين مشروح</li><li data-en="Reading and listening summaries for every unit">ملخصات القراءة والاستماع لكل وحدة</li><li data-en="Speaking phrases and a model essay for every unit">عبارات المحادثة ونموذج كتابة لكل وحدة</li><li data-en="2026 ministry exam solved + timed mock exams">امتحان 2026 محلولاً وامتحانات تجريبية بوقت</li><li data-en="Flashcards, saved progress and dark mode">بطاقات حفظ وحفظ التقدّم ووضع ليلي</li></ul><p class="note" data-en="iPhone: open the link in Safari → Share ⬆️ → “Add to Home Screen”.">للآيفون: افتح الرابط في Safari ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».</p></details>
-    <div class="btns"><a class="btn b-a" href="https://github.com/Dahshan65/English11/releases/latest/download/English11.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://english11.dahshansoft.com" target="_blank" rel="noopener" data-en="🍎 iPhone">🍎 للآيفون</a><a class="btn b-oa" href="https://english11.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open in browser">🌐 افتح بالمتصفح</a></div>
+    <div class="btns"><a class="btn b-a" href="https://github.com/Dahshan65/English11/releases/latest/download/English11.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://english11.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open app (iPhone &amp; browser)">🌐 افتح التطبيق (آيفون ومتصفح)</a></div>
     <details class="more demo"><summary data-en="Watch the demo">شاهد الشرح</summary>
     <a class="vthumb" href="https://youtu.be/pQBZST7kccY" data-v="pQBZST7kccY" target="_blank" rel="noopener" aria-label="شاهد الشرح"><img src="https://i.ytimg.com/vi/pQBZST7kccY/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="vl" data-en="▶ Watch the demo">▶ شاهد الشرح</span></a>
     </details>
@@ -496,7 +502,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
     <p class="desc" data-en="A full practice test that helps you assess your English level and get ready for international language exams with confidence: reading, listening, writing and speaking, with an instant score.">اختبار تجريبي كامل يساعدك على تقييم مستواك في اللغة الإنجليزية والاستعداد لاختبارات اللغة الدولية بثقة: قراءة واستماع وكتابة ومحادثة، مع نتيجة فورية.</p>
     <div class="plats"><span class="pf" data-en="🤖 Android">🤖 أندرويد</span><span class="pf" data-en="🍎 iPhone">🍎 آيفون</span><span class="pf" data-en="🌐 Web">🌐 متصفح</span></div>
     <details class="more"><summary data-en="Features &amp; details">المزايا والتفاصيل</summary><ul class="list"><li data-en="Reading, listening, writing and speaking">قراءة واستماع وكتابة ومحادثة</li><li data-en="Same tasks and timer as the new exam format">نفس المهام والمؤقت بنظام الاختبار الجديد</li><li data-en="Score out of 6 for each section and CEFR level">درجة من 6 لكل قسم ومستوى CEFR</li><li data-en="Arabic explanation for every answer">شرح بالعربية لكل إجابة</li><li data-en="Result sent to the student on WhatsApp">النتيجة تصل للطالب على الواتساب</li><li data-en="Speaking recorded with the microphone">تسجيل المحادثة بالميكروفون</li></ul><p class="note" data-en="Use headphones for the listening section. iPhone: open the link in Safari → Share ⬆️ → “Add to Home Screen”.">يُفضّل استخدام سماعات الأذن لقسم الاستماع. للآيفون: افتح الرابط في Safari ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».</p></details>
-    <div class="btns"><a class="btn b-a" href="https://threshold.dahshansoft.com/Threshold.apk" download data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://threshold.dahshansoft.com" target="_blank" rel="noopener" data-en="🍎 iPhone">🍎 للآيفون</a><a class="btn b-oa" href="https://threshold.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open in browser">🌐 افتح بالمتصفح</a></div>
+    <div class="btns"><a class="btn b-a" href="https://threshold.dahshansoft.com/Threshold.apk" download data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://threshold.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open app (iPhone &amp; browser)">🌐 افتح التطبيق (آيفون ومتصفح)</a></div>
     <details class="more demo"><summary data-en="Watch the demo">شاهد الشرح</summary>
     <a class="vthumb" href="https://youtu.be/XpGGxeZEZB8" data-v="XpGGxeZEZB8" target="_blank" rel="noopener" aria-label="شاهد الشرح"><img src="https://i.ytimg.com/vi/XpGGxeZEZB8/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="vl" data-en="▶ Watch the demo">▶ شاهد الشرح</span></a>
     </details>
@@ -515,7 +521,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
     <p class="desc" data-en="A professional test for teaching applicants, based on the Jordanian curriculum. The applicant takes the test at your school, and only the administration sees a full report with a hiring recommendation.">اختبار احترافي للمتقدمين لوظيفة معلم وفق المنهاج الأردني: يؤدّيه المتقدم في مدرستك، ولا ترى النتيجة إلا الإدارة، في تقرير كامل مع توصية بالتعيين أو عدمه.</p>
     <div class="plats"><span class="pf" data-en="🤖 Android">🤖 أندرويد</span><span class="pf" data-en="🍎 iPhone">🍎 آيفون</span><span class="pf" data-en="🌐 Web">🌐 متصفح</span></div>
     <details class="more"><summary data-en="Features &amp; details">المزايا والتفاصيل</summary><ul class="list"><li data-en="Arabic and English teacher tests">اختبار معلم اللغة العربية واللغة الإنجليزية</li><li data-en="5 different test versions, chosen at random">5 نماذج مختلفة تُختار عشوائياً</li><li data-en="The principal chooses the sections to test">المدير يحدّد الأقسام التي يُفحص فيها المتقدم</li><li data-en="Full report: strengths, weaknesses and mistakes">تقرير كامل بنقاط القوة والضعف والأخطاء</li><li data-en="Hiring recommendation and suitable school stage">توصية بالتعيين والمرحلة المناسبة للمعلم</li><li data-en="Admin password, print and share on WhatsApp">كلمة سر للإدارة وطباعة ومشاركة عبر الواتساب</li></ul><p class="note" data-en="Works on any computer, tablet or phone. iPhone: open the link in Safari → Share ⬆️ → “Add to Home Screen”.">يعمل على أي كمبيوتر أو تابلت أو هاتف. للآيفون: افتح الرابط في Safari ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».</p></details>
-    <div class="btns"><a class="btn b-a" href="https://teachers.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Try it now">🌐 جرّبه الآن</a><a class="btn b-oa" href="https://github.com/Dahshan65/TeacherTest/releases/latest/download/TeacherTest.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://teachers.dahshansoft.com" target="_blank" rel="noopener" data-en="🍎 iPhone">🍎 للآيفون</a><a class="btn b-w" href="https://wa.me/962779221235?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%C2%AB%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%20%D9%83%D9%81%D8%A7%D8%A1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86%C2%BB%20%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%86%D8%A7" target="_blank" rel="noopener" data-en="💬 Activate for your school">💬 فعّله لمدرستك</a></div>
+    <div class="btns"><a class="btn b-a" href="https://teachers.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Try it now (iPhone &amp; browser)">🌐 جرّبه الآن (آيفون ومتصفح)</a><a class="btn b-oa" href="https://github.com/Dahshan65/TeacherTest/releases/latest/download/TeacherTest.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-w" href="https://wa.me/962779221235?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%C2%AB%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%20%D9%83%D9%81%D8%A7%D8%A1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86%C2%BB%20%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%86%D8%A7" target="_blank" rel="noopener" data-en="💬 Activate for your school">💬 فعّله لمدرستك</a></div>
     <details class="more demo"><summary data-en="Watch the demo">شاهد الشرح</summary>
     <a class="vthumb" href="https://youtu.be/z7qLWLL9FMs" data-v="z7qLWLL9FMs" target="_blank" rel="noopener" aria-label="شاهد الشرح"><img src="https://i.ytimg.com/vi/z7qLWLL9FMs/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="vl" data-en="▶ Watch the demo">▶ شاهد الشرح</span></a>
     </details>
@@ -527,7 +533,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
     <p class="desc" data-en="Test your knowledge of the Prophets and Messengers, peace be upon them: their stories, their peoples and their miracles, stage after stage.">اختبر معلوماتك عن الأنبياء والرسل عليهم السلام: قصصهم وأقوامهم ومعجزاتهم، مرحلةً بعد مرحلة.</p>
     <div class="plats"><span class="pf" data-en="🤖 Android">🤖 أندرويد</span><span class="pf" data-en="🍎 iPhone">🍎 آيفون</span><span class="pf" data-en="🌐 Web">🌐 متصفح</span></div>
     <details class="more"><summary data-en="Features &amp; details">المزايا والتفاصيل</summary><ul class="list"><li data-en="10 stages, 25 questions in each">10 مراحل، في كل مرحلة 25 سؤالاً</li><li data-en="Challenging questions that grow harder">أسئلة قوية تزداد صعوبة</li><li data-en="Learn something new in every question">معلومة جديدة مع كل سؤال</li><li data-en="For the whole family, young and old">مناسبة لكل العائلة، صغاراً وكباراً</li></ul><p class="note" data-en="iPhone: open the link in Safari → Share ⬆️ → “Add to Home Screen”.">للآيفون: افتح الرابط في Safari ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».</p></details>
-    <div class="btns"><a class="btn b-a" href="https://github.com/Dahshan65/ProphetsQuiz/releases/latest/download/ProphetsQuiz.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://prophets.dahshansoft.com" target="_blank" rel="noopener" data-en="🍎 iPhone">🍎 للآيفون</a><a class="btn b-oa" href="https://prophets.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open in browser">🌐 افتح بالمتصفح</a></div>
+    <div class="btns"><a class="btn b-a" href="https://github.com/Dahshan65/ProphetsQuiz/releases/latest/download/ProphetsQuiz.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://prophets.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open app (iPhone &amp; browser)">🌐 افتح التطبيق (آيفون ومتصفح)</a></div>
   </article>
   <article class="ac rv" id="grammar" data-cat="quiz" data-k="مسابقة قواعد اللغة العربية arabic grammar quiz من الأساسيات إلى الإتقان from basics to mastery نحو عربي مسابقة" style="--a:#2a2a2a;--a2:#0b0b0b;--t:#f1ead8">
     <div class="pcw"><div class="pc free word"><b data-en="Free">مجاني</b></div></div><div class="ah"><svg class="ai" aria-hidden="true"><use href="#i-grammar"/></svg><div><h3 data-en="Arabic Grammar Quiz">مسابقة قواعد اللغة العربية</h3><small data-en="From basics to mastery">من الأساسيات إلى الإتقان</small></div></div>
@@ -552,7 +558,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
     <p class="desc" data-en="A classic FM radio look with a real tuning dial: listen to Jordanian and Arabic stations with one tap, wherever you are.">بشكل راديو FM الكلاسيكي ومؤشر تردد حقيقي: استمع إلى الإذاعات الأردنية والعربية بضغطة واحدة، أينما كنت.</p>
     <div class="plats"><span class="pf" data-en="🤖 Android">🤖 أندرويد</span><span class="pf" data-en="🍎 iPhone">🍎 آيفون</span><span class="pf" data-en="🌐 Web">🌐 متصفح</span></div>
     <details class="more"><summary data-en="Features &amp; details">المزايا والتفاصيل</summary><ul class="list"><li data-en="Jordanian stations with their Amman FM frequencies">الإذاعات الأردنية بتردداتها في عمّان</li><li data-en="Hundreds of Arabic stations from every country">مئات المحطات العربية من كل الدول</li><li data-en="Keeps playing with the screen locked">يستمر البث والشاشة مقفلة</li><li data-en="Favourites and quick station search">المفضلة والبحث السريع عن أي محطة</li><li data-en="Auto-reconnect if the stream drops">إعادة اتصال تلقائية إذا انقطع البث</li><li data-en="Controls from notifications and lock screen">تحكم من الإشعارات وشاشة القفل</li></ul><p class="note" data-en="Needs an internet connection. iPhone: open the link in Safari → Share ⬆️ → “Add to Home Screen”.">يحتاج اتصالاً بالإنترنت. للآيفون: افتح الرابط في Safari ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».</p></details>
-    <div class="btns"><a class="btn b-a" href="https://github.com/Dahshan65/-DahshanRadio/releases/latest/download/mahattat-idhaiya.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://radio.dahshansoft.com" target="_blank" rel="noopener" data-en="🍎 iPhone">🍎 للآيفون</a><a class="btn b-oa" href="https://radio.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open in browser">🌐 افتح بالمتصفح</a></div>
+    <div class="btns"><a class="btn b-a" href="https://github.com/Dahshan65/-DahshanRadio/releases/latest/download/mahattat-idhaiya.apk" target="_blank" rel="noopener" data-en="🤖 Android download">🤖 تحميل للأندرويد</a><a class="btn b-oa" href="https://radio.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open app (iPhone &amp; browser)">🌐 افتح التطبيق (آيفون ومتصفح)</a></div>
   </article>
   <!-- صحتي: مخفية مؤقتًا لأن health.dahshansoft.com لا يعمل. أعد إظهارها بعد إصلاح النطاق.
   <article class="ac rv" id="health" data-cat="life" data-k="صحتي my health حاسبة صحة الجسم body health calculator صحة وزن رجيم رياضة" style="- -a:#1a7c69;- -a2:#062f27;- -t:#e6f2ed">
@@ -562,7 +568,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
     <p class="desc" data-en="Enter your height, weight, age and body measurements and get a full report on your health, with a diet and exercise plan that suits you.">أدخل طولك ووزنك وعمرك ومحيطات جسمك، واحصل على تقرير كامل عن صحتك مع نظام غذائي ورياضي يناسبك.</p>
     <div class="plats"><span class="pf" data-en="🤖 Android">🤖 أندرويد</span><span class="pf" data-en="🍎 iPhone">🍎 آيفون</span><span class="pf" data-en="🌐 Web">🌐 متصفح</span></div>
     <details class="more"><summary data-en="Features &amp; details">المزايا والتفاصيل</summary><ul class="list"><li data-en="Detailed health report from your measurements">تقرير صحي مفصّل من قياساتك</li><li data-en="Diet and exercise plan based on your results">نظام غذائي ورياضي حسب نتيجتك</li><li data-en="Ramadan and fasting options">خيارات تناسب رمضان والصيام</li><li data-en="History of your measurements and PDF export">سجل لقياساتك السابقة وتصدير PDF</li></ul><p class="note" data-en="To install: open the link, then “Add to Home Screen” (Safari on iPhone, Chrome on Android).">للتثبيت: افتح الرابط ثم «إضافة إلى الشاشة الرئيسية» (في Safari للآيفون، وفي Chrome للأندرويد).</p></details>
-    <div class="btns"><a class="btn b-a" href="https://health.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open the app">🌐 افتح التطبيق</a><a class="btn b-oa" href="https://health.dahshansoft.com" target="_blank" rel="noopener" data-en="🍎 iPhone">🍎 للآيفون</a><a class="btn b-oa" href="https://health.dahshansoft.com" target="_blank" rel="noopener" data-en="🤖 Android">🤖 للأندرويد</a></div>
+    <div class="btns"><a class="btn b-a" href="https://health.dahshansoft.com" target="_blank" rel="noopener" data-en="🌐 Open the app">🌐 افتح التطبيق</a><a class="btn b-oa" href="https://health.dahshansoft.com" target="_blank" rel="noopener" data-en="🤖 Android">🤖 للأندرويد</a></div>
   </article>
   -->
   </div>
@@ -596,10 +602,9 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
 
 <div id="vm" class="vm" hidden><div class="vbox"><button class="vx" aria-label="إغلاق">✕</button><div class="vfr"><iframe id="vif" title="فيديو الشرح" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div>
 
-<footer>© <span id="y"></span> <b>DAHSHAN SOFT</b>
+<footer>© <span id="y"></span> <b id="dsMark">DAHSHAN SOFT</b>
 <div class="footer-tools">
   <div id="vstat" hidden><span data-en="Visitors">عدد الزوار</span> <span id="vcount">0</span></div>
-  <a class="admin-link" href="/admin/" data-en="Administration">الإدارة</a>
 </div>
 <div style="margin-top:12px;font-size:.9rem"><a href="privacy.html" style="color:#9fb8b0" data-en="Privacy policy">سياسة الخصوصية</a> · <a href="terms.html" style="color:#9fb8b0" data-en="Terms of use">شروط الاستخدام</a> · <a href="refund.html" style="color:#9fb8b0" data-en="Refund policy">سياسة الاسترجاع</a></div>
 </footer>
@@ -664,18 +669,49 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
 });
 Q.addEventListener('input', filter);
 
+/* ===== نسخ رابط التطبيق نفسه (مثل amlaki.dahshansoft.com) ===== */
+function appLinkOf(card){
+  if (card.dataset.link) return new URL(card.dataset.link, location.href).href;
+  const links = [...card.querySelectorAll('.btns a[href]')];
+  const web = links.find(a => /افتح|جرّبه|دخول|Open|Try/.test(a.dataset.ar || a.textContent) && !/\.apk|\.mp4/.test(a.getAttribute('href')));
+  if (web) return new URL(web.getAttribute('href'), location.href).href;
+  const other = links.find(a => !/\.apk|\.mp4|youtu|wa\.me|^#/.test(a.getAttribute('href')));
+  if (other) return new URL(other.getAttribute('href'), location.href).href;
+  return new URL('/#' + card.id, location.origin).href;
+}
 document.getElementById('agrid').addEventListener('click', async event => {
   const button = event.target.closest('.share-app');
   if (!button) return;
-  const url = new URL('/#' + button.closest('.ac').id, location.origin);
+  const link = appLinkOf(button.closest('.ac'));
   const status = button.nextElementSibling;
+  const en = document.documentElement.lang === 'en';
+  const shortLink = link.replace(/^https?:\/\//, '').replace(/\/$/, '');
   try {
-    await navigator.clipboard.writeText(url.href);
-    status.textContent = document.documentElement.lang === 'en' ? 'Link copied' : 'تم نسخ الرابط';
+    await navigator.clipboard.writeText(link);
+    status.textContent = (en ? '✔ Link copied: ' : '✔ تم نسخ الرابط: ') + shortLink;
   } catch {
-    status.textContent = url.href;
+    status.textContent = link;
   }
+  clearTimeout(status._t); status._t = setTimeout(() => status.textContent = '', 5000);
 });
+
+/* عدد التطبيقات في الواجهة */
+document.getElementById('appCount').textContent = cards.length;
+
+/* الآيفون: إخفاء أزرار الأندرويد إذا كان للتطبيق زر آخر يعمل على الآيفون */
+if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+  cards.forEach(card => {
+    const btns = [...card.querySelectorAll('.btns a')];
+    const android = btns.filter(a => /\.apk/.test(a.getAttribute('href')) || a.classList.contains('b-play'));
+    if (android.length && android.length < btns.length) android.forEach(a => a.hidden = true);
+  });
+}
+
+/* الإدارة: اضغط على DAHSHAN SOFT أسفل الصفحة 5 مرات */
+(() => { let n = 0, t; document.getElementById('dsMark').addEventListener('click', () => {
+  n++; clearTimeout(t); t = setTimeout(() => n = 0, 2500);
+  if (n >= 5) location.href = '/admin/';
+}); })();
 
 /* أيقونات الأعلى وروابط #: تعرض البطاقة وتبرزها */
 function focusCard(id){
