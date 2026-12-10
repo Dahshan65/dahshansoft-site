@@ -10,6 +10,10 @@ const PBKDF2_ITERATIONS = 100000; // أقصى ما يسمح به Workers
 const MAX_PLAN_BYTES = 60000;
 const LOGIN_MAX_FAILURES = 8;
 const LOGIN_WINDOW_SECONDS = 15 * 60;
+const DAY = 86400;
+// القيم الافتراضية (يمكن تغييرها من متغيرات الـ Worker دون تعديل الكود)
+const DEFAULT_PRICE_TEXT = "4 دنانير شهريا أو 30 دينارا للسنة، بالدفع عبر CliQ";
+const DEFAULT_WHATSAPP = "962779221235";
 
 export default {
   async fetch(request, env) {
@@ -43,8 +47,14 @@ async function route(request, env, url) {
   }
 
   if (path === "/api/config" && method === "GET") {
-    return json({ ai: Boolean(env.ANTHROPIC_API_KEY) });
+    return json({
+      ai: Boolean(env.ANTHROPIC_API_KEY),
+      trialDays: trialDays(env),
+      price: env.PRICE_TEXT ?? DEFAULT_PRICE_TEXT,
+      whatsapp: env.WHATSAPP ?? DEFAULT_WHATSAPP,
+    });
   }
+  if (path.startsWith("/api/admin/")) return admin(request, env, path, method);
   if (path === "/api/register" && method === "POST") return register(request, env);
   if (path === "/api/login" && method === "POST") return login(request, env);
   if (path === "/api/logout" && method === "POST") return logout(request, env);
@@ -54,14 +64,14 @@ async function route(request, env, url) {
 
   if (path === "/api/me" && method === "GET") return json({ teacher: publicTeacher(teacher) });
   if (path === "/api/plans" && method === "GET") return listPlans(env, teacher);
-  if (path === "/api/plans" && method === "POST") return createPlan(request, env, teacher);
-  if (path === "/api/generate" && method === "POST") return generatePlan(request, env, teacher);
+  if (path === "/api/plans" && method === "POST") return requireActive(teacher) || createPlan(request, env, teacher);
+  if (path === "/api/generate" && method === "POST") return requireActive(teacher) || generatePlan(request, env, teacher);
 
   const match = path.match(/^\/api\/plans\/(\d+)$/);
   if (match) {
     const id = Number(match[1]);
     if (method === "GET") return getPlan(env, teacher, id);
-    if (method === "PUT") return updatePlan(request, env, teacher, id);
+    if (method === "PUT") return requireActive(teacher) || updatePlan(request, env, teacher, id);
     if (method === "DELETE") return deletePlan(env, teacher, id);
   }
   throw new HttpError(404, "غير موجود.");
@@ -84,11 +94,12 @@ async function register(request, env) {
 
   const salt = randomHex(16);
   const hash = await hashPassword(password, salt);
+  const trialEnds = Math.floor(Date.now() / 1000) + trialDays(env) * DAY;
   const result = await env.DB.prepare(
-    "INSERT INTO teachers (email, name, school, pass_hash, pass_salt) VALUES (?, ?, ?, ?, ?)"
-  ).bind(email, name, school, hash, salt).run();
+    "INSERT INTO teachers (email, name, school, pass_hash, pass_salt, trial_ends) VALUES (?, ?, ?, ?, ?, ?)"
+  ).bind(email, name, school, hash, salt, trialEnds).run();
   const teacherId = result.meta.last_row_id;
-  const teacher = { id: teacherId, email, name, school };
+  const teacher = { id: teacherId, email, name, school, trial_ends: trialEnds, paid_until: 0 };
   return withSession(env, teacherId, json({ teacher: publicTeacher(teacher) }, 201));
 }
 
@@ -146,13 +157,67 @@ async function currentTeacher(request, env) {
   if (!token || !/^[0-9a-f]{64}$/.test(token)) return null;
   const now = Math.floor(Date.now() / 1000);
   return env.DB.prepare(
-    `SELECT t.id, t.email, t.name, t.school FROM sessions s JOIN teachers t ON t.id = s.teacher_id
+    `SELECT t.id, t.email, t.name, t.school, t.trial_ends, t.paid_until FROM sessions s JOIN teachers t ON t.id = s.teacher_id
      WHERE s.token_hash = ? AND s.expires_at > ?`
   ).bind(await sha256(token), now).first();
 }
 
 function publicTeacher(t) {
-  return { id: t.id, name: t.name, email: t.email, school: t.school || "" };
+  return { id: t.id, name: t.name, email: t.email, school: t.school || "", access: accessOf(t) };
+}
+
+// ---------- الاشتراك: فترة تجريبية ثم تفعيل يدوي بعد الدفع ----------
+
+function trialDays(env) {
+  return Number(env.TRIAL_DAYS || 14);
+}
+
+function accessOf(t) {
+  const now = Math.floor(Date.now() / 1000);
+  const paid = Number(t.paid_until || 0);
+  const trial = Number(t.trial_ends || 0);
+  if (paid > now) return { status: "paid", until: paid };
+  if (trial > now) return { status: "trial", until: trial };
+  return { status: "expired", until: Math.max(paid, trial) };
+}
+
+function requireActive(teacher) {
+  if (accessOf(teacher).status !== "expired") return null;
+  return json({ error: "انتهت الفترة التجريبية. فعّل اشتراكك لتتمكن من إنشاء الخطط وتعديلها.", expired: true }, 402);
+}
+
+async function admin(request, env, path, method) {
+  const auth = request.headers.get("authorization") || "";
+  const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+  if (!env.ADMIN_TOKEN || !token || !timingSafeEqual(await sha256(token), await sha256(env.ADMIN_TOKEN))) {
+    throw new HttpError(401, "رمز الإدارة غير صحيح.");
+  }
+  if (path === "/api/admin/teachers" && method === "GET") {
+    const { results } = await env.DB.prepare(
+      `SELECT t.id, t.name, t.email, t.school, t.created_at, t.trial_ends, t.paid_until,
+              (SELECT COUNT(*) FROM plans p WHERE p.teacher_id = t.id) AS plans
+       FROM teachers t ORDER BY t.id DESC LIMIT 1000`
+    ).all();
+    return json({ teachers: results.map((t) => ({ ...t, access: accessOf(t) })) });
+  }
+  if (path === "/api/admin/activate" && method === "POST") {
+    const body = await readJson(request);
+    const id = Number(body.id);
+    const days = Math.round(Number(body.days));
+    if (!id || !(days > 0 && days <= 800)) throw new HttpError(400, "بيانات غير صحيحة.");
+    const now = Math.floor(Date.now() / 1000);
+    const result = await env.DB.prepare(
+      "UPDATE teachers SET paid_until = MAX(paid_until, ?) + ? WHERE id = ?"
+    ).bind(now, days * DAY, id).run();
+    if (!result.meta.changes) throw new HttpError(404, "المعلم غير موجود.");
+    return json({ ok: true });
+  }
+  if (path === "/api/admin/deactivate" && method === "POST") {
+    const body = await readJson(request);
+    await env.DB.prepare("UPDATE teachers SET paid_until = 0 WHERE id = ?").bind(Number(body.id)).run();
+    return json({ ok: true });
+  }
+  throw new HttpError(404, "غير موجود.");
 }
 
 // ---------- خطط الدروس ----------

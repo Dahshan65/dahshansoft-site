@@ -6,6 +6,8 @@ CREATE TABLE IF NOT EXISTS teachers (
   school TEXT NOT NULL DEFAULT '',
   pass_hash TEXT NOT NULL,
   pass_salt TEXT NOT NULL,
+  trial_ends INTEGER NOT NULL DEFAULT 0,  -- نهاية الفترة التجريبية (ثوان يونكس)
+  paid_until INTEGER NOT NULL DEFAULT 0,  -- نهاية الاشتراك المدفوع (يفعّله المدير)
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 

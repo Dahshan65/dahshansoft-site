@@ -20,9 +20,16 @@
   ],
   "vars": {
     // الحد اليومي لاستخدام المساعد الذكي لكل معلم
-    "AI_DAILY_LIMIT": "15"
+    "AI_DAILY_LIMIT": "15",
+    // مدة الفترة التجريبية بالأيام
+    "TRIAL_DAYS": "14",
+    // نص السعر الظاهر للمعلم (مثال: "10 دنانير للفصل الدراسي")، اتركه فارغا لإخفائه
+    "PRICE_TEXT": "4 دنانير شهريا أو 30 دينارا للسنة، بالدفع عبر CliQ",
+    // رقم واتساب لطلب الاشتراك (بدون +)
+    "WHATSAPP": "962779221235"
   }
   // ربط العنوان schools.zakerlee.com (يُفعَّل بعد موافقة صاحب الموقع):
   // "routes": [{ "pattern": "schools.zakerlee.com", "custom_domain": true }]
+  // رمز صفحة الإدارة /admin سرّي: npx wrangler secret put ADMIN_TOKEN
   // مفتاح المساعد الذكي سرّي ويُضاف بالأمر: npx wrangler secret put ANTHROPIC_API_KEY
 }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>إدارة ذاكرلي للمدارس</title>
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="stylesheet" href="/style.css?v=2">
+  <script src="/admin.js?v=1" defer></script>
+</head>
+<body>
+  <header class="top"><div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/icon.png" alt="" width="40" height="40"><span><strong>إدارة المعلمين</strong><small>ذاكرلي للمدارس</small></span></a>
+    <button id="logout" type="button" class="button ghost compact" hidden>خروج</button>
+  </div></header>
+  <main class="wrap">
+    <form id="token-form" class="card stack" style="max-width:420px">
+      <label>رمز الإدارة<input name="token" type="password" required dir="ltr" autocomplete="off"></label>
+      <button class="button" type="submit">دخول</button>
+      <p id="err" class="error" role="alert"></p>
+    </form>
+    <section id="panel" hidden>
+      <div class="list-head">
+        <h1>المعلمون</h1>
+        <p class="muted" id="summary"></p>
+      </div>
+      <input id="q" class="search" type="search" placeholder="ابحث بالاسم أو البريد أو المدرسة">
+      <div class="table-wrap"><table class="admin-table">
+        <thead><tr><th>المعلم</th><th>المدرسة</th><th>الخطط</th><th>الحالة</th><th>تفعيل بعد الدفع</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -21,7 +21,7 @@ import app from "../src/worker.js";
 import { ASSETS } from "./assets.js";
 function serve(request) {
   const path = new URL(request.url).pathname;
-  const a = ASSETS[path] || ASSETS["/index.html"];
+  const a = ASSETS[path] || ASSETS[path + ".html"] || ASSETS["/index.html"];
   const body = a.b64 ? Uint8Array.from(atob(a.b64), (c) => c.charCodeAt(0)) : a.text;
   const cache = a.type.startsWith("text/html") ? "no-cache" : "public, max-age=3600";
   return new Response(body, { headers: { "content-type": a.type, "cache-control": cache } });

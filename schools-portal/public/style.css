@@ -97,6 +97,9 @@ legend { font-weight: 800; font-size: 1.08rem; color: var(--navy); padding: 0 6p
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
 .print-sheet { display: none; }
+.access-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-radius: 12px; margin-bottom: 16px; background: #e8f5f3; border: 1px solid #b7e0da; }
+.access-banner.expired { background: #fff1f0; border-color: #f3c3bf; }
+.access-banner .button { margin-inline-start: auto; }
 
 @media (max-width: 760px) {
   .auth-grid { grid-template-columns: 1fr; }
@@ -136,3 +139,11 @@ legend { font-weight: 800; font-size: 1.08rem; color: var(--navy); padding: 0 6p
   .sign { display: flex; justify-content: space-between; margin-top: 10px; }
   .foot { text-align: center; font-size: 8pt; color: #666; margin-top: 6px; }
 }
+
+/* صفحة الإدارة */
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.admin-table th, .admin-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: middle; }
+.admin-table th { background: var(--bg); font-weight: 700; }
+.st-paid { color: var(--teal); font-weight: 700; }
+.st-expired { color: var(--danger); font-weight: 700; }

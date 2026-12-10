@@ -2,7 +2,7 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-const state = { teacher: null, ai: false, plans: [], plan: null, dirty: false };
+const state = { teacher: null, ai: false, plans: [], plan: null, dirty: false, config: {} };
 
 // ---------- اتصال بالخادم ----------
 async function api(path, options = {}) {
@@ -32,10 +32,44 @@ function toast(message) {
 
 function show(view) {
   $("#loading").hidden = true;
+  renderAccess(view);
   for (const v of $$(".view")) v.hidden = v.id !== `view-${view}`;
   $("#user-box").hidden = !state.teacher;
   if (state.teacher) $("#user-name").textContent = state.teacher.name;
   window.scrollTo(0, 0);
+}
+
+// ---------- الاشتراك ----------
+function renderAccess(view) {
+  const box = $("#access-banner");
+  const access = state.teacher && state.teacher.access;
+  if (!access || view === "auth" || access.status === "paid") { box.hidden = true; return; }
+  const days = Math.max(0, Math.ceil((access.until * 1000 - Date.now()) / 86400000));
+  const cfg = state.config;
+  const wa = cfg.whatsapp ? `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(
+    `السلام عليكم، أود الاشتراك في ذاكرلي للمدارس (تحضير الدروس).\nالاسم: ${state.teacher.name}\nالبريد: ${state.teacher.email}`)}` : "";
+  box.replaceChildren();
+  box.className = "access-banner no-print " + access.status;
+  const text = document.createElement("span");
+  if (access.status === "trial") {
+    text.textContent = days <= 1 ? "تنتهي فترتك التجريبية المجانية اليوم." : `أنت في الفترة التجريبية المجانية. متبقٍ ${days} يوما.`;
+  } else {
+    text.textContent = "انتهت الفترة التجريبية. يمكنك عرض خططك وطباعتها، ولإنشاء خطط جديدة أو تعديلها فعّل اشتراكك.";
+  }
+  box.append(text);
+  if (cfg.price) {
+    const price = document.createElement("b");
+    price.textContent = ` الاشتراك: ${cfg.price}.`;
+    box.append(price);
+  }
+  if (wa) {
+    const a = document.createElement("a");
+    a.className = "button compact " + (access.status === "expired" ? "" : "ghost");
+    a.href = wa; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "اشترك عبر واتساب";
+    box.append(a);
+  }
+  box.hidden = false;
 }
 
 // ---------- الدخول ----------
@@ -327,6 +361,7 @@ async function savePlan() {
     return true;
   } catch (err) {
     if (err.status === 401) { state.teacher = null; show("auth"); }
+    if (err.status === 402) await refreshMe();
     toast(err.message);
     return false;
   } finally {
@@ -486,11 +521,20 @@ function setupEditor() {
   window.addEventListener("beforeunload", (e) => { if (state.dirty) e.preventDefault(); });
 }
 
+async function refreshMe() {
+  try {
+    const me = await api("/api/me");
+    state.teacher = me.teacher;
+    renderAccess("editor");
+  } catch {}
+}
+
 async function start() {
   setupAuth();
   setupEditor();
   try {
     const config = await api("/api/config");
+    state.config = config;
     state.ai = config.ai;
   } catch {}
   $("#ai-box").hidden = !state.ai;
