@@ -220,10 +220,10 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
 @keyframes pcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.pc{animation:none}}
 
-.hero{position:relative;overflow:hidden;padding:24px 0 30px;color:#fff;background:linear-gradient(120deg,#062f27,#0f5c4d)}
+.hero{position:relative;overflow:hidden;padding:24px 0 30px;color:#fff;background:linear-gradient(120deg,#07142b,#17345a)}
 .hero .wrap{position:relative}
-.hero .pattern{position:absolute;inset:0;opacity:.6}
-.hero-mark{position:absolute;inset-inline-end:3%;top:50%;width:min(40vw,380px);height:auto;aspect-ratio:1;transform:translateY(-50%);opacity:.12;pointer-events:none}
+.hero .pattern{position:absolute;inset:0;opacity:.04;background-image:radial-gradient(circle,#fff 3px,transparent 4px),linear-gradient(90deg,transparent 47%,#fff 48% 51%,transparent 52%),linear-gradient(0deg,transparent 47%,#fff 48% 51%,transparent 52%);background-size:44px 44px;pointer-events:none}
+.hero-mark{position:absolute;inset-inline-end:5%;top:50%;transform:translateY(-50%);font:700 clamp(5rem,20vw,15rem)/1 monospace;opacity:.04;pointer-events:none;direction:ltr}
 .hero h1{font-family:var(--display);font-size:clamp(1.45rem,3vw,2.5rem);line-height:1.4;margin-bottom:16px}
 .featured{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .featured a{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #ffffff38;border-radius:16px;background:#ffffff12;line-height:1.35}
@@ -244,8 +244,11 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
 .pc .tr{font-size:.42rem;padding-inline:3px}
 .ac .desc{line-height:1.55}
 .ac .demo{margin:9px 0 0}
+.share-app{align-self:flex-start;background:none;border:0;color:var(--a2);font:700 .9rem var(--body);text-decoration:underline;cursor:pointer;padding:6px 0}
+.share-status{font-size:.85rem;color:var(--mut);overflow-wrap:anywhere}
 .demo[open] summary{margin-bottom:10px}
-.admin-link{display:inline-block;margin-top:12px;padding:4px 14px;border:1px solid #9fb8b06b;border-radius:8px;color:#e2f0eb}
+.footer-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:10px}
+.admin-link{display:inline-block;padding:4px 14px;border:1px solid #9fb8b06b;border-radius:8px;color:#e2f0eb}
 @media(max-width:640px){
   .hero{padding:16px 0 20px}
   .hero h1{margin-bottom:10px}
@@ -354,7 +357,7 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
 
 <section class="hero">
   <div class="pattern" aria-hidden="true"></div>
-  <svg class="hero-mark" aria-hidden="true"><use href="#emblem"/></svg>
+  <span class="hero-mark" aria-hidden="true">&lt;/&gt;</span>
   <div class="wrap">
     <h1 data-en="Arabic apps for work, learning and everyday life">تطبيقات عربية للعمل والتعلّم والحياة اليومية</h1>
     <nav class="featured" aria-label="التطبيقات المميزة">
@@ -594,14 +597,26 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
 <div id="vm" class="vm" hidden><div class="vbox"><button class="vx" aria-label="إغلاق">✕</button><div class="vfr"><iframe id="vif" title="فيديو الشرح" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div>
 
 <footer>© <span id="y"></span> <b>DAHSHAN SOFT</b>
-<div id="vstat" style="display:none;margin-top:8px;font-size:.92rem;opacity:.9">👥 <span id="vcount">0</span> <span data-en="visitors">زائر</span></div>
+<div class="footer-tools">
+  <div id="vstat" hidden><span data-en="Visitors">عدد الزوار</span> <span id="vcount">0</span></div>
+  <a class="admin-link" href="/admin/" data-en="Administration">الإدارة</a>
+</div>
 <div style="margin-top:12px;font-size:.9rem"><a href="privacy.html" style="color:#9fb8b0" data-en="Privacy policy">سياسة الخصوصية</a> · <a href="terms.html" style="color:#9fb8b0" data-en="Terms of use">شروط الاستخدام</a> · <a href="refund.html" style="color:#9fb8b0" data-en="Refund policy">سياسة الاسترجاع</a></div>
-<a class="admin-link" href="/admin/" data-en="Administration">الإدارة</a></footer>
+</footer>
+
+<template id="share-app">
+  <button type="button" class="share-app" data-en="Copy app link">نسخ رابط التطبيق</button>
+  <span class="share-status" role="status"></span>
+</template>
 
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 
 /* ===== العربية / English ===== */
+const cards = [...document.querySelectorAll('.ac')];
+const shareTemplate = document.getElementById('share-app');
+cards.forEach(card => card.append(shareTemplate.content.cloneNode(true)));
+
 const I18N = [...document.querySelectorAll('[data-en]')];
 I18N.forEach(el => el.dataset.ar = el.innerHTML);
 const Q = document.getElementById('q');
@@ -633,7 +648,6 @@ let saved = null; try { saved = localStorage.getItem('ds_lang'); } catch(e){}
 setLang(saved || 'ar');   // العربية هي الافتراضية دائمًا
 
 /* ===== التصنيفات والبحث ===== */
-const cards = [...document.querySelectorAll('.ac')];
 let cat = 'all';
 function filter(){
   const q = Q.value.trim().toLowerCase();
@@ -649,6 +663,19 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   cat = t.dataset.c; filter();
 });
 Q.addEventListener('input', filter);
+
+document.getElementById('agrid').addEventListener('click', async event => {
+  const button = event.target.closest('.share-app');
+  if (!button) return;
+  const url = new URL('/#' + button.closest('.ac').id, location.origin);
+  const status = button.nextElementSibling;
+  try {
+    await navigator.clipboard.writeText(url.href);
+    status.textContent = document.documentElement.lang === 'en' ? 'Link copied' : 'تم نسخ الرابط';
+  } catch {
+    status.textContent = url.href;
+  }
+});
 
 /* أيقونات الأعلى وروابط #: تعرض البطاقة وتبرزها */
 function focusCard(id){
@@ -691,7 +718,7 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !VM.hidd
   if(typeof d.visits==='number' && Number.isFinite(d.visits)){
     try{localStorage.setItem('ds_seen','1')}catch(e){}
     document.getElementById('vcount').textContent=d.visits.toLocaleString('en-US');
-    document.getElementById('vstat').style.display='';
+    document.getElementById('vstat').hidden=false;
   }
 }catch(e){}})();
 </script>
