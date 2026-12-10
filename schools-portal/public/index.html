@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ذاكرلي للمدارس | تحضير الدروس للمعلمين</title>
+  <meta name="description" content="بوابة ذاكرلي للمدارس: حضّر خطة درسك وفق النموذج المعتمد في المدارس (النتاجات، الاستراتيجيات، التقويم، الإجراءات والزمن)، واحفظها واطبعها.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/style.css?v=3">
+  <script src="/app.js?v=3" defer></script>
+</head>
+<body>
+  <header class="top no-print">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="ذاكرلي للمدارس">
+        <img src="/icon.png" alt="" width="40" height="40">
+        <span><strong>ذاكرلي للمدارس</strong><small>تحضير الدروس للمعلمين</small></span>
+      </a>
+      <div id="user-box" class="user-box" hidden>
+        <span id="user-name"></span>
+        <button id="logout" type="button" class="button ghost compact">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div id="access-banner" class="access-banner no-print" hidden></div>
+    <p id="loading" class="muted center">جار التحميل…</p>
+
+    <!-- الدخول والتسجيل -->
+    <section id="view-auth" class="view" hidden>
+      <div class="auth-grid">
+        <div class="pitch">
+          <h1>حضّر درسك في دقائق، <span class="accent">بالنموذج المعتمد</span></h1>
+          <ul class="ticks">
+            <li>نموذج خطة الدرس كما في المدارس: النتاجات، المواد والأدوات، الاستراتيجيات، التقويم وأدواته، الإجراءات والزمن.</li>
+            <li>جدول متابعة التنفيذ والتأمل الذاتي في الصفحة نفسها.</li>
+            <li id="pitch-ai" hidden>مساعد ذكي يقترح مسودة كاملة تعدّلها كما تريد.</li>
+            <li>احفظ خططك، وانسخ خطة قديمة لشعبة أخرى، واطبعها على ورق A4.</li>
+            <li id="pitch-trial"><b>جرّبها مجانا لمدة أسبوعين</b>، دون أي بيانات دفع.</li>
+          </ul>
+        </div>
+        <div class="card auth-card">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-tab="login" role="tab">تسجيل الدخول</button>
+            <button type="button" class="tab" data-tab="register" role="tab">حساب جديد</button>
+          </div>
+          <form id="login-form" class="stack">
+            <label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" required dir="ltr"></label>
+            <label>كلمة المرور<input name="password" type="password" autocomplete="current-password" required minlength="8" dir="ltr"></label>
+            <button class="button" type="submit">دخول</button>
+          </form>
+          <form id="register-form" class="stack" hidden>
+            <label>الاسم الكامل<input name="name" autocomplete="name" required minlength="2"></label>
+            <label>اسم المدرسة<input name="school" autocomplete="organization" placeholder="اختياري"></label>
+            <label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" required dir="ltr"></label>
+            <label>كلمة المرور (8 أحرف على الأقل)<input name="password" type="password" autocomplete="new-password" required minlength="8" dir="ltr"></label>
+            <button class="button" type="submit">إنشاء الحساب</button>
+          </form>
+          <p id="auth-error" class="error" role="alert"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- قائمة الخطط -->
+    <section id="view-list" class="view" hidden>
+      <div class="list-head">
+        <div>
+          <h1>خطط دروسي</h1>
+          <p class="muted" id="school-line"></p>
+        </div>
+        <button id="new-plan" class="button" type="button">+ خطة درس جديدة</button>
+      </div>
+      <input id="search" class="search" type="search" placeholder="ابحث بعنوان الدرس أو المبحث أو الصف">
+      <div id="plans" class="plans"></div>
+      <p id="empty" class="empty" hidden>لا توجد خطط بعد. اضغط «خطة درس جديدة» للبدء.</p>
+    </section>
+
+    <!-- محرر الخطة -->
+    <section id="view-editor" class="view" hidden>
+      <div class="editor-bar no-print">
+        <button id="back" type="button" class="button ghost">→ رجوع</button>
+        <span id="save-state" class="muted"></span>
+        <div class="bar-actions">
+          <button id="duplicate" type="button" class="button ghost">نسخ الخطة</button>
+          <button id="delete" type="button" class="button ghost danger">حذف</button>
+          <button id="print" type="button" class="button ghost">طباعة</button>
+          <button id="save" type="button" class="button">حفظ</button>
+        </div>
+      </div>
+
+      <form id="plan-form" class="plan no-print" autocomplete="off">
+        <fieldset class="card">
+          <legend>بيانات الدرس</legend>
+          <div class="grid">
+            <label>المبحث<input name="subject" list="subjects" required></label>
+            <label>الصف<input name="grade" list="grades" required></label>
+            <label>الشعبة<input name="section"></label>
+            <label>عنوان الوحدة<input name="unit"></label>
+            <label class="wide">عنوان الدرس<input name="lesson" required></label>
+            <label>الصفحات<input name="pages"></label>
+            <label>عدد الحصص<input name="periods" inputmode="numeric" value="1"></label>
+            <label>الفترة الزمنية من<input name="dateFrom" type="date"></label>
+            <label>إلى<input name="dateTo" type="date"></label>
+          </div>
+          <div id="ai-box" class="ai-box" hidden>
+            <p class="ai-title"><b>✨ المساعد الذكي:</b> اكتب المبحث والصف وعنوان الدرس، وأضف صفحات الكتاب ليبني الخطة على محتواها.</p>
+            <label class="ai-files">صور صفحات الكتاب أو ملف PDF (اختياري، حتى 4)
+              <input id="ai-files" type="file" accept="image/*,application/pdf" multiple>
+            </label>
+            <div id="ai-file-list" class="file-list"></div>
+            <details class="ai-more">
+              <summary>أو الصق نص الدرس، وأضف ملاحظاتك</summary>
+              <label>نص الدرس (اختياري)<textarea name="aiLessonText" rows="4" placeholder="الصق هنا نص الدرس من الكتاب"></textarea></label>
+              <label>ملاحظات للمساعد (اختياري)<input name="aiNotes" placeholder="مثال: الطلبة ضعاف في الكسور، أريد نشاطا جماعيا"></label>
+            </details>
+            <button id="ai-generate" type="button" class="button gold">✨ اقترح خطة كاملة</button>
+            <p class="muted small">يملأ المساعد الحقول أدناه بمسودة. راجعها وعدّلها قبل الحفظ.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>التعلم القبلي والتكامل</legend>
+          <label>التعلم القبلي<textarea name="priorLearning" rows="2"></textarea></label>
+          <div class="grid two">
+            <label>التكامل الأفقي<textarea name="horizontalIntegration" rows="2"></textarea></label>
+            <label>التكامل الرأسي<textarea name="verticalIntegration" rows="2"></textarea></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>النتاجات الخاصة</legend>
+          <p class="muted small">ابدأ كل نتاج بفعل قابل للقياس: يتعرّف، يوضّح، يحلّ، يقارن، يستنتج…</p>
+          <div class="list-field" data-list="outcomes" data-placeholder="أن يُعرّف الطالب…"></div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>المواد والأدوات ومصادر التعلم</legend>
+          <div class="list-field" data-list="materials" data-placeholder="الكتاب المدرسي"></div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>استراتيجيات التدريس</legend>
+          <div class="chips" data-chips="strategies">
+            <button type="button">التدريس المباشر</button>
+            <button type="button">أسئلة وأجوبة</button>
+            <button type="button">العرض التوضيحي</button>
+            <button type="button">حل المشكلات والاستقصاء</button>
+            <button type="button">التعلم في مجموعات</button>
+            <button type="button">التعلم من خلال النشاط</button>
+            <button type="button">التفكير الناقد</button>
+            <button type="button">العصف الذهني</button>
+          </div>
+          <div class="list-field" data-list="strategies" data-placeholder="استراتيجية أخرى"></div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>التقويم</legend>
+          <div class="grid two">
+            <label>استراتيجية التقويم<input name="assessment.strategy" list="assess-strategies"></label>
+            <label>أداة التقويم<input name="assessment.tool" list="assess-tools"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>التنفيذ: الإجراءات والزمن</legend>
+          <div class="proc-head"><span>المرحلة</span><span>الإجراءات</span><span>الزمن</span><span></span></div>
+          <div id="procedures"></div>
+          <button type="button" id="add-proc" class="button ghost compact">+ إضافة خطوة</button>
+          <p class="muted small" id="time-total"></p>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>مراعاة الفروق الفردية والواجب</legend>
+          <label>أنشطة علاجية وإثرائية<textarea name="differentiation" rows="3"></textarea></label>
+          <label>الواجب البيتي<textarea name="homework" rows="2"></textarea></label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>التأمل الذاتي (بعد تنفيذ الدرس)</legend>
+          <label>أشعر بالرضا عن<textarea name="reflection.satisfied" rows="2"></textarea></label>
+          <label>تحديات واجهتني<textarea name="reflection.challenges" rows="2"></textarea></label>
+          <label>اقتراحات للتحسين<textarea name="reflection.improvements" rows="2"></textarea></label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>جدول متابعة التنفيذ</legend>
+          <div class="follow-head"><span>اليوم والتاريخ</span><span>الشعبة</span><span>الحصة</span><span>النتاجات المتحققة</span><span>الواجب البيتي</span><span></span></div>
+          <div id="followup"></div>
+          <button type="button" id="add-follow" class="button ghost compact">+ إضافة صف</button>
+        </fieldset>
+      </form>
+
+      <!-- نسخة الطباعة -->
+      <div id="print-sheet" class="print-sheet"></div>
+    </section>
+  </main>
+
+  <datalist id="subjects">
+    <option>اللغة العربية</option><option>الرياضيات</option><option>العلوم</option><option>اللغة الإنجليزية</option>
+    <option>التربية الإسلامية</option><option>الدراسات الاجتماعية</option><option>التاريخ</option><option>الجغرافيا</option>
+    <option>الفيزياء</option><option>الكيمياء</option><option>علوم الأرض</option><option>الأحياء</option>
+    <option>التربية الوطنية</option><option>الحاسوب</option><option>التربية المهنية</option><option>التربية الفنية</option>
+  </datalist>
+  <datalist id="grades">
+    <option>الأول</option><option>الثاني</option><option>الثالث</option><option>الرابع</option><option>الخامس</option>
+    <option>السادس</option><option>السابع</option><option>الثامن</option><option>التاسع</option><option>العاشر</option>
+    <option>الحادي عشر</option><option>الثاني عشر</option>
+  </datalist>
+  <datalist id="assess-strategies">
+    <option>التقويم المعتمد على الأداء</option><option>الورقة والقلم</option><option>الملاحظة</option>
+    <option>التواصل</option><option>مراجعة الذات</option>
+  </datalist>
+  <datalist id="assess-tools">
+    <option>قائمة الرصد (الشطب)</option><option>سلم التقدير</option><option>سلم التقدير اللفظي</option>
+    <option>سجل وصف سير التعلم</option><option>السجل القصصي</option>
+  </datalist>
+  <datalist id="phases">
+    <option>التهيئة</option><option>العرض</option><option>التقويم</option><option>الغلق</option>
+  </datalist>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
