@@ -40,6 +40,15 @@ h1{font-size:22px}
   <p id="pwErr" style="color:#c0392b;font-size:13.5px;margin-top:8px;min-height:1em"></p>
 </section>
 <div id="panel"></div>
+<template id="activation-links">
+  <section class="app">
+    <h2>إدارة الاشتراكات</h2>
+    <div class="links">
+      <a href="../cma/admin.html" target="_blank" rel="noopener">CMA بالعربي</a>
+      <a href="https://zakerlee-schools.greateft16.chatgpt.site/?view=subscriptions" target="_blank" rel="noopener">ذاكرلي للمدارس</a>
+    </div>
+  </section>
+</template>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -51,7 +60,10 @@ const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function openWith(k){
   const key=await crypto.subtle.importKey('raw',d64(k),{name:'AES-GCM'},false,['decrypt']);
   const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(ENC.i)},key,d64(ENC.c))));
-  document.getElementById('panel').innerHTML=d.sections; AMLAKI=d.amlaki;
+  const panel=document.getElementById('panel');
+  panel.innerHTML=d.sections;
+  panel.append(document.getElementById('activation-links').content.cloneNode(true));
+  AMLAKI=d.amlaki;
   document.getElementById('lock').remove();
 }
 async function unlock(){
