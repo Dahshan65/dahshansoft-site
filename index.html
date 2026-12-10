@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dahshan Soft | حلول برمجية عربية – Software Solutions</title>
 <meta name="description" content="تطبيقات عربية من الأردن للطلاب والمدارس والأعمال: ذاكرلي للدراسة بالذكاء الاصطناعي، CMA بالعربي، أملاكي لإدارة العقارات، ومسابقات مجانية.">
-<meta name="theme-color" content="#0f5c4d">
+<meta name="theme-color" content="#0a0e1a">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://dahshansoft.com/og-image.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 
 :root{
@@ -277,13 +277,159 @@ html[lang=en] .feat .go{direction:ltr}
 @keyframes pcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.pc{animation:none}}
 
+/* ===== التصميم الداكن الفاخر (2026-12) ===== */
+:root{--bg:#0a0e1a;--card:#111a2e;--line:#1f2a44;--ink:#e9ecf5;--mut:#a3aec8;--gold2:#e8cf8f;
+  --body:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;--display:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif}
+html[lang=en]{--body:'Inter','IBM Plex Sans Arabic',system-ui,sans-serif;--display:'Inter','IBM Plex Sans Arabic',system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px}
+::selection{background:#e8cf8f;color:#0a0e1a}
+header{background:rgba(10,14,26,.86);border-bottom:1px solid #18213a}
+.nav{height:68px}
+.logo .emblem{width:40px;height:40px;filter:none}
+.logo .en{font-family:'Inter',sans-serif;color:#fff;font-size:1.15rem;letter-spacing:.5px;text-transform:uppercase}
+.logo .en i{color:var(--gold2)}
+.logo .tg{color:#8f9bb8;font-weight:500}
+.links{color:#a9b3cc;font-weight:500}
+.links a:hover{color:#fff}
+.lang{background:transparent;border-color:#2a3656}
+.lang button{color:#a9b3cc}
+.lang button.on{background:var(--gold2);color:#0a0e1a}
+.nav .b-w{background:transparent;color:var(--gold2);border:1px solid var(--gold2);box-shadow:none;border-radius:999px}
+.btn{border-radius:999px;font-family:var(--body)}
+.b-gold{background:var(--gold2);color:#0a0e1a;box-shadow:none}
+.b-gold:hover{background:#f3dea6}
+.b-ghost{background:transparent;color:#fff;border:1px solid #2d3a5c}
+.b-ghost:hover{border-color:#e8cf8f}
+.b-w{box-shadow:none}
+
+.hero{background:none;color:#fff;padding:76px 0 52px;text-align:center;overflow:visible}
+.hero .wrap{display:block;max-width:880px}
+.hero .badge{display:inline-flex;gap:6px;align-items:center;font-size:.85rem;font-weight:600;color:var(--gold2);border:1px solid #3a3420;padding:5px 16px;border-radius:999px}
+.hero .badge b{font-family:'Inter',sans-serif}
+.hero h1{font-family:var(--display);font-size:clamp(2.2rem,5.4vw,3.6rem);line-height:1.25;margin:22px 0 16px;letter-spacing:-.01em}
+html[lang=en] .hero h1{line-height:1.15}
+.hero h1 span{color:var(--gold2)}
+.hero p{color:#a9b3cc;opacity:1;font-size:1.15rem;margin:0 auto 30px;max-width:620px}
+.hero .cta{justify-content:center}
+
+section{padding:64px 0}
+.bento-s{padding:8px 0 40px}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{background:#111a2e;border:1px solid #1f2a44;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px;color:var(--ink);transition:border-color .25s,transform .25s}
+.tile:hover{border-color:#3a4a70;transform:translateY(-3px)}
+.tile.big{grid-row:span 2;padding:34px}
+.tile img{width:52px;height:52px;border-radius:13px}
+.tile.big img{width:72px;height:72px;border-radius:18px}
+.tile .tk{font-size:.82rem;font-weight:600;color:var(--gold2)}
+.tile b{font-size:1.4rem;color:#fff;line-height:1.3}
+.tile.big b{font-size:2.1rem}
+.tile .td{color:#a9b3cc;font-size:.98rem;line-height:1.8}
+.tile.big .td{font-size:1.05rem;max-width:560px}
+.tile img.shot{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-top:auto;border:1px solid #1f2a44}
+
+#apps{padding-top:32px}
+.sec-h{margin-bottom:18px}
+.sec-h h2{font-size:clamp(1.6rem,3vw,2rem);color:#fff;font-weight:700}
+.bar{background:rgba(10,14,26,.94);top:68px;padding:10px 0}
+.tabs{background:#111a2e;border:1px solid #1f2a44;border-radius:999px;padding:5px;gap:4px}
+.tab{background:transparent;border:0;color:#a9b3cc;font-weight:600;font-size:.92rem;padding:7px 16px;border-radius:999px}
+.tab:hover{color:#fff}
+.tab.on{background:var(--gold2);color:#0a0e1a;box-shadow:none}
+.search{background:#111a2e;border:1px solid #1f2a44;border-radius:999px;color:#8f9bb8}
+.search input{color:#fff}
+.search:focus-within{border-color:#e8cf8f}
+
+.agrid{gap:14px}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:none}
+.ac:before{display:none}
+.ac:hover{transform:none;border-color:#3a4a70;box-shadow:none}
+.ac.hl{box-shadow:0 0 0 2px var(--gold2)}
+.ah{gap:12px;margin-bottom:8px}
+.ah .ai{width:52px;height:52px;flex:0 0 52px;border-radius:13px;box-shadow:none}
+.ah h3{font-family:var(--display);font-size:1.15rem;color:#fff;line-height:1.35}
+.ah small{color:#8f9bb8;font-size:.85rem}
+.ac .desc{color:#b6bfd4;font-size:.92rem;line-height:1.75;-webkit-line-clamp:3;margin-bottom:10px}
+.ac .pill{background:rgba(232,207,143,.1);color:var(--gold2)}
+.pf{background:#18223a;color:#a9b3cc}
+.more{border-top-color:var(--line)}
+.more summary{color:var(--gold2)}
+.list li:before{background:rgba(232,207,143,.12);color:var(--gold2)}
+.note{color:#8f9bb8}
+.ac .btn{min-height:42px;font-size:.88rem;padding:0 14px}
+.b-oa{color:#e9ecf5;border:1px solid #2d3a5c}
+.b-oa:hover{border-color:#e8cf8f}
+.ac p a,#cmaVidSw{color:var(--gold2)!important}
+.xd{margin:0 0 12px;border-top:1px solid var(--line);padding-top:10px}
+.xd>summary{cursor:pointer;list-style:none;color:var(--gold2);font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:6px}
+.xd>summary::-webkit-details-marker{display:none}
+.xd>summary:after{content:"▾";transition:transform .2s}
+.xd[open]>summary:after{transform:rotate(180deg)}
+.xd[open]>summary{margin-bottom:10px}
+.share{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.sh{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;border-radius:999px;border:1px solid #2a3656;background:transparent;color:#d0d6e6;font-family:var(--body);font-size:.85rem;font-weight:600;cursor:pointer;transition:border-color .2s,color .2s}
+.sh svg{width:16px;height:16px;flex:none}
+.sh.wa{color:#5fd08a}
+.sh:hover{border-color:#e8cf8f;color:#fff}
+.sh.done{border-color:#5fd08a;color:#5fd08a}
+.empty{color:#8f9bb8}
+
+.why{background:#0d1324;border-top:1px solid #18213a;border-bottom:1px solid #18213a}
+.why .pattern,.contact .pattern{display:none}
+.sec-t h2{font-family:var(--display);color:#fff;font-size:clamp(1.6rem,3vw,2rem)}
+.sec-t .kick{color:var(--gold2)}
+.divider{display:none}
+.card{background:var(--card);border-color:var(--line);border-radius:20px}
+.card:hover{box-shadow:none;border-color:#3a4a70}
+.card .ic{background:#18223a;border-color:#3a3420}
+.card h4{font-family:var(--display);color:#fff;font-size:1.15rem}
+.card p{color:#a3aec8}
+.contact{background:none;padding:64px 0}
+.contact .wrap{border:1px solid #3a3420;border-radius:28px;background:#111a2e;padding:48px 28px}
+.contact h2{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.1rem)}
+.contact p{color:#a9b3cc;opacity:1}
+footer{background:#0a0e1a;border-top:1px solid #18213a;color:#77819c}
+footer b{font-family:'Inter',sans-serif;color:var(--gold2)}
+footer a{color:#8f9bb8!important}
+
+@media(max-width:900px){
+  .bento{grid-template-columns:1fr 1fr}
+  .tile.big{grid-column:1/-1;grid-row:auto}
+  .bar{top:68px}
+  .hero{padding:52px 0 36px}
+}
+@media(max-width:640px){
+  .bento{grid-template-columns:1fr 1fr;gap:10px}
+  .tile,.tile.big{padding:18px}
+  .tile b{font-size:1.1rem}
+  .tile .td{font-size:.86rem;line-height:1.65}
+  .tile .tk{font-size:.75rem}
+  .logo .en{white-space:nowrap;font-size:1rem}
+  .logo .tg{font-size:.68rem}
+  .tile.big b{font-size:1.7rem}
+  .tabs{border-radius:16px;max-width:100%}
+  .hero p{font-size:1.02rem}
+}
+
+.agrid{align-items:stretch}
+.ac .xd{margin-top:auto}
+.ac .xd~.btns{margin-top:0}
+.tile .th{display:flex;align-items:center;gap:12px}
+.tile .th>span{display:flex;flex-direction:column;gap:2px}
+.tile .th b{font-size:1.35rem}
+.tile .td{flex:1}
+.tile img.shot,.tile .shot{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;border:1px solid #1f2a44;margin-top:4px;background:#18223a}
+.tile .shot.ph{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1a3a7a,#111a2e 70%)}
+.tile .shot.ph img{width:96px;height:96px;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.tile .go{color:var(--gold2);font-weight:600;font-size:.92rem}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.bento .tile:first-child{grid-column:1/-1}}
+@media(max-width:640px){.bento{grid-template-columns:1fr}.bento .tile:first-child{grid-column:auto}.tile .shot{aspect-ratio:16/9}}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="emG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a7c69"/><stop offset="1" stop-color="#062f27"/></linearGradient>
+    <linearGradient id="emG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3d78"/><stop offset="1" stop-color="#0b1230"/></linearGradient>
     <linearGradient id="emGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dea6"/><stop offset=".5" stop-color="#e8cf8f"/><stop offset="1" stop-color="#c9a24a"/></linearGradient>
     <symbol id="emblem" viewBox="0 0 100 100">
       <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#emG)"/>
@@ -292,7 +438,7 @@ html[lang=en] .feat .go{direction:ltr}
         <rect x="26" y="26" width="48" height="48"/>
         <rect x="26" y="26" width="48" height="48" transform="rotate(45 50 50)"/>
       </g>
-      <circle cx="50" cy="50" r="17.5" fill="#0b4a3e" stroke="url(#emGold)" stroke-width="1.2"/>
+      <circle cx="50" cy="50" r="17.5" fill="#121c44" stroke="url(#emGold)" stroke-width="1.2"/>
       <text x="50" y="56.5" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-weight="700" font-size="17" fill="url(#emGold)" letter-spacing=".5">DS</text>
     </symbol>
     <!-- أيقونات التطبيقات الصغيرة -->
@@ -364,9 +510,10 @@ html[lang=en] .feat .go{direction:ltr}
     <div class="nm"><span class="en">Dahshan <i>Soft</i></span><span class="tg" data-en="Software Solutions">حلول برمجية عربية</span></div>
   </a>
   <nav class="links">
-    <a href="#apps" data-en="Our Apps">تطبيقاتنا</a>
-    <a href="#why" data-en="Why Us">لماذا نحن</a>
-    <a href="#contact" data-en="Contact">تواصل معنا</a>
+    <a href="#products" data-en="Products">المنتجات</a>
+    <a href="#apps" data-en="All apps">التطبيقات</a>
+    <a href="#why" data-en="Features">المزايا</a>
+    <a href="#contact" data-en="Contact">تواصل</a>
   </nav>
   <div class="navend">
     <div class="lang"><button id="lAr" onclick="setLang('ar')">ع</button><button id="lEn" onclick="setLang('en')">EN</button></div>
@@ -375,43 +522,40 @@ html[lang=en] .feat .go{direction:ltr}
 </div></header>
 
 <section class="hero">
-  <div class="pattern"></div>
   <div class="wrap">
-    <div class="htxt">
-      <div class="kicker" data-en="Arabic apps, made in Jordan">تطبيقات عربية من الأردن</div>
-      <h1 data-en="Simple <span>Arabic</span> apps<br>for your work and learning">حلول برمجية <span>سهلة</span><br>تخدم عملك وتعليمك</h1>
-      <p data-en="We build simple, clear apps with large buttons and proper Arabic. They run on Android, iPhone and the web, even without internet.">نصمّم تطبيقات بسيطة وواضحة، بأزرار كبيرة ولغة عربية سليمة، تعمل على الأندرويد والآيفون والمتصفح، وحتى بدون إنترنت.</p>
-      <div class="stats">
-        <div><b id="appCount">17</b><span data-en="apps">تطبيقاً</span></div>
-        <div><b>3</b><span data-en="platforms">منصّات</span></div>
-        <div><b>📶</b><span data-en="work offline">تعمل دون إنترنت</span></div>
-      </div>
-    </div>
-    <div class="seal">
-      <div class="r1"></div><div class="r2"></div>
-      <div class="core">
-        <svg class="emblem"><use href="#emblem"/></svg>
-        <div class="cal" data-en="Software Solutions">حلول برمجية</div>
-        <div class="lat">DAHSHAN SOFT</div>
-      </div>
-    </div>
-    <nav class="dock" aria-label="تطبيقاتنا"><a href="#zakerli"><img class="di" src="./zakerli-icon-128.png" alt="" loading="lazy"><span data-en="Zakerlee">ذاكرلي</span></a><a href="#zakerlee-schools"><img class="di" src="./zakerli-icon-128.png" alt="" loading="lazy"><span data-en="Zakerlee Schools">ذاكرلي للمدارس</span></a><a href="#cma"><img class="di" src="cma/icon.png" alt="" loading="lazy"><span data-en="CMA in Arabic">CMA بالعربي</span></a><a href="#chem11"><img class="di" src="https://chemistry.dahshansoft.com/icon.png" alt="" loading="lazy"><span data-en="Chemistry 11">الكيمياء 11</span></a><a href="#history11"><img class="di" src="./history11/icon.png" alt="" loading="lazy"><span data-en="Jordan History 11">تاريخ الأردن 11</span></a><a href="#eng11"><svg class="di" aria-hidden="true"><use href="#i-eng11"/></svg><span data-en="English 11">English 11</span></a><a href="#abni"><img class="di" src="abni/logo.png" alt="" loading="lazy"><span data-en="Abni Lughati">أبني لغتي</span></a><a href="#threshold"><svg class="di" aria-hidden="true"><use href="#i-threshold"/></svg><span data-en="Threshold">على أعتاب التوفل</span></a><a href="#voicelab"><img class="di" src="voicelab/icon.png" alt="" loading="lazy"><span>VoiceLab</span></a><a href="#amlaki"><img class="di" src="amlak-icon.png" alt="" loading="lazy"><span data-en="Amlaki">أملاكي</span></a><a href="#teachers"><svg class="di" aria-hidden="true"><use href="#i-teachers"/></svg><span data-en="Teacher Competency Test">اختبار كفاءة المعلمين</span></a><a href="#prophets"><svg class="di" aria-hidden="true"><use href="#i-prophets"/></svg><span data-en="Prophets Quiz">مسابقة الأنبياء والرسل</span></a><a href="#grammar"><svg class="di" aria-hidden="true"><use href="#i-grammar"/></svg><span data-en="Arabic Grammar Quiz">مسابقة قواعد اللغة العربية</span></a><a href="#radio"><svg class="di" aria-hidden="true"><use href="#i-radio"/></svg><span data-en="Radio Stations">محطات إذاعية</span></a><a href="#tammenna"><img class="di" src="tammenna/icon.png" alt="" loading="lazy"><span data-en="Tammenna">طمّنّا</span></a></nav>
+    <div class="badge"><b id="appCount">17</b> <span data-en="apps · Android · iPhone · Web">تطبيقاً · أندرويد · آيفون · ويب</span></div>
+    <h1 data-en="Arabic apps<br><span>built to world-class standards</span>">تطبيقات عربية<br><span>بمعايير عالمية</span></h1>
+    <p data-en="Independent developer between Jordan and Turkey, building simple apps for learning, property management and family safety.">مطوّر مستقل بين الأردن وتركيا، أصمّم تطبيقات بسيطة للدراسة وإدارة الأملاك والاطمئنان على العائلة.</p>
+    <div class="cta"><a class="btn b-gold" href="#products" data-en="Explore our products">استكشف المنتجات</a><a class="btn b-ghost" href="#contact" data-en="Get in touch">تواصل معي</a></div>
   </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,40 C360,90 1080,-10 1440,40 L1440,70 L0,70 Z" fill="#faf8f3"/></svg>
 </section>
 
-<!-- ===== الجديد ===== -->
-<div class="wrap"><a class="feat rv" href="#zakerli" style="--a:#1E3A8A">
-  <img src="./zakerli-icon-128.png" alt="">
-  <div><span class="new" data-en="New">جديد</span><b data-en="Zakerlee — study with AI, from school to university">ذاكرلي — ادرس بالذكاء الاصطناعي من المدرسة إلى الجامعة</b>
-  <small data-en="Snap a page or upload a PDF and get a detailed explanation, questions, flashcards and a mind map in a minute. 3 free lessons.">صوّر صفحة أو ارفع ملف PDF فتحصل خلال دقيقة على شرح تفصيلي وأسئلة وبطاقات حفظ وخريطة ذهنية. 3 دروس مجانية.</small></div>
-  <span class="go" data-en="Details ←">التفاصيل ←</span>
-</a></div>
+<!-- ===== المنتجات الرئيسية ===== -->
+<section id="products" class="bento-s"><div class="wrap bento">
+  <a class="tile rv" href="#amlaki">
+    <span class="th"><img src="amlak-icon.png" alt="" width="52" height="52"><span><b data-en="Amlaki">أملاكي</b><span class="tk" data-en="Property &amp; rent management">إدارة العقارات والإيجارات</span></span></span>
+    <span class="td" data-en="All your apartments, shops, tenants and rent payments in one place, protected by password and fingerprint. On Google Play.">كل شققك ومحلاتك ومستأجريك ودفعات الإيجار في مكان واحد، محمية بكلمة سر وبصمة. متوفر على Google Play.</span>
+    <img class="shot" src="amlaki-screen.png" alt="" loading="lazy">
+    <span class="go" data-en="Details →">التفاصيل ←</span>
+  </a>
+  <a class="tile rv" href="#zakerli">
+    <span class="th"><img src="./zakerli-icon-128.png" alt="" width="52" height="52"><span><b data-en="Zakerlee">ذاكرلي</b><span class="tk" data-en="Study with AI">ادرس بالذكاء الاصطناعي</span></span></span>
+    <span class="td" data-en="Snap a page or upload a PDF and get an explanation, questions, flashcards and a mind map in a minute. 3 free lessons.">صوّر صفحة أو ارفع ملف PDF فتحصل خلال دقيقة على شرح وأسئلة وبطاقات حفظ وخريطة ذهنية. 3 دروس مجانية.</span>
+    <img class="shot" src="./zakerli-poster.jpg" alt="" loading="lazy">
+    <span class="go" data-en="Details →">التفاصيل ←</span>
+  </a>
+  <a class="tile rv" href="#tammenna">
+    <span class="th"><img src="tammenna/icon.png" alt="" width="52" height="52"><span><b data-en="Tammenna">طمّنّا</b><span class="tk" data-en="Family location">موقع العائلة</span></span></span>
+    <span class="td" data-en="Check on your family members any time: share location, safe-arrival alerts and an emergency button.">اطمئن على أفراد عائلتك في أي وقت: مشاركة الموقع، وتنبيه الوصول بالسلامة، وزر طوارئ.</span>
+    <span class="shot ph"><img src="tammenna/icon.png" alt="" loading="lazy"></span>
+    <span class="go" data-en="Details →">التفاصيل ←</span>
+  </a>
+</div></section>
 
 <section id="apps"><div class="wrap">
-  <div class="sec-t rv"><span class="kick" data-en="Our products">منتجاتنا</span><h2 data-en="Our Apps">تطبيقاتنا</h2><div class="divider"></div><p data-en="Practical solutions designed to be easy for everyone">حلول عملية صُمّمت لتكون سهلة على الجميع</p></div>
+  <div class="sec-h"><h2 data-en="All apps">كل التطبيقات</h2></div>
   <div class="bar">
-    <div class="tabs" role="tablist"><button class="tab on" data-c="all" data-en="All">الكل</button><button class="tab" data-c="edu" data-en="🎓 Education">🎓 تعليمية</button><button class="tab" data-c="biz" data-en="💼 Business &amp; schools">💼 للأعمال والمدارس</button><button class="tab" data-c="quiz" data-en="🏆 Quizzes">🏆 مسابقات</button><button class="tab" data-c="life" data-en="🌿 Everyday">🌿 حياة يومية</button></div>
+    <div class="tabs" role="tablist"><button class="tab on" data-c="all" data-en="All">الكل</button><button class="tab" data-c="edu" data-en="Education">تعليمية</button><button class="tab" data-c="biz" data-en="Business &amp; schools">للأعمال والمدارس</button><button class="tab" data-c="quiz" data-en="Quizzes">مسابقات</button><button class="tab" data-c="life" data-en="Everyday">حياة يومية</button></div>
     <label class="search"><span>🔍</span><input id="q" type="search" placeholder="ابحث عن تطبيق…" data-ph-en="Search apps…" autocomplete="off"></label>
   </div>
   <div class="agrid" id="agrid">
@@ -433,7 +577,7 @@ html[lang=en] .feat .go{direction:ltr}
     <span class="pill" data-en="Private portal for schools">بوابة خاصة بالمدارس</span>
     <p class="desc" data-en="Test a whole class at once. Distribute individual codes, follow submissions across devices and review performance by student and skill.">شغّل اختبارًا لصف كامل على عدة أجهزة، ووزّع رموزًا فردية، وتابع التسليمات والدرجات حسب الطالب والمهارة.</p>
     <div class="plats"><span class="pf" data-en="Web app">تطبيق ويب</span><span class="pf" data-en="Schools">للمدارس</span></div>
-    <div class="btns"><a class="btn b-a" href="/zakerlee-schools/" data-en="Explore Zakerlee Schools">تعرّف على ذاكرلي للمدارس</a><a class="btn b-oa" href="https://zakerlee-schools.greateft16.chatgpt.site/" data-en="School sign-in">دخول المدرسة</a></div>
+    <div class="btns"><a class="btn b-a" href="/zakerlee-schools/" data-en="Explore Zakerlee Schools">تعرّف على ذاكرلي للمدارس</a><a class="btn b-oa" href="https://schools.zakerlee.com/" data-en="School sign-in">دخول المدرسة</a></div>
   </article>
   <article class="ac rv" id="jordan-academy" data-cat="edu" data-k="أكاديمية الأردن اكاديمية الاردن jordan academy دورات مدرسية خط عربي دروس مجانية" style="--a:#176043;--a2:#104732;--t:#e3f3ec">
     <div class="ah">
@@ -593,12 +737,12 @@ html[lang=en] .feat .go{direction:ltr}
 <section id="why" class="why">
   <div class="pattern"></div>
   <div class="wrap">
-    <div class="sec-t rv"><span class="kick" data-en="What makes us different">ما يميّزنا</span><h2 data-en="Why Us?">لماذا نحن؟</h2><div class="divider"></div></div>
+    <div class="sec-t rv"><span class="kick" data-en="Features">المزايا</span><h2 data-en="What makes these apps different">ما يميّز هذه التطبيقات</h2><div class="divider"></div></div>
     <div class="grid">
       <div class="card rv"><div class="ic">👆</div><h4 data-en="Easy for everyone">سهلة للجميع</h4><p data-en="Large buttons and clear text, suitable for all ages.">أزرار كبيرة وخط واضح، مناسبة لكل الأعمار.</p></div>
       <div class="card rv"><div class="ic">🔒</div><h4 data-en="Your data stays with you">بياناتك عندك</h4><p data-en="Saved on your device, protected by password and fingerprint in Amlaki.">تُحفظ على جهازك، ومحمية بكلمة سر وبصمة في أملاكي.</p></div>
       <div class="card rv"><div class="ic">📶</div><h4 data-en="Works offline">بدون إنترنت</h4><p data-en="Works anywhere, no constant connection needed.">تعمل في أي مكان، دون الحاجة لاتصال دائم.</p></div>
-      <div class="card rv"><div class="ic">💬</div><h4 data-en="Direct support">دعم مباشر</h4><p data-en="We reply on WhatsApp and help you step by step.">نرد عليك على الواتساب ونساعدك خطوة بخطوة.</p></div>
+      <div class="card rv"><div class="ic">💬</div><h4 data-en="Direct support">دعم مباشر</h4><p data-en="I reply on WhatsApp and help you step by step.">أرد عليك على الواتساب وأساعدك خطوة بخطوة.</p></div>
     </div>
   </div>
 </section>
@@ -606,22 +750,56 @@ html[lang=en] .feat .go{direction:ltr}
 <section id="contact" class="contact">
   <div class="pattern"></div>
   <div class="wrap rv">
-    <h2 data-en="Need an app or have a question?">تحتاج تطبيقاً أو عندك سؤال؟</h2>
-    <p data-en="Message us on WhatsApp and we’ll reply as soon as possible">راسلنا على الواتساب ونرد عليك بأسرع وقت</p>
+    <h2 data-en="Let’s turn your idea into an app">لنحوّل فكرتك إلى تطبيق</h2>
+    <p data-en="Have a question or an idea for an app? Message me on WhatsApp and I’ll reply as soon as I can.">عندك سؤال أو فكرة تطبيق؟ راسلني على الواتساب وأرد عليك بأسرع وقت.</p>
     <div class="cbtns">
       <a class="btn b-w" style="font-size:1.15rem;min-height:60px;padding:0 30px" href="https://wa.me/962779221235?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%A3%D9%83%D8%AB%D8%B1." target="_blank" rel="noopener">💬 <span data-en="WhatsApp">واتساب</span> <span dir="ltr">00962779221235</span></a>
-      <a class="btn b-ig" style="min-height:60px;padding:0 26px" href="https://instagram.com/dahshansoft" target="_blank" rel="noopener">📷 <span data-en="Follow us">تابعنا</span> <span dir="ltr">@dahshansoft</span></a>
+      <a class="btn b-ig" style="min-height:60px;padding:0 26px" href="https://instagram.com/dahshansoft" target="_blank" rel="noopener">📷 <span data-en="Follow">تابعني</span> <span dir="ltr">@dahshansoft</span></a>
     </div>
   </div>
 </section>
 
 <div id="vm" class="vm" hidden><div class="vbox"><button class="vx" aria-label="إغلاق">✕</button><div class="vfr"><iframe id="vif" title="فيديو الشرح" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div>
 
-<footer>© <span id="y"></span> <b>DAHSHAN SOFT</b> — <span data-en="Amman, Jordan">عمّان، الأردن</span>
+<footer>© <span id="y"></span> <b>DAHSHAN SOFT</b> — <span data-en="Jordan · Turkey">الأردن · تركيا</span>
 <div id="vstat" style="display:none;margin-top:8px;font-size:.92rem;opacity:.9">👥 <span id="vcount">0</span> <span data-en="visitors">زائر</span></div>
 <div style="margin-top:12px;font-size:.9rem"><a href="privacy.html" style="color:#9fb8b0" data-en="Privacy policy">سياسة الخصوصية</a> · <a href="terms.html" style="color:#9fb8b0" data-en="Terms of use">شروط الاستخدام</a> · <a href="refund.html" style="color:#9fb8b0" data-en="Refund policy">سياسة الاسترجاع</a></div></footer>
 
 <script>
+/* ===== بطاقات مدمجة: التفاصيل والفيديو داخل قائمة قابلة للفتح + مشاركة الرابط ===== */
+(function(){
+  const WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.6A8.5 8.5 0 1 1 8 19.6Z"/><path d="M9 9.5c.3 2.2 2.3 4.3 4.5 4.8l1.2-1.2 2 1-.5 1.6c-3.6.4-7.9-3.7-7.6-7.4l1.6-.5 1 2Z"/></svg>';
+  const LN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+  const en = () => document.documentElement.lang === 'en';
+  const KEEP = ['ah', 'btns', 'new', 'pcw', 'desc'];
+  document.querySelectorAll('.ac').forEach(c => {
+    const btns = c.querySelector('.btns');
+    const extra = [...c.children].filter(el => !KEEP.some(k => el.classList.contains(k)));
+    if (extra.length && btns) {
+      const d = document.createElement('details'); d.className = 'xd';
+      const s = document.createElement('summary'); s.dataset.en = 'Details &amp; video'; s.textContent = 'التفاصيل والفيديو';
+      d.append(s, ...extra); btns.before(d);
+    }
+    const url = 'https://dahshansoft.com/#' + c.id;
+    const row = document.createElement('div'); row.className = 'share';
+    row.innerHTML = '<a class="sh wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(url) + '">' + WA + '<span data-en="Send on WhatsApp">أرسل عبر واتساب</span></a>' +
+      '<button type="button" class="sh cp">' + LN + '<span data-en="Copy link">نسخ الرابط</span></button>';
+    c.append(row);
+    const wa = row.querySelector('.wa'), cp = row.querySelector('.cp');
+    wa.addEventListener('click', () => {
+      const name = c.querySelector('h3').textContent.trim();
+      wa.href = 'https://wa.me/?text=' + encodeURIComponent(name + ' – ' + url);
+    });
+    cp.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(url); }
+      catch (e) { const t = document.createElement('textarea'); t.value = url; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove(); }
+      const sp = cp.querySelector('span'), old = sp.innerHTML;
+      sp.textContent = en() ? 'Copied ✓' : 'تم النسخ ✓'; cp.classList.add('done');
+      setTimeout(() => { sp.innerHTML = old; cp.classList.remove('done'); }, 1800);
+    });
+  });
+})();
+
 document.getElementById('y').textContent = new Date().getFullYear();
 
 /* ===== العربية / English ===== */
