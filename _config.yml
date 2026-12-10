@@ -1,0 +1,3 @@
+# GitHub Pages: لا تنشر كود بوابة المدارس (تعمل على Cloudflare في schools.zakerlee.com)
+exclude:
+  - schools-portal

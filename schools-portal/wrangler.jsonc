@@ -1,0 +1,29 @@
+{
+  // بوابة ذاكرلي للمدارس: تحضير الدروس للمعلمين
+  "name": "zakerlee-schools",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-07",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zakerlee-schools",
+      // ضع هنا رقم القاعدة بعد إنشائها: npx wrangler d1 create zakerlee-schools
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "vars": {
+    // الحد اليومي لاستخدام المساعد الذكي لكل معلم
+    "AI_DAILY_LIMIT": "15"
+  }
+  // ربط العنوان schools.zakerlee.com (يُفعَّل بعد موافقة صاحب الموقع):
+  // "routes": [{ "pattern": "schools.zakerlee.com", "custom_domain": true }]
+  // مفتاح المساعد الذكي سرّي ويُضاف بالأمر: npx wrangler secret put ANTHROPIC_API_KEY
+}
