@@ -121,12 +121,14 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
 
 /* شريط التصنيفات والبحث */
 #apps{padding-top:70px}
-.bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:28px;position:sticky;top:0;z-index:10;background:rgba(217,227,240,.94);backdrop-filter:blur(8px);padding:10px 0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:nowrap;margin-bottom:28px;position:sticky;top:0;z-index:10;background:rgba(217,227,240,.94);backdrop-filter:blur(8px);padding:10px 0}
+.tabs{display:flex;gap:8px;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;flex:0 0 auto}
 .tab{border:1.5px solid var(--line);background:#fff;color:var(--mut);font-family:var(--body);font-weight:700;font-size:.95rem;padding:8px 18px;border-radius:30px;cursor:pointer;transition:.2s}
 .tab:hover{border-color:var(--gold);color:var(--gd)}
 .tab.on{background:var(--g);border-color:var(--g);color:#fff;box-shadow:0 6px 16px rgba(15,92,77,.25)}
-.search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:0 16px;min-width:240px}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:0 16px;min-width:170px;flex:1 1 240px;max-width:320px}
 .search:focus-within{border-color:var(--gold)}
 .search input{border:0;outline:0;background:none;font-family:var(--body);font-size:1rem;padding:9px 0;width:100%;color:var(--ink)}
 
@@ -167,18 +169,18 @@ footer b{color:var(--gold2);font-family:'Playfair Display',Georgia,serif;directi
 .ac.hide{display:none}
 .empty{text-align:center;color:var(--mut);padding:30px}
 
-@media(max-width:1080px){.links{gap:16px;font-size:.92rem}.agrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1080px){.links{gap:16px;font-size:.92rem}.agrid{grid-template-columns:repeat(2,1fr)}.tab{padding:7px 13px;font-size:.9rem}.tabs{gap:6px}.search{min-width:140px;flex-basis:200px}}
 @media(max-width:900px){
   .grid{grid-template-columns:1fr 1fr}
   section{padding:60px 0}
   .links{display:none}
-  .bar{top:62px}
-  .search{flex:1 1 100%}
 }
 @media(max-width:640px){
   .agrid{grid-template-columns:1fr}
   .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
   .tab{white-space:nowrap;font-size:.88rem;padding:7px 14px}
+  .bar{gap:8px}
+  .search{min-width:118px;padding:0 10px}
 }
 @media(max-width:520px){
   .grid{grid-template-columns:1fr}
@@ -638,7 +640,8 @@ function setLang(l){
   document.documentElement.lang = l;
   document.documentElement.dir = en ? 'ltr' : 'rtl';
   I18N.forEach(el => el.innerHTML = en ? el.dataset.en : el.dataset.ar);
-  Q.placeholder = en ? Q.dataset.phEn : 'ابحث عن تطبيق…';
+  const narrow = window.innerWidth < 640;
+  Q.placeholder = en ? (narrow ? 'Search…' : Q.dataset.phEn) : (narrow ? 'ابحث…' : 'ابحث عن تطبيق…');
   document.title = en ? 'Dahshan Soft | Software Solutions' : 'Dahshan Soft | حلول برمجية – Software Solutions';
   document.getElementById('lAr').classList.toggle('on', !en);
   document.getElementById('lEn').classList.toggle('on', en);
