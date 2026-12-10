@@ -19,6 +19,11 @@ h1{font-size:22px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a{display:inline-flex;align-items:center;gap:6px;background:#0f5c4d;color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px;font-size:14.5px}
 .links a.alt{background:#e6f1ee;color:#0f5c4d}
+.workspace{max-width:1240px;margin:0 auto}
+.workspace h2{font-size:20px;margin:10px 0}
+.workspace nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.workspace .home{font:inherit;cursor:pointer}
+.workspace iframe{display:block;width:100%;min-height:720px;height:83vh;border:1px solid #dbe7e3;border-radius:12px;background:#fff}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f2a24;color:#fff;padding:8px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s}
 .toast.on{opacity:1}
 </style>
@@ -43,13 +48,23 @@ h1{font-size:22px}
 <template id="activation-links">
   <section class="app">
     <h2>إدارة الاشتراكات</h2>
+    <p class="d">اختر التطبيق لفتح أدوات التفعيل والاشتراكات. لكل تطبيق بيانات الدخول الخاصة به.</p>
     <div class="links">
-      <a href="../cma/admin.html" target="_blank" rel="noopener">CMA بالعربي</a>
+      <a href="https://zakerli-api.waeldahshan.workers.dev/?admin" data-admin-app="ذاكرلي" target="_blank" rel="noopener">ذاكرلي</a>
+      <a href="../cma/admin.html" data-admin-app="CMA بالعربي" target="_blank" rel="noopener">CMA بالعربي</a>
       <a href="https://zakerlee-schools.greateft16.chatgpt.site/?view=subscriptions" target="_blank" rel="noopener">ذاكرلي للمدارس</a>
     </div>
   </section>
 </template>
 </div>
+<section class="workspace" id="app-workspace" hidden>
+  <nav aria-label="تنقّل الإدارة">
+    <button class="home" id="admin-back" type="button">الرجوع إلى الإدارة</button>
+    <a class="home" id="admin-external" target="_blank" rel="noopener">فتح لوحة التطبيق في تبويب جديد</a>
+  </nav>
+  <h2 id="admin-app-name"></h2>
+  <iframe id="admin-app-frame" referrerpolicy="no-referrer"></iframe>
+</section>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -77,6 +92,37 @@ async function unlock(){
     err.textContent=j.error==='locked'?'تم إيقاف المحاولات مؤقتًا — حاول بعد '+j.wait+' دقيقة':j.error==='wrong'?'الرقم السري غير صحيح'+(j.left>0?' (بقي '+j.left+' محاولات)':''):'تعذّر الاتصال، حاول مجددًا';
   }catch(e){err.textContent='تعذّر الاتصال، حاول مجددًا'}
 }
+const appPanel = document.getElementById('panel');
+const workspace = document.getElementById('app-workspace');
+const appFrame = document.getElementById('admin-app-frame');
+const appName = document.getElementById('admin-app-name');
+const appExternal = document.getElementById('admin-external');
+const adminBack = document.getElementById('admin-back');
+let openedAppLink;
+
+appPanel.addEventListener('click', event => {
+  const link = event.target.closest('a[data-admin-app]');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openedAppLink = link;
+  const title = 'إدارة اشتراكات ' + link.dataset.adminApp;
+  appName.textContent = title;
+  appFrame.title = title;
+  appExternal.href = link.href;
+  appFrame.src = link.href;
+  appPanel.hidden = true;
+  workspace.hidden = false;
+  adminBack.focus();
+  window.scrollTo(0, 0);
+});
+
+adminBack.addEventListener('click', () => {
+  workspace.hidden = true;
+  appFrame.removeAttribute('src');
+  appPanel.hidden = false;
+  openedAppLink?.focus();
+});
+
 function openAmlaki(){
   const panel=document.getElementById('panel');
   panel.hidden=true;
