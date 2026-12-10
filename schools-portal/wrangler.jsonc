@@ -15,8 +15,7 @@
     {
       "binding": "DB",
       "database_name": "zakerlee-schools",
-      // ضع هنا رقم القاعدة بعد إنشائها: npx wrangler d1 create zakerlee-schools
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "bd1ccd10-2f2c-49cd-a07f-18306496bb54"
     }
   ],
   "vars": {

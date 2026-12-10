@@ -30,3 +30,9 @@ npm run db:init:local
 echo "ANTHROPIC_API_KEY=..." > .dev.vars   # اختياري
 npm run dev                                # http://localhost:8787
 ```
+
+## النشر من لوحة Cloudflare (بدون wrangler)
+
+`dist/worker-single.js` ملف واحد فيه الخادم والواجهة معا، يُلصق في محرر Worker على لوحة Cloudflare.
+أعد بناءه بعد أي تعديل: `node scripts/build-single.mjs --no-ai` (أو بدون `--no-ai` لتضمين المساعد الذكي).
+يحتاج ربط قاعدة D1 باسم `DB` من إعدادات الـ Worker.
