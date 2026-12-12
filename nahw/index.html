@@ -1,10 +1,14 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مسابقة قواعد اللغة العربية | دهشان سوفت</title>
-<style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(at top,#155458,#071e2a 75%);color:white;font:17px/1.7 Tahoma,Arial,sans-serif;display:grid;min-height:100svh;place-items:center;text-align:center}main{width:min(92%,410px);padding:24px 10px}small{color:#f7d289;letter-spacing:3px}h1{font-size:clamp(24px,6vw,30px);margin:12px 0}section{border:1px solid #ffffff42;background:#ffffff0c;border-radius:20px;padding:18px;margin:20px 0}strong{font: bold 30px/1.9 serif;color:#ffe1a1}a,button{display:block;width:100%;border-radius:14px;padding:12px;font:inherit;font-weight:bold;cursor:pointer}a{background:#ffda89;color:#102c31;text-decoration:none}button{margin-top:10px;border:1px solid #9bb;background:transparent;color:white}p{font-size:15px;color:#cce1e2}input{width:100%;padding:10px}</style>
-<main><small>DAHSHAN SOFT</small><h1>مسابقة قواعد اللغة العربية</h1>
-<section>أيّهما صحيح؟<br><strong>إنّ العلمَ نورٌ</strong><br>أم <strong>إنّ العلمُ نورٌ</strong>؟<br>تحدَّ نفسك في ٨ مراحل و٤٠٠ سؤال</section>
-<a id="play" href="https://play.google.com/store/apps/details?id=com.dahshan.arabicgrammar">حمّل المسابقة من Google Play</a>
-<button id="copy">نسخ رابط التطبيق</button><input hidden readonly dir="ltr" aria-label="رابط التطبيق" id="url">
-<p>التطبيق لأجهزة أندرويد. إذا لم يفتح المتجر من إنستغرام، انسخ الرابط والصقه في Chrome.</p></main>
-<script>const field=document.querySelector('#url'),btn=document.querySelector('#copy');field.value=document.querySelector('#play').href;btn.onclick=async()=>{try{await navigator.clipboard.writeText(field.value);btn.textContent='تم النسخ ✓ افتح Chrome والصق الرابط'}catch{field.hidden=false;field.select();btn.textContent='اضغط مطوّلًا على الرابط لنسخه'}}</script></html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسابقة قواعد اللغة العربية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@700&display=swap">
+<style>
+body{margin:0;background:#082825;display:grid;place-items:center;min-height:100vh;min-height:100svh}
+a{display:block;width:min(100vw,680px,calc(91svh - 72px));min-width:min(100vw,300px);text-align:center;color:#ffe2a1;font:700 25px/1.6 "Noto Naskh Arabic","Traditional Arabic",serif;text-underline-offset:6px}
+img{display:block;width:100%;height:auto}
+span{display:block;padding:14px 0 18px}
+</style>
+<a href="https://play.google.com/store/apps/details?id=com.dahshan.arabicgrammar"><img src="./nahw.webp" alt="مسابقة قواعد اللغة العربية"><span>حمِّل التطبيق من جوجل بلاي</span></a>
+</html>
